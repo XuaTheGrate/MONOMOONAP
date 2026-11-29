@@ -17,6 +17,7 @@ var _checked_insecure: bool = false
 var _connect_start_time: int = -1
 var _connecting: bool = false
 var _connected: bool = false
+var _datapackage_checksums: Dictionary[String, String] = {}
 var _player_id: int = 0
 var _players: Array[APWSClasses.NetworkPlayer] = []
 var _send_queue: Array[int] = []
@@ -28,13 +29,18 @@ signal packet_connection_refused(packet: APWSClasses.ConnectionRefused)
 signal packet_connected(packet: APWSClasses.Connected)
 signal packet_location_info(packet: APWSClasses.LocationInfo)
 signal packet_received_items(packet: APWSClasses.ReceivedItems)
+# NOTICE: Use THIS one for reading cached packets as well as received ones
 signal packet_data_package(packet: APWSClasses.DataPackage)
+# NOTICE: THIS one handles receiving packages ONLY via the websocket, don't use this one
+signal packet_data_package_received(packet: APWSClasses.DataPackage)
 
 func _init() -> void:
 	packet_connection_refused.connect(_on_packet_connection_refused)
 	packet_connected.connect(_on_packet_connected)
 	
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	
+	_socket.inbound_buffer_size = 2 ** 17
 
 func _create_url() -> String:
 	if not _checked_insecure:
@@ -83,6 +89,8 @@ func connect_to_ap() -> void:
 	
 	var roominfo: APWSClasses.RoomInfo = await packet_room_info
 	
+	_datapackage_checksums.assign(roominfo.datapackage_checksums)
+	
 	if roominfo.password and password == "":
 		_connected = false
 		_socket.close()
@@ -109,7 +117,9 @@ func request_location_scouts(locations: Array[int]) -> void:
 		await get_tree().create_timer(5.0).timeout
 	
 	var c: APWSClasses.LocationScouts = APWSClasses.LocationScouts.new(locations, APWSClasses.LocationScoutsHint.Disabled)
-	var err: Error = _socket.send_text(JSON.stringify([c.to_json()]))
+	var packet: String = JSON.stringify([c.to_json()])
+	ModLoaderLog.debug("Requesting location scouts (len: %d)" % packet.length(), ArchipelagoMod.LOG_NAME)
+	var err: Error = _socket.send_text(packet)
 	if err != OK:
 		ModLoaderLog.error("Failed to send LocationScouts packet (errno %d)" % err, ArchipelagoMod.LOG_NAME)
 
@@ -146,29 +156,18 @@ func _send_connect() -> void:
 	c.uuid = _get_cached_uuid()
 	c.password = password
 	c.slot_data = true
-	var err: Error = _socket.send_text(JSON.stringify([c.to_json()]))
+	var packet: String = JSON.stringify([c.to_json()])
+	ModLoaderLog.debug("Sending connect packet (len: %d)" % packet.length(), ArchipelagoMod.LOG_NAME)
+	var err: Error = _socket.send_text(packet)
 	if err != OK:
 		ModLoaderLog.error("Failed to send connect packet (errno %d)" % err, ArchipelagoMod.LOG_NAME)
-
-func _send_get_datapackage(slot_info: Dictionary[int, APWSClasses.NetworkSlot]) -> void:
-	ModLoaderLog.info("Sending GetDataPackage packet", ArchipelagoMod.LOG_NAME)
-	var c: APWSClasses.GetDataPackage = APWSClasses.GetDataPackage.new()
-	c.games = []
-	
-	for key:int in slot_info:
-		var slot: APWSClasses.NetworkSlot = slot_info[key]
-		if slot.game not in c.games:
-			c.games.append(slot.game)
-	
-	var err: Error = _socket.send_text(JSON.stringify([c.to_json()]))
-	if err != OK:
-		ModLoaderLog.error("Failed to send GetDataPackage packet (errno %d)" % err, ArchipelagoMod.LOG_NAME)
-
 
 func send_goal() -> void:
 	ModLoaderLog.info("Sending Goal packet", ArchipelagoMod.LOG_NAME)
 	var c: APWSClasses.StatusUpdate = APWSClasses.StatusUpdate.new(APWSClasses.ClientStatus.GOAL)
-	var err: Error = _socket.send_text(JSON.stringify([c.to_json()]))
+	var packet: String = JSON.stringify([c.to_json()])
+	ModLoaderLog.debug("Sending goal packet (len: %d)" % packet.length(), ArchipelagoMod.LOG_NAME)
+	var err: Error = _socket.send_text(packet)
 	if err != OK:
 		ModLoaderLog.error("Failed to send goal packet (errno %d)" % err, ArchipelagoMod.LOG_NAME)
 
@@ -194,14 +193,16 @@ func _process(_delta: float) -> void:
 			var packet: PackedByteArray = _socket.get_packet()
 			if _socket.was_string_packet():
 				var text: String = packet.get_string_from_utf8()
-				ModLoaderLog.debug("Received data: %s" % text, ArchipelagoMod.LOG_NAME)
+				ModLoaderLog.debug("Received data (len: %d)" % text.length(), ArchipelagoMod.LOG_NAME)
 				_process_packet(text)
 			else:
 				ModLoaderLog.error("Received bytes data of size %d" % packet.size(), ArchipelagoMod.LOG_NAME)
 		
 		if not _send_queue.is_empty():
 			var loc: APWSClasses.LocationChecks = APWSClasses.LocationChecks.new(_send_queue)
-			var err: Error = _socket.send_text(JSON.stringify([loc.to_json()]))
+			var packet: String = JSON.stringify([loc.to_json()])
+			ModLoaderLog.debug("Sending location checks packet (len: %d)" % packet.length(), ArchipelagoMod.LOG_NAME)
+			var err: Error = _socket.send_text(packet)
 			if err != OK:
 				ModLoaderLog.error("Failed to send location checks (errno %d)" % err, ArchipelagoMod.LOG_NAME)
 			else:
@@ -211,7 +212,7 @@ func _process(_delta: float) -> void:
 		#ModLoaderLog.debug("Socket state closing", ArchipelagoMod.LOG_NAME)
 		pass
 	elif state == WebSocketPeer.STATE_CLOSED:
-		ModLoaderLog.warning("Socket closed with code: %d" % _socket.get_close_code(), ArchipelagoMod.LOG_NAME)
+		ModLoaderLog.warning("Socket closed: errno %d: %s" % [_socket.get_close_code(), _socket.get_close_reason()], ArchipelagoMod.LOG_NAME)
 		_connected = false
 		_connecting = false
 		connection_updated.emit(false)
@@ -237,7 +238,7 @@ func _process_packet(packet: String) -> void:
 				packet_received_items.emit(r)
 			"DataPackage":
 				var r: APWSClasses.DataPackage = APWSClasses.DataPackage.new(pack)
-				packet_data_package.emit(r)
+				packet_data_package_received.emit(r)
 
 func _on_packet_connection_refused(packet: APWSClasses.ConnectionRefused) -> void:
 	var reason: String = "\n".join(packet.errors)
@@ -258,3 +259,61 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	_send_get_datapackage(packet.slot_info)
 	
 	ArchipelagoMod.instance.ap_ws_connected.emit()
+
+func _get_cached_datapackage(game: String) -> Dictionary:
+	if not DirAccess.dir_exists_absolute("user://archipelago_datapackages"):
+		ModLoaderLog.debug("Creating datapackage cache folder", ArchipelagoMod.LOG_NAME)
+		DirAccess.make_dir_absolute("user://archipelago_datapackages")
+	
+	if not FileAccess.file_exists("user://archipelago_datapackages/%s.json" % game):
+		ModLoaderLog.debug("Cached datapackage for game '%s' not found" % game, ArchipelagoMod.LOG_NAME)
+		return {}
+	
+	var f: FileAccess = FileAccess.open("user://archipelago_datapackages/%s.json" % game, FileAccess.READ)
+	var data: Dictionary = JSON.parse_string(f.get_as_text())
+	f.close()
+	ModLoaderLog.debug("Loaded cached datapackage for game '%s'" % game, ArchipelagoMod.LOG_NAME)
+	return data
+
+func _request_single_datapackage(game: String) -> void:
+	var packet: APWSClasses.GetDataPackage = APWSClasses.GetDataPackage.new()
+	packet.games.append(game)
+	ModLoaderLog.debug("Requesting data package for '%s'" % game, ArchipelagoMod.LOG_NAME)
+	var err: Error = _socket.send_text(JSON.stringify([packet.to_json()]))
+	if err != OK:
+		ModLoaderLog.error("Failed to request datapackage for '%s' (errno %d)" % [game, err], ArchipelagoMod.LOG_NAME)
+
+func _store_cache_datapackage(game: String, data: Dictionary) -> void:
+	if not DirAccess.dir_exists_absolute("user://archipelago_datapackages"):
+		ModLoaderLog.debug("Creating datapackage cache folder", ArchipelagoMod.LOG_NAME)
+		DirAccess.make_dir_absolute("user://archipelago_datapackages")
+	
+	if FileAccess.file_exists("user://archipelago_datapackages/%s.json" % game):
+		ModLoaderLog.debug("Deleting cached data for game '%s'" % game, ArchipelagoMod.LOG_NAME)
+		DirAccess.remove_absolute("user://archipelago_datapackages/%s.json" % game)
+	
+	var f: FileAccess = FileAccess.open("user://archipelago_datapackages/%s.json" % game, FileAccess.WRITE)
+	f.store_string(JSON.stringify(data))
+	f.close()
+	ModLoaderLog.debug("Saved datapackage for game '%s'" % game, ArchipelagoMod.LOG_NAME)
+
+func _send_get_datapackage(slot_info: Dictionary[int, APWSClasses.NetworkSlot]) -> void:
+	var package: APWSClasses.DataPackage = APWSClasses.DataPackage.new({"data":{"games":{}}})
+	
+	for key: int in slot_info.keys():
+		var slot: APWSClasses.NetworkSlot = slot_info[key]
+		var data: Dictionary = _get_cached_datapackage(slot.game)
+		
+		if data.get("checksum", "") != "":
+			if _datapackage_checksums[slot.game] == data['checksum']:
+				ModLoaderLog.debug("DataPackage checksum verified for game '%s'" % slot.game, ArchipelagoMod.LOG_NAME)
+				package.data['games'][slot.game] = data
+				continue
+		ModLoaderLog.debug("DataPackage checksum for game '%s' was invalid, requesting new DataPackage" % slot.game, ArchipelagoMod.LOG_NAME)
+		_request_single_datapackage(slot.game)
+		var result: APWSClasses.DataPackage = await packet_data_package_received
+		data = result['data']['games'][slot.game]
+		_store_cache_datapackage(slot.game, data)
+		package.data['games'][slot.game] = data
+	
+	packet_data_package.emit(package)

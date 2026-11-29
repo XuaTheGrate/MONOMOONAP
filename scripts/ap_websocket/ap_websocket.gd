@@ -40,7 +40,8 @@ func _init() -> void:
 	
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	
-	_socket.inbound_buffer_size = 2 ** 17
+	# I swear to FUCK if a game bypasses this limit I'm going to throw my monitor out my window
+	_socket.inbound_buffer_size = 2 ** 20
 
 func _create_url() -> String:
 	if not _checked_insecure:

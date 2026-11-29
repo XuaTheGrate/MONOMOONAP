@@ -440,7 +440,14 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 					c.update_progressive_type()
 				7: 
 					# Handled in [BookFrontCoverOverwrite]
+					# Which might not be loaded yet if this check got received offline,
+					# which is fine animation will play when book is next opened
 					return
+				8:
+					if item == 8003:
+						GG.append_if_unique(GameState.open_doors, GameState.DoorType.TORCHES_SWITCH)
+						GameSignals.door_opened.emit(GameState.DoorType.TORCHES_SWITCH)
+				
 	if c == null:
 		ModLoaderLog.warning("Handling non-pickup item id %d" % item, ArchipelagoMod.LOG_NAME)
 		# No collectible exists for this, let's show a generic popup

@@ -29,6 +29,7 @@ const EARTH_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Arch
 const STAR_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/star_emblem.tres")
 const WATER_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/water_emblem.tres")
 const CROWN_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/crown_emblem.tres")
+const BRAZIERS_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/braziersoul.png")
 const AP_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/collectible_ap.png")
 #endregion
 
@@ -163,6 +164,7 @@ func get_sprite_override(item_id: int) -> Texture2D:
 		7001: return WATER_EMBLEM_SPRITE
 		7002: return STAR_EMBLEM_SPRITE
 		7003: return CROWN_EMBLEM_SPRITE
+		8003: return BRAZIERS_SPRITE
 		_:
 			match item_id / 1000:
 				2: return PAGE_SPRITE

@@ -21,6 +21,8 @@ var location_id: int
 var room_index:Vector2i = Vector2i(-1, -1)
 var is_in_darkness:bool = false
 
+@onready var progresion_item_particles: GPUParticles2D = %ProgressionItemParticles
+
 static func create_new(location: int, item_id: int) -> CollectableAP:
 	var s: CollectableAP
 	
@@ -149,6 +151,11 @@ func _ready() -> void:
 		if not GameGlobals.map.is_ready_to_paint:
 			await GameGlobals.map.ready_to_paint
 		GameGlobals.map.paint_ap(self)
+	if progresion_item_particles:
+		var scout: APWSClasses.NetworkItem = ArchipelagoMod.instance.manager.scouts[location_id]
+		if scout.flags & 0b0001 == 0b0001:
+			progresion_item_particles.visible = true
+		
 
 func set_collected() -> void:
 	super()

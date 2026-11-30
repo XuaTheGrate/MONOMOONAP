@@ -2,8 +2,9 @@
 
 [Archipelago Multiworld](https://archipelago.gg) implementation for MONOMOON, a 2D platformer and metroid"brain"ia.
 
-Developed by @XuaTheGrate (Maya) and @chickentuna.
-Custom assets drawn by DragonSlayr15001 on Discord.
+Developed by [@XuaTheGrate (Maya)](https://github.com/XuaTheGrate) and [@chickentuna](https://github.com/chickentuna).
+Custom assets drawn by @DragonSlayr15001 on Discord.
+Thanks for [@f-raZ0R (Athebyne)](https://github.com/f-raZ0R) and [@EmeraldNM](https://github.com/EmeraldNM) for helping with logic.
 
 - [AI Disclosure](#ai-disclosure)
 - [Randomized items](#what-is-randomized)

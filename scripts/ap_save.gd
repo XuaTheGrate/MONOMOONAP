@@ -4,7 +4,7 @@ extends Resource
 ## List of collected location IDs
 @export var locations: Array[int]
 ## List of received item IDs
-@export var items: Array[int]
+@export var items: Dictionary[int, int] = {}
 ## List of received Orb counts
 @export var orbs: Dictionary[int, int] = {
 	3000: 0,
@@ -14,8 +14,6 @@ extends Resource
 }
 @export var moon_fragments: int = 0
 @export var golden_quills: int = 0
-# Currently stores junk items
-@export var generic: Dictionary[int, int] = {}
 
 func save_to_disk(seed_: String) -> void:
 	ResourceSaver.save(self, "user://apsave_%s.tres" % seed_)

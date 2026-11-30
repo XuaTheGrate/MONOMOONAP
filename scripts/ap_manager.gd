@@ -141,8 +141,7 @@ var _cached_orb_count: Dictionary[int, int] = {
 }
 var _cached_moon_fragment_count: int = 0
 var _cached_golden_quill_count: int = 0
-# Currently used for junk
-var _cached_generic_count: Dictionary[int,int] = {}
+var _cached_items: Dictionary[int,int] = {}
 
 ## Pass -1 to get the AP sprite without a warning
 func get_sprite_override(item_id: int) -> Texture2D:
@@ -366,15 +365,7 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 		ModLoaderLog.debug("Received items before setup, sleeping", ArchipelagoMod.LOG_NAME)
 		await get_tree().create_timer(5.0).timeout
 	
-	if item / 1000 == 0:
-		# Junk item
-		ModLoaderLog.debug("Received junk item %d" % item, ArchipelagoMod.LOG_NAME)
-		_cached_generic_count[item] = _cached_generic_count.get(item, 0) + 1
-		if _cached_generic_count[item] <= _save.generic.get(item, 0):
-			ModLoaderLog.debug("Skipping receiving junk %d as cached count <= acquired count" % item, ArchipelagoMod.LOG_NAME)
-			return
-		_save.generic[item] = _save.generic.get(item, 0) + 1
-	elif item / 1000 == 3:
+	if item / 1000 == 3:
 		if _cached_orb_count[item] >= MAX_ORB_COUNT:
 			ModLoaderLog.debug("Skipping receiving orb %d as cached count >= max count" % item, ArchipelagoMod.LOG_NAME)
 			return
@@ -397,10 +388,15 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 			return
 		_save.golden_quills += 1
 	elif item in _save.items:
-		ModLoaderLog.debug("Skipping receiving item %d as it's already been acquired" % item, ArchipelagoMod.LOG_NAME)
-		return
+		ModLoaderLog.debug("Received item %d" % item, ArchipelagoMod.LOG_NAME)
+		_cached_items[item] = _cached_items.get(item, 0) + 1
+		if _cached_items[item] <= _save.items.get(item, 0):
+			ModLoaderLog.debug("Skipping receiving item %d as cached count <= acquired count" % item, ArchipelagoMod.LOG_NAME)
+			return
+		_save.items[item] = _save.items.get(item, 0) + 1
 	else:
-		_save.items.append(item)
+		_cached_items[item] = _cached_items.get(item, 0) + 1
+		_save.items[item] = _save.items.get(item, 0) + 1
 	
 	var c: Collectable
 	match item:

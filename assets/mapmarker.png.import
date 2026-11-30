@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcyjxdxhj2q4"
-path="res://.godot/imported/monomoon-dragonegg1-normal.png-e750dc47c062c742cb5b8e70d49193c4.ctex"
+uid="uid://dr8vrifhvkbln"
+path="res://.godot/imported/mapmarker.png-1ec5a1a7b5884f2d97cdf6d55afd16a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/monomoon-dragonegg1-normal.png"
-dest_files=["res://.godot/imported/monomoon-dragonegg1-normal.png-e750dc47c062c742cb5b8e70d49193c4.ctex"]
+source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/mapmarker.png"
+dest_files=["res://.godot/imported/mapmarker.png-1ec5a1a7b5884f2d97cdf6d55afd16a1.ctex"]
 
 [params]
 

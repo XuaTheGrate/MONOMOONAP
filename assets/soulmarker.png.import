@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dr8vrifhvkbln"
-path="res://.godot/imported/monomoon-mapmarker.png-34809ba2362ac05c0edd9bdda1a2f28b.ctex"
+uid="uid://bfo4dyke661ve"
+path="res://.godot/imported/soulmarker.png-443e466a69b1221eb65b8f0290aec3cb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/monomoon-mapmarker.png"
-dest_files=["res://.godot/imported/monomoon-mapmarker.png-34809ba2362ac05c0edd9bdda1a2f28b.ctex"]
+source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/soulmarker.png"
+dest_files=["res://.godot/imported/soulmarker.png-443e466a69b1221eb65b8f0290aec3cb.ctex"]
 
 [params]
 

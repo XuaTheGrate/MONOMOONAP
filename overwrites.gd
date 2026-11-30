@@ -61,3 +61,5 @@ func _init() -> void:
 	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/objects/interact_area.gd")
 	r.take_over_path("res://gg/scripts/game/objects/interact_area.gd")
 	
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/objects/mini_orb_statue.gd")
+	r.take_over_path("res://gg/scripts/game/objects/mini_orb_statue.gd")

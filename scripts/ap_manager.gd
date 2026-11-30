@@ -30,8 +30,12 @@ const STAR_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archi
 const WATER_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/water_emblem.tres")
 const CROWN_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/crown_emblem.tres")
 const BRAZIERS_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/braziersoul.png")
+const EGG_CRACK_SPRITES: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg1.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg2.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg3.png")]
 const AP_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/collectible_ap.png")
 #endregion
+
+const EGG_CRACK_UNLIT: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg1-unlit.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg2-unlit.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg3-unlit.png")]
+const EGG_CRACK_NORMAL: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg1-normal.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg2-normal.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg3-normal.png")]
 
 const MAX_ORB_COUNT:int = 7
 const COLOUR_PROGRESSION:Color = Color('AF99EF')
@@ -88,6 +92,8 @@ const COMPASS_IDS: Dictionary[int, Array] = {
 	3200: [6,10,22,23,24,25,26],
 	3300: [0,1,8,9,16,18,19]
 }
+
+const EGG_CRACK_ITEM_ID:int = 8000
 
 signal ap_goal_reached(goal: ArchipelagoManager.Goal)
 
@@ -164,6 +170,7 @@ func get_sprite_override(item_id: int) -> Texture2D:
 		7002: return STAR_EMBLEM_SPRITE
 		7003: return CROWN_EMBLEM_SPRITE
 		8003: return BRAZIERS_SPRITE
+		8004: return AP_SPRITE #TODO (castle power)
 		_:
 			match item_id / 1000:
 				2: return PAGE_SPRITE
@@ -181,13 +188,17 @@ func get_sprite_override(item_id: int) -> Texture2D:
 						Collectable.Type.FRAGMENT_3: return MOON_FRAGMENT_3
 						Collectable.Type.FRAGMENT_4: return MOON_FRAGMENT_4
 					return MOON_FRAGMENT_1
-				7:
-					# TODO: emblems
-					return AP_SPRITE
+				8:
+					var idx:int = min(2,get_next_egg_crack())
+					return EGG_CRACK_SPRITES[idx]
+						
 	# Fallback
 	ModLoaderLog.warning("Item ID '%d' wasn't found, falling back to AP sprite" % item_id, ArchipelagoMod.LOG_NAME)
 	return AP_SPRITE
 
+static func get_next_egg_crack() -> int:
+	return GameState.idols.size()
+	
 static func get_next_fragment() -> Collectable.Type:
 	var fragment_types: Array[int] = [Collectable.Type.FRAGMENT_1, Collectable.Type.FRAGMENT_2, Collectable.Type.FRAGMENT_3, Collectable.Type.FRAGMENT_4]
 	for i: int in fragment_types.size():
@@ -445,6 +456,14 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 					if item == 8003:
 						GG.append_if_unique(GameState.open_doors, GameState.DoorType.TORCHES_SWITCH)
 						GameSignals.door_opened.emit(GameState.DoorType.TORCHES_SWITCH)
+					elif item == 8000:
+						if GameState.idols.size() < 3:
+							var idx:int = GameState.idols.size()
+							GameState.idols.add(idx)
+							var temp_statue:MiniOrbStatue = load("res://gg/scenes/game/environment/trophies_statue/mini_orb_statue.tscn").instantiate()
+							await temp_statue.ap_apply_vanilla_interact(idx)
+							temp_statue.queue_free()
+							return
 				
 	if c == null:
 		ModLoaderLog.warning("Handling non-pickup item id %d" % item, ArchipelagoMod.LOG_NAME)

@@ -12,6 +12,7 @@
 load_path = "res://.godot/imported/bayer8.png-014a09faf332a1db6f7966496a827394.ctex"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_odtpc"]
+resource_local_to_scene = true
 shader = ExtResource("5_6qy8e")
 shader_parameter/unlit_texture = ExtResource("6_odtpc")
 shader_parameter/u_dither_tex = SubResource("CompressedTexture2D_ebpeo")

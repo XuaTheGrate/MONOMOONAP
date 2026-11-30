@@ -46,6 +46,9 @@ static func create_new(location: int, item_id: int) -> CollectableAP:
 				7:
 					s = ITEM_EMBLEM.instantiate()
 					s.setup_emblem(item_id)
+				8:
+					s = ITEM_AP.instantiate()
+					s.setup_egg_crack()
 				_:
 					s = ITEM_AP.instantiate()
 					ModLoaderLog.warning("Unsupported item ID %d" % item_id, ArchipelagoMod.LOG_NAME)
@@ -89,12 +92,21 @@ func setup_relic(item_id: int) -> void:
 			$Squasher/Sprite/SelectedOutline.frame = 0
 
 func _on_ap_item_received(item: APWSClasses.NetworkItem) -> void:
-	if item.item / 1000 != 6: return
-	var t: Collectable.Type = ArchipelagoManager.get_next_fragment()
-	var texture: Texture2D = CollectableMoonFragment.sprites[t]
-	icon = texture
-	$Squasher/Sprite.texture = texture
-	$Squasher/Sprite/SelectedOutline.texture = texture
+	if item.item / 1000 == 6:
+		var t: Collectable.Type = ArchipelagoManager.get_next_fragment()
+		var texture: Texture2D = CollectableMoonFragment.sprites[t]
+		icon = texture
+		$Squasher/Sprite.texture = texture
+		$Squasher/Sprite/SelectedOutline.texture = texture
+	elif item.item == 8000:
+		var idx:int = min(2, ArchipelagoManager.get_next_egg_crack())
+		var texture: Texture2D = ArchipelagoManager.EGG_CRACK_SPRITES[idx]
+		
+		icon = texture
+		$Squasher/Sprite.texture = texture
+		$Squasher/Sprite/SelectedOutline.texture = texture
+		$Squasher/Sprite.material.set_shader_parameter("unlit_texture", ArchipelagoManager.EGG_CRACK_UNLIT[idx])
+		$Squasher/Sprite.material.set_shader_parameter("normalmap", ArchipelagoManager.EGG_CRACK_NORMAL[idx])
 
 func setup_fragment() -> void:
 	ArchipelagoMod.instance.ap_item_received.connect(_on_ap_item_received)
@@ -103,6 +115,17 @@ func setup_fragment() -> void:
 	icon = texture
 	$Squasher/Sprite.texture = texture
 	$Squasher/Sprite/SelectedOutline.texture = texture
+
+func setup_egg_crack() -> void:
+	ArchipelagoMod.instance.ap_item_received.connect(_on_ap_item_received)
+	var idx:int = min(2, ArchipelagoManager.get_next_egg_crack())
+	var texture: Texture2D = ArchipelagoManager.EGG_CRACK_SPRITES[idx]
+	
+	icon = texture
+	$Squasher/Sprite.texture = texture
+	$Squasher/Sprite/SelectedOutline.texture = texture
+	$Squasher/Sprite.material.set_shader_parameter("unlit_texture", ArchipelagoManager.EGG_CRACK_UNLIT[idx])
+	$Squasher/Sprite.material.set_shader_parameter("normalmap", ArchipelagoManager.EGG_CRACK_NORMAL[idx])
 
 func setup_emblem(item_id: int) -> void:
 	var sprites: Array[Texture2D]

@@ -75,6 +75,121 @@ const PAGE_TYPE: Dictionary[int, BookPage.Type] = {
 	2028: BookPage.Type.EARTH_DRAGON_PUZZLE_HINT
 }
 
+
+const CHECKPOINT_LOCATIONS: Dictionary[int,int] = {
+	1: 10000,
+	2: 10001,
+	3: 10002,
+	4: 10003,
+	5: 10004,
+	6: 10005,
+	7: 10006,
+	8: 10007,
+	9: 10008,
+	10: 10009,
+	11: 10010,
+	12: 10011,
+	13: 10012,
+	14: 10013,
+	15: 10014,
+	16: 10015,
+	17: 10016,
+	18: 10017,
+	19: 10018,
+	20: 10019,
+	21: 10020,
+	22: 10021,
+	23: 10022,
+	24: 10023,
+	25: 10024,
+	26: 10025,
+	27: 10026,
+	28: 10027,
+	29: 10028,
+	30: 10029,
+	31: 10030,
+	32: 10031,
+	33: 10032,
+	34: 10033,
+	35: 10034,
+	36: 10035,
+	37: 10036,
+	38: 10037,
+	39: 10038,
+	40: 10039,
+	41: 10040,
+	42: 10041,
+	43: 10042,
+	44: 10043,
+	45: 10044,
+	46: 10045,
+	47: 10046,
+	48: 10047,
+	49: 10048,
+	50: 10049,
+	51: 10050,
+	52: 10051,
+	53: 10052,
+	54: 10053,
+	55: 10054,
+	56: 10055,
+	57: 10056,
+	58: 10057,
+	59: 10058,
+	60: 10059,
+	61: 10060,
+	62: 10061,
+	63: 10062,
+	64: 10063,
+	65: 10064,
+	66: 10065,
+	67: 10066,
+	68: 10067,
+	69: 10068,
+	70: 10069,
+	71: 10070,
+	72: 10071,
+	73: 10072,
+	74: 10073,
+	75: 10074,
+	76: 10075,
+	77: 10076,
+	78: 10077,
+	79: 10078,
+	80: 10079,
+	81: 10080,
+	82: 10081,
+	83: 10082,
+	84: 10083,
+	85: 10084,
+	86: 10085,
+	87: 10086,
+	88: 10087,
+	89: 10088,
+	90: 10089,
+	91: 10090,
+	92: 10091,
+	93: 10092,
+	94: 10093,
+	95: 10094,
+	96: 10095,
+	97: 10096,
+	98: 10097,
+	99: 10098,
+	100: 10099,
+	101: 10100,
+	102: 10101,
+	103: 10102,
+	104: 10103,
+	105: 10104,
+	106: 10105,
+	107: 10106,
+	108: 10107,
+	109: 10108,
+	110: 10109,
+	111: 10110
+}
+
 const RELICS: Dictionary[int, int] = {
 	5000: 1,
 	5001: 5,
@@ -241,6 +356,8 @@ func _init() -> void:
 			collectible_by_item_id[item_id] = raw
 		if ap_id not in all_location_ids:
 			all_location_ids.append(ap_id)
+	for checkpoint_id:int in CHECKPOINT_LOCATIONS:
+		all_location_ids.append(CHECKPOINT_LOCATIONS[checkpoint_id])
 
 func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
@@ -409,7 +526,8 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 		_cached_items[item] = _cached_items.get(item, 0) + 1
 		_save.items[item] = _save.items.get(item, 0) + 1
 	
-	var c: Collectable
+	var c: Collectable # for some items we instiate a temp vanilla collectible to emit a signal
+	var show_popup: bool = false
 	match item:
 		1000: c = preload("res://gg/scenes/game/collectables/collectable_map.tscn").instantiate()
 		1001: c = preload("res://gg/scenes/game/collectables/collectable_conch.tscn").instantiate()
@@ -442,20 +560,25 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 					c.id = RELICS[item]
 					c.frame = RELICS[item]
 					# I think I can skip assigning the achievement? Probably
-					CollectableAP.show_popup_for_item(get_item_info_for_incoming(network_item))
+					show_popup = true
+					
 				6: 
 					c = CollectableMoonFragment.new()
 					c.display_name = 'MOONFRAGMENT'
 					c.update_progressive_type()
+					# vanilla signal will create a moon fragment popup that leads into inventory opening
 				7: 
 					# Handled in [BookFrontCoverOverwrite]
 					# Which might not be loaded yet if this check got received offline,
 					# which is fine animation will play when book is next opened
+					
+					# NOTE: We could show popup here instead of returning, but this way is kinda cool
 					return
 				8:
 					if item == 8003:
 						GG.append_if_unique(GameState.open_doors, GameState.DoorType.TORCHES_SWITCH)
 						GameSignals.door_opened.emit(GameState.DoorType.TORCHES_SWITCH)
+						show_popup = true
 					elif item == 8000:
 						if GameState.idols.size() < 3:
 							var idx:int = GameState.idols.size()
@@ -464,11 +587,17 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 							await temp_statue.ap_apply_vanilla_interact(idx)
 							temp_statue.queue_free()
 							return
+					else:
+						show_popup = true
+				_:
+					show_popup = true
 				
-	if c == null:
-		ModLoaderLog.warning("Handling non-pickup item id %d" % item, ArchipelagoMod.LOG_NAME)
-		# No collectible exists for this, let's show a generic popup
+	if show_popup:
+		ModLoaderLog.debug("Showing popup for incoming item id %d" % item, ArchipelagoMod.LOG_NAME)
 		CollectableAP.show_popup_for_item(get_item_info_for_incoming(network_item))
+	
+	if c == null:
+		# No collectible exists for this, we probably showed a popup or launched an animation
 		return
 
 	# Calls the collectable's (not CollectableAP's) code to actually receive the item.

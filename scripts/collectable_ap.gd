@@ -16,6 +16,8 @@ const ITEM_EMBLEM: PackedScene = preload("res://mods-unpacked/MayaXTG-Archipelag
 const FONT_MONOGRAM: Font = preload("res://gg/fonts/monogram-extended.ttf")
 const FONT_MOONSCRIPT: Font = preload("res://gg/fonts/moonscript.ttf")
 
+
+
 var location_id: int
 
 var room_index:Vector2i = Vector2i(-1, -1)
@@ -32,6 +34,9 @@ static func create_new(location: int, item_id: int) -> CollectableAP:
 		1001: s = ITEM_CONCH.instantiate()
 		1002: s = ITEM_LYRE.instantiate()
 		1003: s = ITEM_MARKERS.instantiate()
+		8000: 
+			s = ITEM_AP.instantiate()
+			s.setup_egg_crack()
 		_:
 			match item_id / 1000:
 				2: s = ITEM_PAGE.instantiate()
@@ -48,12 +53,13 @@ static func create_new(location: int, item_id: int) -> CollectableAP:
 				7:
 					s = ITEM_EMBLEM.instantiate()
 					s.setup_emblem(item_id)
-				8:
-					s = ITEM_AP.instantiate()
-					s.setup_egg_crack()
 				_:
 					s = ITEM_AP.instantiate()
-					ModLoaderLog.warning("Unsupported item ID %d" % item_id, ArchipelagoMod.LOG_NAME)
+					var item_name: String = ArchipelagoMod.instance.manager.item_id_to_name_by_game["MONOMOON"][item_id]
+					if item_name in ArchipelagoManager.ITEM_ASSETS:
+						s.setup_generic(item_name)
+					else:
+						ModLoaderLog.warning("Unsupported item ID %d" % item_id, ArchipelagoMod.LOG_NAME)
 	
 	s.location_id = location
 	return s
@@ -141,6 +147,18 @@ func setup_emblem(item_id: int) -> void:
 	$Squasher/Sprite/SelectedOutline.texture = icon
 	$Squasher/Sprite.material.set_shader_parameter("unlit_texture", sprites[1])
 	$Squasher/Sprite.material.set_shader_parameter("normalmap", sprites[2])
+
+
+func setup_generic(item_name: String) -> void:
+	var base: String = ArchipelagoManager.ASSET_DIR + ArchipelagoManager.ITEM_ASSETS[item_name]
+	if ResourceLoader.exists(base + ".png"):
+		icon = load(base + ".png")
+		$Squasher/Sprite.texture = icon
+		$Squasher/Sprite/SelectedOutline.texture = icon
+		if ResourceLoader.exists(base + "-unlit.png"):
+			$Squasher/Sprite.material.set_shader_parameter("unlit_texture", load(base + "-unlit.png"))
+		if ResourceLoader.exists(base + "-normal.png"):
+			$Squasher/Sprite.material.set_shader_parameter("normalmap", load(base + "-normal.png"))
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

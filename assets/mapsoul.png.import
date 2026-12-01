@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5jhvfd0hk00i"
-path="res://.godot/imported/progressive_acorn_unlit.png-0cbed695dffa029a4ea668895868a2a6.ctex"
+uid="uid://b62g0url8lsnp"
+path="res://.godot/imported/mapsoul.png-8dca123681e8069aa39c4a0f012ba3d5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/progressive_acorn_unlit.png"
-dest_files=["res://.godot/imported/progressive_acorn_unlit.png-0cbed695dffa029a4ea668895868a2a6.ctex"]
+source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/mapsoul.png"
+dest_files=["res://.godot/imported/mapsoul.png-8dca123681e8069aa39c4a0f012ba3d5.ctex"]
 
 [params]
 

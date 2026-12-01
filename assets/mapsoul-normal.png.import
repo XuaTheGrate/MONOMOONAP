@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7vkwvrq1it83"
-path="res://.godot/imported/moon_dust_normals.png-2ce564c5c5b5b028b51b4e3fa3fd0b7d.ctex"
+uid="uid://blqqwnmkast7i"
+path="res://.godot/imported/mapsoul-normal.png-36284467b411ecebb56e7923e7a043d9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/moon_dust_normals.png"
-dest_files=["res://.godot/imported/moon_dust_normals.png-2ce564c5c5b5b028b51b4e3fa3fd0b7d.ctex"]
+source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/mapsoul-normal.png"
+dest_files=["res://.godot/imported/mapsoul-normal.png-36284467b411ecebb56e7923e7a043d9.ctex"]
 
 [params]
 
@@ -21,7 +21,7 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1

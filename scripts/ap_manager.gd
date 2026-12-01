@@ -75,6 +75,15 @@ const PAGE_TYPE: Dictionary[int, BookPage.Type] = {
 	2028: BookPage.Type.EARTH_DRAGON_PUZZLE_HINT
 }
 
+const ABILITIES: Dictionary[int,String] = {
+	12000: 'Ability: Dizzy',
+	12001: 'Ability: Sleep',
+	12002: 'Ability: Roll',
+	12003: 'Ability: Progressive Roll',
+	12005: 'Ability: Self Infusion',
+	12006: 'Ability: Frame Locking',
+	12007: 'Ability: Extended Bounds'
+}
 
 const CHECKPOINT_LOCATIONS: Dictionary[int,int] = {
 	1: 10000,
@@ -209,6 +218,18 @@ const COMPASS_IDS: Dictionary[int, Array] = {
 }
 
 const EGG_CRACK_ITEM_ID:int = 8000
+const ASSET_DIR: String = "res://mods-unpacked/MayaXTG-Archipelago/assets/"
+const ITEM_ASSETS: Dictionary[String, String] = {
+	"Braziers": "braziersoul",
+	"Rail Platforms": "gearsoul",
+	"Mech": "mechsoul",
+	"Moonlight Platforms": "moonblocksoul",
+	"Nothing": "moon_dust",
+	"Progressive Acorns+Squirrels": "progressive_acorn",
+	"Pulleys": "pulleysoul",
+	"Ability: Frame Locking": "mapsoul",
+	"Ability: Self Infusion": "playersoul",
+}
 
 signal ap_goal_reached(goal: ArchipelagoManager.Goal)
 
@@ -284,8 +305,10 @@ func get_sprite_override(item_id: int) -> Texture2D:
 		7001: return WATER_EMBLEM_SPRITE
 		7002: return STAR_EMBLEM_SPRITE
 		7003: return CROWN_EMBLEM_SPRITE
+		8000:
+			var idx:int = min(2,get_next_egg_crack())
+			return EGG_CRACK_SPRITES[idx]
 		8003: return BRAZIERS_SPRITE
-		8004: return AP_SPRITE #TODO (castle power)
 		_:
 			match item_id / 1000:
 				2: return PAGE_SPRITE
@@ -303,11 +326,12 @@ func get_sprite_override(item_id: int) -> Texture2D:
 						Collectable.Type.FRAGMENT_3: return MOON_FRAGMENT_3
 						Collectable.Type.FRAGMENT_4: return MOON_FRAGMENT_4
 					return MOON_FRAGMENT_1
-				8:
-					var idx:int = min(2,get_next_egg_crack())
-					return EGG_CRACK_SPRITES[idx]
-						
-	# Fallback
+	# Fallbacks
+	var item_name: String = item_id_to_name_by_game["MONOMOON"][item_id]
+	if item_name in ITEM_ASSETS:
+		var base: String = ASSET_DIR + ITEM_ASSETS[item_name]
+		if ResourceLoader.exists(base + ".png"):
+			return load(base + ".png")
 	ModLoaderLog.warning("Item ID '%d' wasn't found, falling back to AP sprite" % item_id, ArchipelagoMod.LOG_NAME)
 	return AP_SPRITE
 

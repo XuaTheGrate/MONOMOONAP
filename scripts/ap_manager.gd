@@ -496,10 +496,16 @@ func _on_node_added(node: Node) -> void:
 		node.add_sibling.call_deferred(ap)
 		node.queue_free()
 
+func _apply_abilities() -> void:
+	var dizzy_unlocked: bool = _save.items.get(12000, 0) > 0
+	GameGlobals.player.can_be_dizzy = dizzy_unlocked
+	GameGlobals.player.dizzy_duration = 9999 if dizzy_unlocked else 0
+
 func _on_outside_level_ready() -> void:
 	if get_tree().node_added.is_connected(_on_node_added):
 		get_tree().node_added.disconnect(_on_node_added)
 		_setup_complete = true
+		_apply_abilities()
 
 func _on_ap_location_collected(location: int) -> void:
 	while not _setup_complete:
@@ -613,6 +619,9 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 							return
 					else:
 						show_popup = true
+				12:
+					_apply_abilities()
+					show_popup = true
 				_:
 					show_popup = true
 				

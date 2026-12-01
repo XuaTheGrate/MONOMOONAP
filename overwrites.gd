@@ -66,3 +66,6 @@ func _init() -> void:
 	
 	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/objects/checkpoint.gd")
 	r.take_over_path("res://gg/scripts/game/objects/checkpoint.gd")
+	
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/player/sleep_timer.gd")
+	r.take_over_path("res://gg/scripts/game/player/sleep_timer.gd")

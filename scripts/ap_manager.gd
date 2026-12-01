@@ -501,6 +501,9 @@ func _apply_abilities() -> void:
 	GameGlobals.player.can_be_dizzy = dizzy_unlocked
 	GameGlobals.player.dizzy_duration = 9999 if dizzy_unlocked else 0
 
+func has_unlocked_sleep() -> bool:
+	return _save.items.get(12001, 0) > 0
+
 func _on_outside_level_ready() -> void:
 	if get_tree().node_added.is_connected(_on_node_added):
 		get_tree().node_added.disconnect(_on_node_added)

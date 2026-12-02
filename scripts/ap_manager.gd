@@ -393,6 +393,8 @@ func _ready() -> void:
 	GameSignals.request_save_game.connect(_on_request_save_game)
 	ap_goal_reached.connect(_on_ap_goal_reached)
 	GameSignals.helped_dragon.connect(_on_helped_dragon)
+	# moving process priority so cancelling roll happens on the same frame as roll start
+	process_physics_priority = 100
 
 func _on_request_save_game() -> void:
 	if _save != null:
@@ -708,4 +710,9 @@ func have_moon_pieces(at_least: int) -> bool:
 func have_item(ap_item_name:String) -> bool:
 	var item_id: int = item_name_to_id_by_game["MONOMOON"][ap_item_name]
 	return item_id in _save.items
-	
+
+func _physics_process(_delta: float) -> void:
+	if not _setup_complete:
+		return
+	if GameGlobals.player.is_rolling and not has_unlocked_roll():
+		GameGlobals.player.stop_sliding()

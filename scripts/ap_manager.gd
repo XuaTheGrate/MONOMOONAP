@@ -224,12 +224,14 @@ const ITEM_ASSETS: Dictionary[String, String] = {
 	"Rail Platforms": "gearsoul",
 	"Mech": "mechsoul",
 	"Moonlight Platforms": "moonblocksoul",
-	"Nothing": "moon_dust",
+	"Moon Dust": "moon_dust",
 	"Progressive Acorns+Squirrels": "progressive_acorn",
 	"Pulleys": "pulleysoul",
 	"Ability: Frame Locking": "mapsoul",
 	"Ability: Self Infusion": "playersoul",
 }
+
+var traps: TrapManager
 
 signal ap_goal_reached(goal: ArchipelagoManager.Goal)
 
@@ -395,6 +397,10 @@ func _ready() -> void:
 	GameSignals.helped_dragon.connect(_on_helped_dragon)
 	# moving process priority so we can stop roll on the same frame as it starts
 	process_physics_priority = 100
+	# instatiates the trap manager
+	if traps == null:
+		traps = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/traps.gd").new()
+		add_child(traps)
 
 func _on_request_save_game() -> void:
 	if _save != null:
@@ -644,6 +650,9 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 						show_popup = true
 				12:
 					_apply_dizzy_ability()
+					show_popup = true
+				13:
+					traps.trigger(item)
 					show_popup = true
 				_:
 					show_popup = true

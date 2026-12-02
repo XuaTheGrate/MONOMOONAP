@@ -170,8 +170,8 @@ func _ready() -> void:
 			await GameGlobals.map.ready_to_paint
 		GameGlobals.map.paint_ap(self)
 	if progresion_item_particles:
-		var scout: APWSClasses.NetworkItem = ArchipelagoMod.instance.manager.scouts[location_id]
-		if scout.flags & 0b0001 == 0b0001:
+		var scout: APWSClasses.NetworkItem = ArchipelagoMod.instance.manager.scouts.get(location_id)
+		if scout and scout.flags & 0b0001 == 0b0001:
 			progresion_item_particles.visible = true
 		
 

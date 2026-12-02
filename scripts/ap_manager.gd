@@ -393,7 +393,7 @@ func _ready() -> void:
 	GameSignals.request_save_game.connect(_on_request_save_game)
 	ap_goal_reached.connect(_on_ap_goal_reached)
 	GameSignals.helped_dragon.connect(_on_helped_dragon)
-	# moving process priority so cancelling roll happens on the same frame as roll start
+	# moving process priority so we can stop roll on the same frame as it starts
 	process_physics_priority = 100
 
 func _on_request_save_game() -> void:
@@ -726,3 +726,8 @@ func _physics_process(_delta: float) -> void:
 		return
 	if GameGlobals.player.is_rolling and not has_unlocked_roll():
 		GameGlobals.player.stop_sliding()
+	
+	if self.slot_data['progressive_roll']:
+		if GameGlobals.player._did_roll_bump and not has_unlocked_roll_bonk():
+			GameGlobals.player.velocity = Vector2.ZERO
+			GameGlobals.player.stop_sliding()

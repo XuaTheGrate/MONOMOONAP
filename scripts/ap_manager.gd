@@ -440,7 +440,7 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	for item: APWSClasses.NetworkItem in await ArchipelagoMod.instance.get_location_scouts(all_location_ids):
 		scouts[item.location] = item
 	
-	for i in _save.locations:
+	for i:int in _save.locations:
 		# in case we disconnect during play
 		ArchipelagoMod.instance.ws.queue_send_location(i)
 
@@ -504,10 +504,16 @@ func _apply_dizzy_ability() -> void:
 	GameGlobals.player.dizzy_duration = 9999 if dizzy_unlocked else 0
 
 func has_unlocked_sleep() -> bool:
-	return _save.items.get(12001, 0) > 0
+	return have_item('Ability: Sleep')
 	
 func has_unlocked_roll() -> bool:
-	return _save.items.get(12003, 0) > 0 or _save.items.get(12002, 0) > 0
+	return have_items('Ability: Progressive Roll', 1) or have_item('Ability: Roll')
+
+func has_unlocked_roll_bonk() -> bool:
+	return have_items('Ability: Progressive Roll', 2) or have_item('Ability: Roll')
+
+func has_unlocked_roll_smash() -> bool:
+	return have_items('Ability: Progressive Roll', 3) or have_item('Ability: Roll')
 
 func _on_outside_level_ready() -> void:
 	if get_tree().node_added.is_connected(_on_node_added):
@@ -706,10 +712,14 @@ func get_item_info_at(location:int) -> ItemDisplayInfo:
 func have_moon_pieces(at_least: int) -> bool:
 	return _save.moon_fragments >= at_least
 
-## Works for unique items that aren't stored outside of _save.items
+## Works for unique items stored in _save.items
 func have_item(ap_item_name:String) -> bool:
 	var item_id: int = item_name_to_id_by_game["MONOMOON"][ap_item_name]
 	return item_id in _save.items
+## Works for items stored in _save.items
+func have_items(ap_item_name:String, at_least: int) -> bool:
+	var item_id: int = item_name_to_id_by_game["MONOMOON"][ap_item_name]
+	return _save.items.get(item_id, 0) >= at_least
 
 func _physics_process(_delta: float) -> void:
 	if not _setup_complete:

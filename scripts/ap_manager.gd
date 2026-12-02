@@ -515,6 +515,9 @@ func has_unlocked_roll_bonk() -> bool:
 func has_unlocked_roll_smash() -> bool:
 	return have_items('Ability: Progressive Roll', 3) or have_item('Ability: Roll')
 
+func has_unlocked_eye_infusion() -> bool:
+	return have_item('Ability: Self Infusion')
+
 func _on_outside_level_ready() -> void:
 	if get_tree().node_added.is_connected(_on_node_added):
 		get_tree().node_added.disconnect(_on_node_added)

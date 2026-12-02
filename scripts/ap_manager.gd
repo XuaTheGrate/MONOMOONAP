@@ -503,6 +503,9 @@ func _apply_dizzy_ability() -> void:
 	GameGlobals.player.can_be_dizzy = dizzy_unlocked
 	GameGlobals.player.dizzy_duration = 9999 if dizzy_unlocked else 0
 
+func has_unlocked_offscreen_moon() -> bool:
+	return have_item('Ability: Extended Bounds')
+
 func has_unlocked_frame_locking() -> bool:
 	return have_item('Ability: Frame Locking')
 

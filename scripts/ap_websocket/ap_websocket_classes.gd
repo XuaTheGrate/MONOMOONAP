@@ -313,3 +313,10 @@ class DataPackage extends RefCounted:
 	var data: Dictionary
 	func _init(json: Dictionary) -> void:
 		data = json["data"]
+		
+## Sent when there is a need to update information about the present game session.
+class RoomUpdate extends RefCounted:
+	## May be a partial update, containing new locations that were checked, especially from a coop partner in the same slot.
+	var checked_locations: Array[int]
+	func _init(json: Dictionary) -> void:
+		checked_locations.assign(json.get('checked_locations', []))

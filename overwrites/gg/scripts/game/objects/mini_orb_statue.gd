@@ -6,7 +6,9 @@ const LOCATIONS:Dictionary[int, int] = {
 	2: 8001
 }
 
-func _ready() -> void :
+func _ready() -> void:
+	ArchipelagoManager.instance.statue_by_location_id[LOCATIONS[id]] = self
+
 	_is_on = LOCATIONS[id] not in ArchipelagoMod.instance.manager._save.locations
 
 	_room_index = GameGlobals.get_room_index(global_position)
@@ -29,14 +31,10 @@ func _ready() -> void :
 	GG.safe_connect(GameSignals.entered_new_room, _on_entered_new_room)
 	_on_entered_new_room(_room_index)
 
-func _on_player_interact_area_interacted() -> void :
-	if not _is_on: return
-	_is_on = false
-	interact_sfx.play()
-	## NOTE: AP hook
-	ArchipelagoMod.instance.ap_location_collected.emit(LOCATIONS[id])
-	
+func disable() -> void:
 	# Disable statue
+	_is_on = false
+	player_interact_area._was_interacted = true
 	animation_player.play(&"off")
 	for node: Node in disable_when_off:
 		GG.set_disabled_and_hide(node)
@@ -44,6 +42,16 @@ func _on_player_interact_area_interacted() -> void :
 	
 	# Remove hand from seeker
 	GameGlobals.inventory.compass.hide_arm_for_room(_room_index)
+	
+
+func _on_player_interact_area_interacted() -> void :
+	if not _is_on: return
+	interact_sfx.play()
+
+	## NOTE: AP hook
+	ArchipelagoManager.instance.check_location_with_popup(LOCATIONS[id])
+
+	disable()
 
 func ap_apply_vanilla_interact(idx:int) -> void:
 	interact_music.play(Callable(), SoundBus.MUSIC_BUS)

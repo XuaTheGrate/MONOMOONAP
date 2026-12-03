@@ -29,6 +29,7 @@ signal packet_connection_refused(packet: APWSClasses.ConnectionRefused)
 signal packet_connected(packet: APWSClasses.Connected)
 signal packet_location_info(packet: APWSClasses.LocationInfo)
 signal packet_received_items(packet: APWSClasses.ReceivedItems)
+signal packet_room_update(packet: APWSClasses.RoomUpdate)
 # NOTICE: Use THIS one for reading cached packets as well as received ones
 signal packet_data_package(packet: APWSClasses.DataPackage)
 # NOTICE: THIS one handles receiving packages ONLY via the websocket, don't use this one
@@ -240,6 +241,9 @@ func _process_packet(packet: String) -> void:
 			"DataPackage":
 				var r: APWSClasses.DataPackage = APWSClasses.DataPackage.new(pack)
 				packet_data_package_received.emit(r)
+			"RoomUpdate":
+				var r: APWSClasses.RoomUpdate = APWSClasses.RoomUpdate.new(pack)
+				packet_room_update.emit(r)
 
 func _on_packet_connection_refused(packet: APWSClasses.ConnectionRefused) -> void:
 	var reason: String = "\n".join(packet.errors)

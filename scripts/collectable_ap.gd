@@ -23,7 +23,7 @@ var location_id: int
 var room_index:Vector2i = Vector2i(-1, -1)
 var is_in_darkness:bool = false
 
-@onready var progresion_item_particles: GPUParticles2D = %ProgressionItemParticles
+@onready var progresion_item_particles: GPUParticles2D = get_node_or_null("%ProgressionItemParticles")
 
 static func create_new(location: int, item_id: int) -> CollectableAP:
 	var s: CollectableAP

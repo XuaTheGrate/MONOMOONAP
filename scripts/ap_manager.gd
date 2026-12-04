@@ -38,7 +38,7 @@ const EGG_CRACK_UNLIT: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-
 const EGG_CRACK_NORMAL: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg1-normal.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg2-normal.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg3-normal.png")]
 
 const FONT_MONOGRAM: Font = preload("res://gg/fonts/monogram-extended.ttf")
-const FONT_MOONSCRIPT: Font = preload("res://gg/fonts/moonscript.ttf")
+const FONT_MOONSCRIPT: Font = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/fonts/moonscript_with_digits.ttf")
 
 const MAX_ORB_COUNT:int = 7
 const COLOUR_PROGRESSION:Color = Color('AF99EF')
@@ -715,7 +715,7 @@ static func format_text(text: String) -> String:
 	if use_moonscript:
 		text = text.to_upper().replace("[", "[lb]")  # escapes "["
 		
-		var re :RegEx = RegEx.create_from_string("[^A-Z ]+")
+		var re :RegEx = RegEx.create_from_string("[^A-Z0-9 ]+")
 		text = re.sub(text, "[font_size=16]$0[/font_size]", true)
 	else:
 		text = text.replace("[", "[lb]")

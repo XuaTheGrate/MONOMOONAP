@@ -164,9 +164,11 @@ var collectible_by_item_id: Dictionary[int, RawCollectible] = {}
 var collectible_by_location_id: Dictionary[int, RawCollectible] = {}
 var collectible_by_node_name: Dictionary[String, RawCollectible] = {}
 
+# For disabling locations cause by a /collect
 var ap_collectible_by_location_id: Dictionary[int, CollectableAP] = {}
 var statue_by_location_id: Dictionary[int, MiniOrbStatue] = {}
 var dragon_by_location_id: Dictionary[int, Dragon] = {}
+var checkpoint_by_location_id: Dictionary[int, Checkpoint] = {}
 
 
 var _setup_complete: bool = false
@@ -358,10 +360,15 @@ func _on_packet_room_update(packet: APWSClasses.RoomUpdate) -> void:
 			disable_location_if_ap_collectible(location_id)
 			disable_location_if_statue(location_id)
 			disable_location_if_dragon(location_id)
+			disable_location_if_checkpoint(location_id)
 			#TODO: disable_location_if_constellation
-			#TODO: disable_location_if_sky_shrine
 			
 			
+func disable_location_if_checkpoint(location_id:int)->void:
+	var cp: Checkpoint = checkpoint_by_location_id.get(location_id)
+	if is_instance_valid(cp):
+		cp.restore_original_texture()
+	
 
 func disable_location_if_ap_collectible(location_id:int)->void:
 	var ap: CollectableAP = ap_collectible_by_location_id.get(location_id)
@@ -369,8 +376,6 @@ func disable_location_if_ap_collectible(location_id:int)->void:
 		ap.collected.emit()
 		ap._collected = true
 		ap.queue_free()
-	else:
-		ap_collectible_by_location_id.erase(location_id)
 
 func disable_location_if_statue(location_id:int)->void:
 	var statue: MiniOrbStatue = statue_by_location_id.get(location_id)
@@ -476,6 +481,9 @@ func _on_outside_level_ready() -> void:
 		get_tree().node_added.disconnect(_on_node_added)
 		_setup_complete = true
 		_apply_dizzy_ability()
+		
+func is_checkpoint_sanity() -> bool:
+	return slot_data["checkpoint_sanity"]
 
 func _on_ap_location_collected(location: int) -> void:
 	while not _setup_complete:

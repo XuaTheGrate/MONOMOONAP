@@ -1,7 +1,7 @@
 @tool
 extends "res://gg/scripts/game/objects/checkpoint.gd"
 
-const AP_TEXTURE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/checkpointap.png")
+const AP_TEXTURE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/checkpointap2.png")
 const AP_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/checkpointap-normal.png")
 
 # Shared material

@@ -88,121 +88,6 @@ const ABILITIES: Dictionary[int,String] = {
 	12007: 'Ability: Extended Bounds'
 }
 
-# TODO: move to other file
-const CHECKPOINT_LOCATIONS: Dictionary[int,int] = {
-	1: 10000,
-	2: 10001,
-	3: 10002,
-	4: 10003,
-	5: 10004,
-	6: 10005,
-	7: 10006,
-	8: 10007,
-	9: 10008,
-	10: 10009,
-	11: 10010,
-	12: 10011,
-	13: 10012,
-	14: 10013,
-	15: 10014,
-	16: 10015,
-	17: 10016,
-	18: 10017,
-	19: 10018,
-	20: 10019,
-	21: 10020,
-	22: 10021,
-	23: 10022,
-	24: 10023,
-	25: 10024,
-	26: 10025,
-	27: 10026,
-	28: 10027,
-	29: 10028,
-	30: 10029,
-	31: 10030,
-	32: 10031,
-	33: 10032,
-	34: 10033,
-	35: 10034,
-	36: 10035,
-	37: 10036,
-	38: 10037,
-	39: 10038,
-	40: 10039,
-	41: 10040,
-	42: 10041,
-	43: 10042,
-	44: 10043,
-	45: 10044,
-	46: 10045,
-	47: 10046,
-	48: 10047,
-	49: 10048,
-	50: 10049,
-	51: 10050,
-	52: 10051,
-	53: 10052,
-	54: 10053,
-	55: 10054,
-	56: 10055,
-	57: 10056,
-	58: 10057,
-	59: 10058,
-	60: 10059,
-	61: 10060,
-	62: 10061,
-	63: 10062,
-	64: 10063,
-	65: 10064,
-	66: 10065,
-	67: 10066,
-	68: 10067,
-	69: 10068,
-	70: 10069,
-	71: 10070,
-	72: 10071,
-	73: 10072,
-	74: 10073,
-	75: 10074,
-	76: 10075,
-	77: 10076,
-	78: 10077,
-	79: 10078,
-	80: 10079,
-	81: 10080,
-	82: 10081,
-	83: 10082,
-	84: 10083,
-	85: 10084,
-	86: 10085,
-	87: 10086,
-	88: 10087,
-	89: 10088,
-	90: 10089,
-	91: 10090,
-	92: 10091,
-	93: 10092,
-	94: 10093,
-	95: 10094,
-	96: 10095,
-	97: 10096,
-	98: 10097,
-	99: 10098,
-	100: 10099,
-	101: 10100,
-	102: 10101,
-	103: 10102,
-	104: 10103,
-	105: 10104,
-	106: 10105,
-	107: 10106,
-	108: 10107,
-	109: 10108,
-	110: 10109,
-	111: 10110
-}
-
 const RELICS: Dictionary[int, int] = {
 	5000: 1,
 	5001: 5,
@@ -272,7 +157,6 @@ var item_id_to_name_by_game: Dictionary[String, Dictionary] = {}
 var item_name_to_id_by_game: Dictionary[String, Dictionary] = {}
 var slot_info: Dictionary[int,APWSClasses.NetworkSlot] = {}
 
-var all_location_ids: Array[int] = []
 var collectibles: Array[RawCollectible] = []
 var collectible_by_location_name: Dictionary[String, RawCollectible] = {}
 var collectible_by_item_name: Dictionary[String, RawCollectible] = {}
@@ -392,10 +276,6 @@ func _init() -> void:
 		if item_name not in collectible_by_item_name:
 			collectible_by_item_name[item_name] = raw
 			collectible_by_item_id[item_id] = raw
-		if ap_id not in all_location_ids:
-			all_location_ids.append(ap_id)
-	for checkpoint_id:int in CHECKPOINT_LOCATIONS:
-		all_location_ids.append(CHECKPOINT_LOCATIONS[checkpoint_id])
 
 func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
@@ -455,6 +335,7 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	slot_data = packet.slot_data
 	goal = slot_data['goal']
 	slot_info = packet.slot_info
+	var all_location_ids: Array[int] = packet.checked_locations + packet.missing_locations
 	
 	for item: APWSClasses.NetworkItem in await ArchipelagoMod.instance.get_location_scouts(all_location_ids):
 		scouts[item.location] = item
@@ -463,13 +344,13 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 		# in case we disconnect during play
 		ArchipelagoMod.instance.ws.queue_send_location(i)
 	
-	# In case someone collected from our world
+	# Someone collected from our world while offline
 	for location_id:int in packet.checked_locations:
 		if location_id not in _save.locations:
 			_save.locations.append(location_id)
 
 func _on_packet_room_update(packet: APWSClasses.RoomUpdate) -> void:
-	# Someone collected from our world
+	# Someone just collected from our world
 	for location_id:int in packet.checked_locations:
 		if location_id not in _save.locations:
 			_save.locations.append(location_id)
@@ -485,6 +366,8 @@ func _on_packet_room_update(packet: APWSClasses.RoomUpdate) -> void:
 func disable_location_if_ap_collectible(location_id:int)->void:
 	var ap: CollectableAP = ap_collectible_by_location_id.get(location_id)
 	if is_instance_valid(ap):
+		ap.collected.emit()
+		ap._collected = true
 		ap.queue_free()
 	else:
 		ap_collectible_by_location_id.erase(location_id)
@@ -529,6 +412,9 @@ func _on_node_added(node: Node) -> void:
 			else:
 				location = collectible_by_node_name[node.name].location_id
 		
+		if node.get_parent() is SkyShrine:
+			node.get_parent().trophy_position = node.global_position
+		
 		if location in _save.locations:
 			ModLoaderLog.info("Skipping location %d as it's already collected" % location, ArchipelagoMod.LOG_NAME)
 			node.queue_free()
@@ -552,8 +438,8 @@ func _on_node_added(node: Node) -> void:
 		
 		if node.get_parent() is SkyShrine:
 			node.get_parent().trophy_override = ap
-		else:
-			ap_collectible_by_location_id[location] = ap
+
+		ap_collectible_by_location_id[location] = ap
 		
 		node.name = "BEINGDELETED"
 		node.add_sibling.call_deferred(ap)
@@ -800,10 +686,12 @@ func check_location_with_popup(location_id: int) -> void:
 	var is_new: bool = not has_checked_location(location_id)
 	ArchipelagoMod.instance.ap_location_collected.emit(location_id)
 	if is_new:
-		show_popup_for_location(location_id)
+		try_show_popup_for_location(location_id)
 
-func show_popup_for_location(location_id: int) -> void:
-	var scout: APWSClasses.NetworkItem = scouts[location_id]
+func try_show_popup_for_location(location_id: int) -> void:
+	var scout: APWSClasses.NetworkItem = scouts.get(location_id)
+	if not scout:
+		return
 	if scout.player == ArchipelagoMod.instance.player_id:
 		# If it's a local item, a popup will be created when receiving that item from the server
 		return

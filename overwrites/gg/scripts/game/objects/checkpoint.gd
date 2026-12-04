@@ -22,7 +22,7 @@ func activate(force: bool = false) -> void :
 		animation_player.queue(&"active")
 		SoundBus.checkpoint_new.play()
 		## </vanilla>
-		ArchipelagoManager.instance.check_location_with_popup(ArchipelagoManager.CHECKPOINT_LOCATIONS[id])
+		ArchipelagoManager.instance.check_location_with_popup(CheckpointLocations.BY_GAME_ID[id])
 		## <vanilla>
 	else:
 		animation_player.play(&"active")

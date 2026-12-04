@@ -177,7 +177,7 @@ func set_collected() -> void:
 
 func on_collected()->void:
 	await super()
-	ArchipelagoMod.instance.manager.show_popup_for_location(location_id)
+	ArchipelagoMod.instance.manager.try_show_popup_for_location(location_id)
 
 func spawn_collected_effect() -> Node2D:
 	var effect: Node2D = super ()

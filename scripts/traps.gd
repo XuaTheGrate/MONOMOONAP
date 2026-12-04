@@ -4,23 +4,31 @@ extends Node
 const DRUNK_DURATION: float = 10
 var _drunk_time_left: float = 0
 
-var _countdown: Label
+var _countdown: RichTextLabel
 var _use_moonscript: bool
 
 func _ready() -> void:
 	# For gui
-	# TODO: make this a scene
 	var layer:CanvasLayer = CanvasLayer.new()
 	layer.layer = 200
 	add_child(layer)
 	_use_moonscript = ArchipelagoMod.instance.manager.slot_data.get("moon_script_only", false)
+	
 	var font: Font = ArchipelagoManager.FONT_MOONSCRIPT if _use_moonscript else ArchipelagoManager.FONT_MONOGRAM
-	_countdown = Label.new()
-	_countdown.add_theme_font_override(&"font", font)
-	_countdown.add_theme_font_size_override(&"font_size", 16)
+	var font_size:int = 8 if _use_moonscript else 16
+	
+	_countdown = RichTextLabel.new()
+	_countdown.bbcode_enabled = true
+	_countdown.fit_content = true
+	_countdown.scroll_active = false
+	_countdown.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_countdown.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_countdown.add_theme_font_override("normal_font", font)
+	_countdown.add_theme_font_size_override("normal_font_size", font_size)
 	_countdown.position = Vector2(8, 8)
+	_countdown.size.x = 320
 	layer.add_child(_countdown)
-	_countdown.text = "TEST"
+	_countdown.text = ""
 
 func trigger(trap:int) -> void:
 	match trap:
@@ -61,8 +69,7 @@ func _process_countdown(_delta: float) -> void:
 	if _drunk_time_left > 0:
 		_countdown.text += "\nDrunk Moon %ds" % ceil(_drunk_time_left)
 	
-	if _use_moonscript:
-		_countdown.text = _countdown.text.to_upper()
+	_countdown.text = ArchipelagoManager.format_text(_countdown.text)
 
 
 func _process(delta: float) -> void:

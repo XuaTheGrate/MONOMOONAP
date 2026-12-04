@@ -292,10 +292,6 @@ func _ready() -> void:
 	GameSignals.helped_dragon.connect(_on_helped_dragon)
 	# moving process priority so we can stop roll on the same frame as it starts
 	process_physics_priority = 100
-	# instatiates the trap manager
-	if traps == null:
-		traps = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/traps.gd").new()
-		add_child(traps)
 
 func _on_request_save_game() -> void:
 	if _save != null:
@@ -350,6 +346,11 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	for location_id:int in packet.checked_locations:
 		if location_id not in _save.locations:
 			_save.locations.append(location_id)
+	
+	# Instatiates the trap manager
+	if traps == null:
+		traps = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/traps.gd").new()
+		add_child(traps)
 
 func _on_packet_room_update(packet: APWSClasses.RoomUpdate) -> void:
 	# Someone just collected from our world
@@ -707,6 +708,20 @@ func try_show_popup_for_location(location_id: int) -> void:
 	var info: ArchipelagoManager.ItemDisplayInfo = ArchipelagoMod.instance.manager.get_item_info_at(location_id)
 	show_popup_for_item(info)
 
+## NOTE: to handle moonscript_only option
+static func format_text(text: String) -> String:
+	var use_moonscript: bool = instance.slot_data.get("moon_script_only", false)
+	
+	if use_moonscript:
+		text = text.to_upper().replace("[", "[lb]")  # escapes "["
+		
+		var re :RegEx = RegEx.create_from_string("[^A-Z ]+")
+		text = re.sub(text, "[font_size=16]$0[/font_size]", true)
+	else:
+		text = text.replace("[", "[lb]")
+	
+	return text
+
 func show_popup_for_item(info: ArchipelagoManager.ItemDisplayInfo) -> void:
 	var temp: CollectableAP = CollectableAP.create_new(-1, -1)
 	temp.type = ArchipelagoMod.AP_COLLECTABLE_TYPE
@@ -717,7 +732,7 @@ func show_popup_for_item(info: ArchipelagoManager.ItemDisplayInfo) -> void:
 	GameGlobals.inventory.get_parent().add_child(popup)
 	popup.get_node('Instruction').visible = false
 	
-	var use_moonscript: bool = ArchipelagoMod.instance.manager.slot_data.get("moon_script_only", false)
+	var use_moonscript: bool = slot_data.get("moon_script_only", false)
 	var font: Font = FONT_MOONSCRIPT if use_moonscript else FONT_MONOGRAM
 	var font_size:int = 8 if use_moonscript else 16
 	
@@ -725,17 +740,8 @@ func show_popup_for_item(info: ArchipelagoManager.ItemDisplayInfo) -> void:
 	var name_text: String = "%s's" % info.player_name if info.player_name else ""
 	var item_text: String = info.item_name
 	
-	if use_moonscript:
-		name_text = name_text.to_upper().replace("[", "[lb]")  # escapes "["
-		item_text = item_text.to_upper().replace("[", "[lb]")
-		
-		var re :RegEx = RegEx.create_from_string("[^A-Z ]+")
-		name_text = re.sub(name_text, "[font_size=16]$0[/font_size]", true)
-		item_text = re.sub(item_text, "[font_size=16]$0[/font_size]", true)
-	else:
-		name_text = name_text.replace("[", "[lb]")
-		item_text = item_text.replace("[", "[lb]")
-		
+	item_text = format_text(item_text)
+	name_text = format_text(name_text)
 		
 	var text :String = "%s [color=#%s]%s[/color]" % [
 		name_text,

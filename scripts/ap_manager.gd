@@ -134,6 +134,7 @@ const ITEM_ASSETS: Dictionary[String, String] = {
 }
 
 var traps: TrapManager
+var puzzle_randomizer: PuzzleRandomizer
 
 signal ap_goal_reached(goal: ArchipelagoManager.Goal)
 
@@ -249,7 +250,7 @@ func get_sprite_override(item_id: int) -> Texture2D:
 
 static func get_next_egg_crack() -> int:
 	return GameState.idols.size()
-	
+
 static func get_next_fragment() -> Collectable.Type:
 	var fragment_types: Array[int] = [Collectable.Type.FRAGMENT_1, Collectable.Type.FRAGMENT_2, Collectable.Type.FRAGMENT_3, Collectable.Type.FRAGMENT_4]
 	for i: int in fragment_types.size():
@@ -304,6 +305,10 @@ func _ready() -> void:
 	GameSignals.helped_dragon.connect(_on_helped_dragon)
 	# moving process priority so we can stop roll on the same frame as it starts
 	process_physics_priority = 100
+	
+	if not is_instance_valid(puzzle_randomizer):
+		puzzle_randomizer = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/puzzle_randomizer.gd").new()
+		add_child(puzzle_randomizer)
 
 func _on_request_save_game() -> void:
 	if _save != null:
@@ -311,6 +316,9 @@ func _on_request_save_game() -> void:
 
 func _on_packet_room_info(packet: APWSClasses.RoomInfo) -> void:
 	_seed = packet.seed_name
+
+func get_seed() -> String:
+	return _seed
 
 func _on_packet_data_package(packet: APWSClasses.DataPackage) -> void:
 	#ModLoaderLog.info(JSON.stringify(packet.data, "\t"), ArchipelagoMod.LOG_NAME)
@@ -363,7 +371,7 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 		if location_id not in _save.locations:
 			_save.locations.append(location_id)
 	
-	# Instatiates the trap manager
+	# Instatiates the trap manager, it needs slot data
 	if not is_instance_valid(traps):
 		traps = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/traps.gd").new()
 		add_child(traps)
@@ -412,13 +420,21 @@ func disable_location_if_dragon(location_id:int)->void:
 		dragon.animation_player.play(&"after_moon")
 		dragon.interact_area.set_not_interactable()
 
+var _mesh_book: MeshBook
+var _castle_power_device: CastlePowerDevice
 
 func _on_node_added(node: Node) -> void:
 	if node.name == "OutsideLevel":
 		for location_id:int in _save.locations:
+			# needed to be moved here where the nodes were instantiated but not yet _ready
 			disable_location_if_constellation(location_id)
 			disable_location_if_dragon(location_id)
 		node.ready.connect(_on_outside_level_ready, CONNECT_ONE_SHOT)
+	
+	if node is MeshBook:
+		_mesh_book = node
+	if node is CastlePowerDevice:
+		_castle_power_device = node
 	
 	if node is Collectable and node is not CollectableAP:
 		var location: int
@@ -506,6 +522,8 @@ func _on_outside_level_ready() -> void:
 		get_tree().node_added.disconnect(_on_node_added)
 		_setup_complete = true
 		_apply_dizzy_ability()
+	if slot_data.get("randomize_puzzles", false):
+		puzzle_randomizer.randomize_power_switch(_mesh_book, _castle_power_device)
 		
 func is_checkpoint_sanity() -> bool:
 	return slot_data["checkpoint_sanity"]

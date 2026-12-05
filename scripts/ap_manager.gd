@@ -99,11 +99,24 @@ const RELICS: Dictionary[int, int] = {
 	5007: 0
 }
 
+const CONSTELLATION_IDS: Dictionary[int, int] = {
+	6000: 1,
+	6001: 3,
+	6002: 4,
+	6003: 2,
+}
+
 const COMPASS_IDS: Dictionary[int, Array] = {
 	3000: [2,3,4,5,7,17,21],
 	3100: [11,12,13,14,15,20,27],
 	3200: [6,10,22,23,24,25,26],
 	3300: [0,1,8,9,16,18,19]
+}
+
+const DRAGON_ELEMENTS: Dictionary[int, GameGlobals.Element] = {
+	7000: GameGlobals.Element.EARTH,
+	7001: GameGlobals.Element.WATER,
+	7002: GameGlobals.Element.SKY,
 }
 
 const EGG_CRACK_ITEM_ID:int = 8000
@@ -362,9 +375,13 @@ func _on_packet_room_update(packet: APWSClasses.RoomUpdate) -> void:
 			disable_location_if_statue(location_id)
 			disable_location_if_dragon(location_id)
 			disable_location_if_checkpoint(location_id)
-			#TODO: disable_location_if_constellation
+			disable_location_if_constellation(location_id)
 			
-			
+
+func disable_location_if_constellation(location_id:int) -> void:
+	if location_id in CONSTELLATION_IDS:
+		GameState.constellation_solved(CONSTELLATION_IDS[location_id])
+
 func disable_location_if_checkpoint(location_id:int)->void:
 	var cp: Checkpoint = checkpoint_by_location_id.get(location_id)
 	if is_instance_valid(cp):
@@ -384,16 +401,20 @@ func disable_location_if_statue(location_id:int)->void:
 		statue.disable()
 	
 func disable_location_if_dragon(location_id:int)->void:
+	if location_id in DRAGON_ELEMENTS:
+		GameSignals.helped_dragon.emit(DRAGON_ELEMENTS[location_id])
+	
 	var dragon: Dragon = dragon_by_location_id.get(location_id)
 	if dragon:
 		dragon.animation_player.play(&"after_moon")
 		dragon.interact_area.set_not_interactable()
-		GameSignals.helped_dragon.emit(dragon.element)
-	
 
 
 func _on_node_added(node: Node) -> void:
 	if node.name == "OutsideLevel":
+		for location_id:int in _save.locations:
+			disable_location_if_constellation(location_id)
+			disable_location_if_dragon(location_id)
 		node.ready.connect(_on_outside_level_ready, CONNECT_ONE_SHOT)
 	
 	if node is Collectable and node is not CollectableAP:
@@ -629,10 +650,11 @@ func _on_helped_dragon(element: GameGlobals.Element)->void:
 		GameGlobals.Element.EARTH:
 			location_id = 7000
 		GameGlobals.Element.WATER:
-				location_id = 7001
+			location_id = 7001
 		GameGlobals.Element.SKY:
-				location_id = 7002
-	check_location_with_popup(location_id)
+			location_id = 7002
+	if not has_checked_location(location_id):
+		check_location_with_popup(location_id)
 
 static func item_colour_from_scout(scout: APWSClasses.NetworkItem) -> Color:
 	if scout.flags & 0b0001 == 0b0001:

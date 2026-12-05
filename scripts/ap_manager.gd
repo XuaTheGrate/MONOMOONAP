@@ -808,6 +808,10 @@ func reset() -> void:
 	scouts.clear()
 	if is_instance_valid(traps):
 		traps.queue_free()
+	_cached_orb_count = {3000: 0, 3100: 0, 3200: 0, 3300: 0}
+	_cached_moon_fragment_count = 0
+	_cached_golden_quill_count = 0
+	_cached_items.clear()
 
 func _physics_process(_delta: float) -> void:
 	if not _setup_complete:

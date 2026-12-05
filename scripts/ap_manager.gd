@@ -293,8 +293,7 @@ func _init() -> void:
 			collectible_by_item_id[item_id] = raw
 
 func _ready() -> void:
-	get_tree().node_added.connect(_on_node_added)
-	ArchipelagoMod.instance.ws.packet_connected.connect(_on_packet_connected, CONNECT_ONE_SHOT)
+	ArchipelagoMod.instance.ws.packet_connected.connect(_on_packet_connected)
 	ArchipelagoMod.instance.ws.packet_room_info.connect(_on_packet_room_info)
 	ArchipelagoMod.instance.ws.packet_room_update.connect(_on_packet_room_update)
 	ArchipelagoMod.instance.ws.packet_data_package.connect(_on_packet_data_package)
@@ -308,7 +307,7 @@ func _ready() -> void:
 
 func _on_request_save_game() -> void:
 	if _save != null:
-		_save.save_to_disk(_seed)
+		_save.save_to_disk(_seed, ArchipelagoMod.instance.player_id)
 
 func _on_packet_room_info(packet: APWSClasses.RoomInfo) -> void:
 	_seed = packet.seed_name
@@ -342,12 +341,16 @@ var slot_data: Dictionary = {}
 var goal: Goal
 
 func _on_packet_connected(packet: APWSClasses.Connected) -> void:
-	_save = ArchipelagoSave.load_from_disk(_seed)
+	if not get_tree().node_added.is_connected(_on_node_added):
+		get_tree().node_added.connect(_on_node_added)
+	_setup_complete = false
+	
+	_save = ArchipelagoSave.load_from_disk(_seed, packet.slot)
 	slot_data = packet.slot_data
 	goal = slot_data['goal']
 	slot_info = packet.slot_info
-	var all_location_ids: Array[int] = packet.checked_locations + packet.missing_locations
 	
+	var all_location_ids: Array[int] = packet.checked_locations + packet.missing_locations	
 	for item: APWSClasses.NetworkItem in await ArchipelagoMod.instance.get_location_scouts(all_location_ids):
 		scouts[item.location] = item
 	
@@ -361,7 +364,7 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 			_save.locations.append(location_id)
 	
 	# Instatiates the trap manager
-	if traps == null:
+	if not is_instance_valid(traps):
 		traps = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/traps.gd").new()
 		add_child(traps)
 
@@ -795,6 +798,16 @@ func show_popup_for_item(info: ArchipelagoManager.ItemDisplayInfo) -> void:
 	temp.display_name = 'ITEM '
 	popup.show_popup(temp)
 	SoundBus.item_collect.play()
+
+func reset() -> void:
+	_setup_complete = false
+	ap_collectible_by_location_id.clear()
+	statue_by_location_id.clear()
+	dragon_by_location_id.clear()
+	checkpoint_by_location_id.clear()
+	scouts.clear()
+	if is_instance_valid(traps):
+		traps.queue_free()
 
 func _physics_process(_delta: float) -> void:
 	if not _setup_complete:

@@ -5,17 +5,17 @@ const DRUNK_DURATION: float = 10
 var _drunk_time_left: float = 0
 
 var _countdown: RichTextLabel
-var _use_moonscript: bool
+
 
 func _ready() -> void:
 	# For gui
 	var layer:CanvasLayer = CanvasLayer.new()
 	layer.layer = 200
 	add_child(layer)
-	_use_moonscript = ArchipelagoMod.instance.manager.slot_data.get("moon_script_only", false)
+	var use_moonscript: bool = ArchipelagoMod.instance.manager.slot_data.get("moon_script_only", false)
 	
-	var font: Font = ArchipelagoManager.FONT_MOONSCRIPT if _use_moonscript else ArchipelagoManager.FONT_MONOGRAM
-	var font_size:int = 8 if _use_moonscript else 16
+	var font: Font = ArchipelagoManager.FONT_MOONSCRIPT if use_moonscript else ArchipelagoManager.FONT_MONOGRAM
+	var font_size:int = 8 if use_moonscript else 16
 	
 	_countdown = RichTextLabel.new()
 	_countdown.bbcode_enabled = true

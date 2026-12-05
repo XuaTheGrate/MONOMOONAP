@@ -63,6 +63,11 @@ static var _did_autorun: bool
 
 func _ready() -> void :
 	if Engine.is_editor_hint(): return
+
+	if ArchipelagoMod.instance.ws.is_connected_to_ap():
+		ArchipelagoMod.instance.disconnect_from_ap()
+	ArchipelagoManager.instance.reset()
+	
 	StartupProfiler.mark(&"main_menu_ready")
 	_last_frame_usec = Time.get_ticks_usec()
 

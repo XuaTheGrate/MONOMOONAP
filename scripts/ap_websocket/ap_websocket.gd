@@ -35,6 +35,9 @@ signal packet_data_package(packet: APWSClasses.DataPackage)
 # NOTICE: THIS one handles receiving packages ONLY via the websocket, don't use this one
 signal packet_data_package_received(packet: APWSClasses.DataPackage)
 
+func is_connected_to_ap() -> bool:
+	return _connected
+
 func _init() -> void:
 	packet_connection_refused.connect(_on_packet_connection_refused)
 	packet_connected.connect(_on_packet_connected)

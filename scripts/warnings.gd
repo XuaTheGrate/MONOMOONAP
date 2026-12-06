@@ -37,5 +37,5 @@ func _process(_delta: float) -> void:
 	_label.text = ""
 	
 	if _is_disconnected_in_game():
-		_label.text += 'Disconnected from server!'
+		_label.text += 'Disconnected from Archipelago\nQuit to Menu and reload to reconnect'
 	

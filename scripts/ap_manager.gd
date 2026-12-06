@@ -135,6 +135,7 @@ const ITEM_ASSETS: Dictionary[String, String] = {
 
 var traps: TrapManager
 var puzzle_randomizer: PuzzleRandomizer
+var warnings: Warnings
 
 signal ap_goal_reached(goal: ArchipelagoManager.Goal)
 
@@ -293,6 +294,8 @@ func _init() -> void:
 			collectible_by_item_name[item_name] = raw
 			collectible_by_item_id[item_id] = raw
 
+
+
 func _ready() -> void:
 	ArchipelagoMod.instance.ws.packet_connected.connect(_on_packet_connected)
 	ArchipelagoMod.instance.ws.packet_room_info.connect(_on_packet_room_info)
@@ -309,6 +312,10 @@ func _ready() -> void:
 	if not is_instance_valid(puzzle_randomizer):
 		puzzle_randomizer = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/puzzle_randomizer.gd").new()
 		add_child(puzzle_randomizer)
+	
+	if not is_instance_valid(warnings):
+		warnings = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/warnings.gd").new()
+		add_child(warnings)
 
 func _on_request_save_game() -> void:
 	if _save != null:
@@ -527,6 +534,8 @@ func _on_outside_level_ready() -> void:
 		
 func is_checkpoint_sanity() -> bool:
 	return slot_data["checkpoint_sanity"]
+func is_setup_complete() -> bool:
+	return _setup_complete
 
 func _on_ap_location_collected(location: int) -> void:
 	while not _setup_complete:

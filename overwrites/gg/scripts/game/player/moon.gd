@@ -11,7 +11,7 @@ func _ready() -> void:
 		bright_light_area.collision_layer = 0
 
 func _on_entered_new_room(room_index: Vector2i) -> void:
-	if ArchipelagoMod.instance.manager.has_unlocked_offscreen_moon():
+	if ArchipelagoManager.instance.has_unlocked_offscreen_moon() or GameGlobals.player.are_eyes_lit():
 		super(room_index)
 	else:
 		var was_big_light:bool = is_big_light

@@ -316,7 +316,21 @@ func _ready() -> void:
 	if not is_instance_valid(warnings):
 		warnings = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/warnings.gd").new()
 		add_child(warnings)
+	
+	# set up warp to start
+	GameSignals.add_user_signal("warp_to_start")
+	GameSignals.connect("warp_to_start", _on_warp_to_start)
 
+func _on_warp_to_start() -> void:
+	var pos: Vector2 = GameGlobals.current_region.spawn_points[1].global_position
+	GameGlobals.player.global_position = pos
+	GameGlobals.player.velocity = Vector2.ZERO
+	GameGlobals.player.stop_sliding()
+
+	if GameGlobals.moon.is_locked():
+		GameGlobals.moon.force_release()
+	GameGlobals.moon.is_big_light = false
+	
 func _on_request_save_game() -> void:
 	if _save != null:
 		_save.save_to_disk(_seed, ArchipelagoMod.instance.player_id)
@@ -504,6 +518,7 @@ func _apply_dizzy_ability() -> void:
 	GameGlobals.player.dizzy_duration = 9999 if dizzy_unlocked else 0
 
 func has_unlocked_offscreen_moon() -> bool:
+	# Or is it Soul Bond?
 	return have_item('Ability: Extended Bounds')
 
 func has_unlocked_frame_locking() -> bool:

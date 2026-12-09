@@ -1,0 +1,269 @@
+[gd_scene format=3 uid="uid://bdbm5vn2kbiut"]
+
+[ext_resource type="Script" uid="uid://dpt2rk6enxhuq" path="res://gg/scripts/game/ui/meta/pause_menu.gd" id="1_ynvjw"]
+[ext_resource type="Resource" uid="uid://bm26exn2m5ope" path="res://gg/input/game_mode/toggle_pause_action.tres" id="2_6efrc"]
+[ext_resource type="Resource" uid="uid://bc51piobmwnr1" path="res://gg/input/skip_action.tres" id="3_b0gif"]
+[ext_resource type="Texture2D" uid="uid://131kn2af4t7r" path="res://gg/textures/ui/logo.png" id="4_0csn0"]
+[ext_resource type="Theme" uid="uid://bujnxvanlxbrb" path="res://gg/themes/default_theme.tres" id="5_udx3h"]
+[ext_resource type="PackedScene" uid="uid://bpyw0lowguhya" path="res://gg/scenes/game/ui/selector.tscn" id="6_1av6c"]
+[ext_resource type="Script" uid="uid://cvdfju780v7py" path="res://gg/scripts/gg/utils/disable_in_build.gd" id="7_niqrh"]
+[ext_resource type="Script" uid="uid://c052kpnct26a4" path="res://gg/scripts/game/utils/game_signal_on_signal.gd" id="8_kqwcd"]
+[ext_resource type="FontFile" uid="uid://ch0gr85ca4q23" path="res://gg/fonts/monogram-extended.ttf" id="9_6c0uu"]
+[ext_resource type="PackedScene" uid="uid://cq7hpy6o2c4pp" path="res://gg/scenes/meta/settings/pause_settings_menu.tscn" id="10_y2o12"]
+[ext_resource type="PackedScene" uid="uid://ci7cspv0fo34t" path="res://gg/scenes/meta/settings/pause_audio_menu.tscn" id="11_hc15y"]
+[ext_resource type="PackedScene" uid="uid://uqle6pmf4qr" path="res://gg/scenes/meta/settings/pause_graphics_menu.tscn" id="12_bp8i6"]
+[ext_resource type="PackedScene" uid="uid://crddraqx2qma1" path="res://gg/scenes/meta/settings/pause_controls_menu.tscn" id="13_g7hm3"]
+[ext_resource type="PackedScene" uid="uid://b6ds6e0i6pikr" path="res://gg/scenes/meta/settings/pause_controller_controls_menu.tscn" id="14_ojhvs"]
+[ext_resource type="PackedScene" uid="uid://lnmrb23s67r5" path="res://gg/scenes/meta/settings/pause_keyboard_controls_menu.tscn" id="15_euuvg"]
+[ext_resource type="PackedScene" uid="uid://c7tl56qlxla3b" path="res://gg/scenes/meta/prompt_popup.tscn" id="16_fljpb"]
+
+[node name="PauseMenu" type="Control" unique_id=1624985609 node_paths=PackedStringArray("first_focused_item")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ynvjw")
+toggle_pause_action = ExtResource("2_6efrc")
+close_menu_action = ExtResource("3_b0gif")
+first_focused_item = NodePath("MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer/ResumeButton")
+main_menu_scene = "uid://dhsh11sj2ooe3"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1991313926]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.21568628)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1405553294]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1054818611]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ShowcaseLogo" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=1223330783]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("4_0csn0")
+stretch_mode = 3
+
+[node name="Container" type="Control" parent="MarginContainer/VBoxContainer" unique_id=392721153]
+custom_minimum_size = Vector2(620, 230)
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/Container" unique_id=1114064407]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = -73.5
+offset_right = 85.0
+offset_bottom = 73.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 0
+theme = ExtResource("5_udx3h")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Container/PanelContainer" unique_id=944213043]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = -10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = -10
+
+[node name="MenuContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer" unique_id=1741128452]
+custom_minimum_size = Vector2(117, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="ResumeButton" type="Button" parent="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer" unique_id=1494868446 groups=["focusable_ui"]]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme = ExtResource("5_udx3h")
+text = "Resume"
+
+[node name="Selector" parent="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer/ResumeButton" unique_id=904768829 instance=ExtResource("6_1av6c")]
+layout_mode = 1
+
+[node name="RestartButton" type="Button" parent="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer" unique_id=627699130 groups=["focusable_ui"]]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("5_udx3h")
+text = "Restart"
+script = ExtResource("7_niqrh")
+
+[node name="Selector" parent="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer/RestartButton" unique_id=834535346 instance=ExtResource("6_1av6c")]
+layout_mode = 1
+
+[node name="SettingsButton" type="Button" parent="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer" unique_id=1767172643 groups=["focusable_ui"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("5_udx3h")
+text = "Settings"
+
+[node name="Selector" parent="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer/SettingsButton" unique_id=1403194378 instance=ExtResource("6_1av6c")]
+layout_mode = 1
+
+[node name="WarpToStartButton" type="Button" parent="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer" unique_id=364126155 groups=["focusable_ui"]]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("5_udx3h")
+text = "Warp to Start"
+script = ExtResource("8_kqwcd")
+game_signals_signal_name = "warp_to_start"
+
+[node name="Selector" parent="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer/WarpToStartButton" unique_id=615041830 instance=ExtResource("6_1av6c")]
+layout_mode = 1
+
+[node name="QuitToMainButton" type="Button" parent="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer" unique_id=198068316 groups=["focusable_ui"]]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("5_udx3h")
+text = "Quit"
+
+[node name="Selector" parent="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer/QuitToMainButton" unique_id=945967507 instance=ExtResource("6_1av6c")]
+layout_mode = 1
+
+[node name="QuitButton" type="Button" parent="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer" unique_id=1028958153 groups=["focusable_ui"]]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("5_udx3h")
+text = "Quit"
+
+[node name="Selector" parent="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer/QuitButton" unique_id=1291297559 instance=ExtResource("6_1av6c")]
+layout_mode = 1
+
+[node name="Spacer2" type="Control" parent="MarginContainer/VBoxContainer/Container" unique_id=565567253]
+custom_minimum_size = Vector2(10, 0)
+anchors_preset = 0
+offset_left = 430.0
+offset_right = 440.0
+offset_bottom = 230.0
+
+[node name="Timer" type="Label" parent="MarginContainer" unique_id=2011488854]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme = ExtResource("5_udx3h")
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("9_6c0uu")
+theme_override_font_sizes/font_size = 16
+text = "99:59:59"
+horizontal_alignment = 1
+
+[node name="VersionLabel" type="Label" parent="MarginContainer" unique_id=1636453570]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme = ExtResource("5_udx3h")
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("9_6c0uu")
+theme_override_font_sizes/font_size = 16
+text = "1.0.0"
+horizontal_alignment = 1
+
+[node name="RoomLabel" type="Label" parent="MarginContainer" unique_id=1365039373]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("5_udx3h")
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("9_6c0uu")
+theme_override_font_sizes/font_size = 16
+text = "99 99"
+horizontal_alignment = 1
+
+[node name="SettingsMenu" parent="." unique_id=119604659 node_paths=PackedStringArray("audio_settings_menu", "graphics_settings_menu", "controls_settings_menu") instance=ExtResource("10_y2o12")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+audio_settings_menu = NodePath("../AudioSettingsMenu")
+graphics_settings_menu = NodePath("../GraphicsSettingsMenu")
+controls_settings_menu = NodePath("../ControlsSettingsMenu")
+
+[node name="AudioSettingsMenu" parent="." unique_id=87798744 instance=ExtResource("11_hc15y")]
+visible = false
+layout_mode = 1
+
+[node name="GraphicsSettingsMenu" parent="." unique_id=1013887831 instance=ExtResource("12_bp8i6")]
+visible = false
+layout_mode = 1
+
+[node name="ControlsSettingsMenu" parent="." unique_id=1159724078 node_paths=PackedStringArray("keyboard_controls_menu", "controller_controls_menu") instance=ExtResource("13_g7hm3")]
+visible = false
+layout_mode = 1
+keyboard_controls_menu = NodePath("../KeyboardControlsMenu")
+controller_controls_menu = NodePath("../ControllerControlsMenu")
+
+[node name="ControllerControlsMenu" parent="." unique_id=1468331305 instance=ExtResource("14_ojhvs")]
+visible = false
+layout_mode = 1
+
+[node name="KeyboardControlsMenu" parent="." unique_id=1839356817 instance=ExtResource("15_euuvg")]
+visible = false
+layout_mode = 1
+
+[node name="PromptPopup" parent="." unique_id=2061868041 instance=ExtResource("16_fljpb")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+
+[node name="FeedbackButton" type="Button" parent="." unique_id=719836987 groups=["focusable_ui"]]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 665.0
+offset_top = 367.0
+offset_right = 681.0
+offset_bottom = 371.0
+size_flags_horizontal = 4
+theme = ExtResource("5_udx3h")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer/WarpToStartButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer/WarpToStartButton" to="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer/WarpToStartButton" method="emit_game_signal"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer/QuitToMainButton" to="." method="_on_quit_to_main_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Container/PanelContainer/MarginContainer/MenuContainer/QuitButton" to="." method="_on_quit_button_pressed"]

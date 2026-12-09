@@ -75,3 +75,6 @@ func _init() -> void:
 	
 	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/player/moon.gd")
 	r.take_over_path("res://gg/scripts/game/player/moon.gd")
+	
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scenes/game/ui/pause_menu.tscn")
+	r.take_over_path("res://gg/scenes/game/ui/pause_menu.tscn")

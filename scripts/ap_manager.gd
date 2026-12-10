@@ -321,12 +321,19 @@ func _ready() -> void:
 	GameSignals.add_user_signal("warp_to_start")
 	GameSignals.connect("warp_to_start", _on_warp_to_start)
 
+func _is_in_start_limbo() -> bool:
+	return GameGlobals.room_index.y == 20\
+	and GameGlobals.room_index.x >= 19\
+	and GameGlobals.room_index.x <= 21
+
 func _on_warp_to_start() -> void:
-	var pos: Vector2 = GameGlobals.current_region.spawn_points[1].global_position
-	GameGlobals.player.global_position = pos
+	if _is_in_start_limbo():
+		return
+
+	var spawn: Vector2 = GameGlobals.current_region.spawn_points[1].global_position
+	GameGlobals.player.global_position = spawn
 	GameGlobals.player.velocity = Vector2.ZERO
 	GameGlobals.player.stop_sliding()
-
 	if GameGlobals.moon.is_locked():
 		GameGlobals.moon.force_release()
 	GameGlobals.moon.is_big_light = false
@@ -396,6 +403,9 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	if not is_instance_valid(traps):
 		traps = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/traps.gd").new()
 		add_child(traps)
+	
+	
+		
 
 func _on_packet_room_update(packet: APWSClasses.RoomUpdate) -> void:
 	# Someone just collected from our world
@@ -446,10 +456,15 @@ var _castle_power_device: CastlePowerDevice
 
 func _on_node_added(node: Node) -> void:
 	if node.name == "OutsideLevel":
+		# stuff that needs editing before the instantiated nodes call _ready()
 		for location_id:int in _save.locations:
-			# needed to be moved here where the nodes were instantiated but not yet _ready
 			disable_location_if_constellation(location_id)
 			disable_location_if_dragon(location_id)
+		if slot_data.get("random_start_location", false):
+			var spawn: Node2D = get_tree().current_scene.get_node('Outside/OutsideLevel/SpawnPoints/Point1')
+			spawn.global_position.x = slot_data.get("spawn_x")
+			spawn.global_position.y = slot_data.get("spawn_y")
+			ModLoaderLog.error(spawn.name, ArchipelagoMod.LOG_NAME)
 		node.ready.connect(_on_outside_level_ready, CONNECT_ONE_SHOT)
 	
 	if node is MeshBook:

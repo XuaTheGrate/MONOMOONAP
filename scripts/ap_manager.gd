@@ -137,7 +137,7 @@ var traps: TrapManager
 var puzzle_randomizer: PuzzleRandomizer
 var warnings: Warnings
 
-signal ap_goal_reached(goal: ArchipelagoManager.Goal)
+signal ap_goal_reached(goal: String)
 
 static var instance: ArchipelagoManager
 
@@ -363,18 +363,18 @@ func _on_packet_data_package(packet: APWSClasses.DataPackage) -> void:
 		item_id_to_name_by_game[game] = item_id_to_name
 		item_name_to_id_by_game[game] = item_name_to_id
 
-enum Goal {
+
+class Goal:
 	## Receive the 4 moon pieces and reunite the moon
-	FIX_MOON = 0,
+	const FIX_MOON:String = "Fix Moon"
 	## Fix the moon, activate all earth pillars, open all chests and activate all fountains,
 	## and obtain all 4 Emblems, then obtain the Crown Relic at the Sky Shrine
-	THE_END = 1,
+	const THE_END:String = "The End"
 	## Obtain all 8 relics and all 28 orbs, activate the 3 OOB statues and hatch the dragon egg
-	FULL_MOON = 2
-}
+	const FULL_MOON:String = "Full Moon"
 
 var slot_data: Dictionary = {}
-var goals: Array[Goal]
+var goals: Array[String]
 
 func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	if not get_tree().node_added.is_connected(_on_node_added):
@@ -383,7 +383,7 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	
 	_save = ArchipelagoSave.load_from_disk(_seed, packet.slot)
 	slot_data = packet.slot_data
-	goals = slot_data['goal']
+	goals.assign(slot_data['goals'])
 	slot_info = packet.slot_info
 	
 	var all_location_ids: Array[int] = packet.checked_locations + packet.missing_locations	
@@ -700,12 +700,15 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 	GameSignals.collectable_collected.emit(c)
 	c.queue_free()
 
-func _on_ap_goal_reached(goal: Goal) -> void:
+func is_goal_fix_moon() -> bool:
+	return len(goals) == 1 and goals[0] == Goal.FIX_MOON
+
+func _on_ap_goal_reached(goal: String) -> void:
 	if len(goals) == 1 and goals[0] == goal:
 		ArchipelagoMod.instance.ws.send_goal()
 	elif len(goals) > 1:
 		var success: bool = true
-		for g in goals:
+		for g:String in goals:
 			match g:
 				Goal.FIX_MOON:
 					success = success and GameState.DoorType.SKY_MOON in GameState.open_doors
@@ -713,7 +716,8 @@ func _on_ap_goal_reached(goal: Goal) -> void:
 					success = success and GameState.is_constellation_solved(5)
 				Goal.FULL_MOON:
 					success = success and GameState.DoorType.STATUE_ORB_BROKEN in GameState.open_doors
-				
+		if success:
+			ArchipelagoMod.instance.ws.send_goal()
 
 func _on_helped_dragon(element: GameGlobals.Element)->void:
 	var location_id: int = -1

@@ -42,8 +42,8 @@
 3303	Yellow Orb	Catacombs Yellow Orb (18,8)	Catacombs	18,8	Yellow Orb	CollectableOrb10
 3201	Red Orb	City Red Orb (28,5)	City	28,5	Red Orb	CollectableOrb11
 3100	Green Orb	Catacombs Green Orb (26,8)	Catacombs	26,8	Green Orb	CollectableOrb12
-3101	Green Orb	Cavern Green Orb (28,12)	Cavern	28,12	Green Orb	CollectableOrb13
-3102	Green Orb	Cavern Green Orb (25,12)	Cavern	25,12	Green Orb	CollectableOrb14
+3101	Green Orb	Caverns Green Orb (28,12)	Cavern	28,12	Green Orb	CollectableOrb13
+3102	Green Orb	Caverns Green Orb (25,12)	Cavern	25,12	Green Orb	CollectableOrb14
 3103	Green Orb	Forest Green Orb (28,15)	Forest	28,15	Green Orb	CollectableOrb15
 3104	Green Orb	Den Green Orb (23,13)	Den	23,13	Green Orb	CollectableOrb16
 3304	Yellow Orb	Forest Yellow Orb (25,18)	Forest	25,18	Yellow Orb	CollectableOrb17

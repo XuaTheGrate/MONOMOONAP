@@ -374,7 +374,7 @@ enum Goal {
 }
 
 var slot_data: Dictionary = {}
-var goal: Goal
+var goals: Array[Goal]
 
 func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	if not get_tree().node_added.is_connected(_on_node_added):
@@ -383,7 +383,7 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	
 	_save = ArchipelagoSave.load_from_disk(_seed, packet.slot)
 	slot_data = packet.slot_data
-	goal = slot_data['goal']
+	goals = slot_data['goal']
 	slot_info = packet.slot_info
 	
 	var all_location_ids: Array[int] = packet.checked_locations + packet.missing_locations	
@@ -701,8 +701,19 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 	c.queue_free()
 
 func _on_ap_goal_reached(goal: Goal) -> void:
-	if self.goal == goal:
+	if len(goals) == 1 and goals[0] == goal:
 		ArchipelagoMod.instance.ws.send_goal()
+	elif len(goals) > 1:
+		var success: bool = true
+		for g in goals:
+			match g:
+				Goal.FIX_MOON:
+					success = success and GameState.DoorType.SKY_MOON in GameState.open_doors
+				Goal.THE_END:
+					success = success and GameState.is_constellation_solved(5)
+				Goal.FULL_MOON:
+					success = success and GameState.DoorType.STATUE_ORB_BROKEN in GameState.open_doors
+				
 
 func _on_helped_dragon(element: GameGlobals.Element)->void:
 	var location_id: int = -1

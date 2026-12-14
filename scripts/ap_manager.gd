@@ -198,6 +198,7 @@ var _cached_orb_count: Dictionary[int, int] = {
 var _cached_moon_fragment_count: int = 0
 var _cached_golden_quill_count: int = 0
 var _cached_items: Dictionary[int,int] = {}
+var _skip_deathlink: bool = false
 
 ## Pass -1 to get the AP sprite without a warning
 func get_sprite_override(item_id: int) -> Texture2D:
@@ -294,18 +295,21 @@ func _init() -> void:
 			collectible_by_item_name[item_name] = raw
 			collectible_by_item_id[item_id] = raw
 
-
-
 func _ready() -> void:
 	ArchipelagoMod.instance.ws.packet_connected.connect(_on_packet_connected)
 	ArchipelagoMod.instance.ws.packet_room_info.connect(_on_packet_room_info)
 	ArchipelagoMod.instance.ws.packet_room_update.connect(_on_packet_room_update)
 	ArchipelagoMod.instance.ws.packet_data_package.connect(_on_packet_data_package)
+	ArchipelagoMod.instance.ws.packet_bounced.connect(_on_packet_bounced)
 	ArchipelagoMod.instance.ap_item_received.connect(_on_ap_item_received)
 	ArchipelagoMod.instance.ap_location_collected.connect(_on_ap_location_collected)
 	GameSignals.request_save_game.connect(_on_request_save_game)
-	ap_goal_reached.connect(_on_ap_goal_reached)
 	GameSignals.helped_dragon.connect(_on_helped_dragon)
+	GameSignals.player_crushed.connect(_on_player_died)
+	GameSignals.player_drowned.connect(_on_player_died)
+	GameSignals.player_killed_by_curse.connect(_on_player_died)
+	GameSignals.player_entered_dead_zone.connect(func(p:MovementController,_a:Area2D)->void:_on_player_died(p))
+	ap_goal_reached.connect(_on_ap_goal_reached)
 	# moving process priority so we can stop roll on the same frame as it starts
 	process_physics_priority = 100
 	
@@ -403,9 +407,6 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	if not is_instance_valid(traps):
 		traps = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/traps.gd").new()
 		add_child(traps)
-	
-	
-		
 
 func _on_packet_room_update(packet: APWSClasses.RoomUpdate) -> void:
 	# Someone just collected from our world
@@ -418,7 +419,30 @@ func _on_packet_room_update(packet: APWSClasses.RoomUpdate) -> void:
 			disable_location_if_dragon(location_id)
 			disable_location_if_checkpoint(location_id)
 			disable_location_if_constellation(location_id)
-			
+
+func _on_packet_bounced(packet: APWSClasses.Bounced) -> void:
+	if packet.tags.has("DeathLink") and ArchipelagoMod.instance.ws.deathlink_enabled:
+		if is_equal_approx(ArchipelagoMod.instance.ws._last_deathlink, Time.get_unix_time_from_system()):
+			ModLoaderLog.debug("Skipping DeathLink as time was approximately the same as last sent", ArchipelagoMod.LOG_NAME)
+			return
+		var cause: String = packet.data.get("cause", "")
+		if cause.is_empty():
+			cause = packet.data['source'] + " died."
+		ModLoaderLog.info("Received DeathLink packet: %s" % packet.data['cause'], ArchipelagoMod.LOG_NAME)
+		_skip_deathlink = true
+		GameSignals.player_crushed.emit(GameGlobals.player)
+
+# this could probably be done directly in the websocket but I'd have to track
+# skipping death link there instead, can't be bothered lamo
+func _on_player_died(_player: MovementController) -> void:
+	if not ArchipelagoMod.instance.ws.deathlink_enabled: return
+	
+	if _skip_deathlink:
+		_skip_deathlink = false
+		ModLoaderLog.debug("Player died via DeathLink, skipping emission", ArchipelagoMod.LOG_NAME)
+	else:
+		ModLoaderLog.debug("Player died, sending death link", ArchipelagoMod.LOG_NAME)
+		ArchipelagoMod.instance.ws.deathlink_time = Time.get_unix_time_from_system()
 
 func disable_location_if_constellation(location_id:int) -> void:
 	if location_id in CONSTELLATION_IDS:
@@ -428,7 +452,6 @@ func disable_location_if_checkpoint(location_id:int)->void:
 	var cp: Checkpoint = checkpoint_by_location_id.get(location_id)
 	if is_instance_valid(cp):
 		cp.restore_original_texture()
-	
 
 func disable_location_if_ap_collectible(location_id:int)->void:
 	var ap: CollectableAP = ap_collectible_by_location_id.get(location_id)
@@ -441,7 +464,7 @@ func disable_location_if_statue(location_id:int)->void:
 	var statue: MiniOrbStatue = statue_by_location_id.get(location_id)
 	if statue:
 		statue.disable()
-	
+
 func disable_location_if_dragon(location_id:int)->void:
 	if location_id in DRAGON_ELEMENTS:
 		GameSignals.helped_dragon.emit(DRAGON_ELEMENTS[location_id])
@@ -520,7 +543,7 @@ func _on_node_added(node: Node) -> void:
 		
 		if node.get_parent() is SkyShrine:
 			node.get_parent().trophy_override = ap
-
+		
 		ap_collectible_by_location_id[location] = ap
 		
 		node.name = "BEINGDELETED"
@@ -541,7 +564,7 @@ func has_unlocked_frame_locking() -> bool:
 
 func has_unlocked_sleep() -> bool:
 	return have_item('Ability: Sleep')
-	
+
 func has_unlocked_roll() -> bool:
 	return have_items('Ability: Progressive Roll', 1) or have_item('Ability: Roll')
 
@@ -561,9 +584,10 @@ func _on_outside_level_ready() -> void:
 		_apply_dizzy_ability()
 	if slot_data.get("randomize_puzzles", false):
 		puzzle_randomizer.randomize_power_switch(_mesh_book, _castle_power_device)
-		
+
 func is_checkpoint_sanity() -> bool:
 	return slot_data["checkpoint_sanity"]
+
 func is_setup_complete() -> bool:
 	return _setup_complete
 
@@ -695,7 +719,7 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 	if c == null:
 		# No collectible exists for this, we probably showed a popup or launched an animation
 		return
-
+	
 	# Calls the collectable's (not CollectableAP's) code to actually receive the item.
 	GameSignals.collectable_collected.emit(c)
 	c.queue_free()
@@ -766,6 +790,7 @@ func _get_item_info_for(item:APWSClasses.NetworkItem, outgoing:bool) -> ItemDisp
 
 func get_item_info_for_incoming(item:APWSClasses.NetworkItem) -> ItemDisplayInfo:
 	return _get_item_info_for(item, false)
+
 func get_item_info_for_outgoing(item:APWSClasses.NetworkItem) -> ItemDisplayInfo:
 	return _get_item_info_for(item, true)
 

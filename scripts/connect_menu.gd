@@ -48,5 +48,6 @@ func _on_connect_button_pressed() -> void:
 		%AddressInput.text,
 		%PortInput.text,
 		%SlotInput.text,
-		%PasswordInput.text
+		%PasswordInput.text,
+		%DeathLinkCheck.button_pressed
 	)

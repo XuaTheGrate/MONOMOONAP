@@ -11,6 +11,10 @@ var port: String
 var slot: String
 var password: String
 
+var deathlink_enabled: bool = false
+var deathlink_time: float = 0.0
+var _last_deathlink: float = 0.0
+
 var _socket: WebSocketPeer = WebSocketPeer.new()
 var _checked_insecure: bool = false
 
@@ -30,6 +34,7 @@ signal packet_connected(packet: APWSClasses.Connected)
 signal packet_location_info(packet: APWSClasses.LocationInfo)
 signal packet_received_items(packet: APWSClasses.ReceivedItems)
 signal packet_room_update(packet: APWSClasses.RoomUpdate)
+signal packet_bounced(packet: APWSClasses.Bounced)
 # NOTICE: Use THIS one for reading cached packets as well as received ones
 signal packet_data_package(packet: APWSClasses.DataPackage)
 # NOTICE: THIS one handles receiving packages ONLY via the websocket, don't use this one
@@ -110,9 +115,6 @@ func connect_to_ap() -> void:
 func disconnect_from_ap() -> void:
 	ModLoaderLog.info("Disconnecting from Archipelago", ArchipelagoMod.LOG_NAME)
 	_socket.close(1000)
-	_connected = false
-	_connecting = false
-	# invalidate caches?
 
 func request_location_scouts(locations: Array[int]) -> void:
 	if not _connected:
@@ -161,6 +163,8 @@ func _send_connect() -> void:
 	c.uuid = _get_cached_uuid()
 	c.password = password
 	c.slot_data = true
+	if deathlink_enabled:
+		c.tags.append("DeathLink")
 	var packet: String = JSON.stringify([c.to_json()])
 	ModLoaderLog.debug("Sending connect packet (len: %d)" % packet.length(), ArchipelagoMod.LOG_NAME)
 	var err: Error = _socket.send_text(packet)
@@ -198,7 +202,10 @@ func _process(_delta: float) -> void:
 			var packet: PackedByteArray = _socket.get_packet()
 			if _socket.was_string_packet():
 				var text: String = packet.get_string_from_utf8()
-				ModLoaderLog.debug("Received data (len: %d)" % text.length(), ArchipelagoMod.LOG_NAME)
+				if text.length() < 1000:
+					ModLoaderLog.debug("Received data: %s" % text, ArchipelagoMod.LOG_NAME)
+				else:
+					ModLoaderLog.debug("Received data (len: %d)" % text.length(), ArchipelagoMod.LOG_NAME)
 				_process_packet(text)
 			else:
 				ModLoaderLog.error("Received bytes data of size %d" % packet.size(), ArchipelagoMod.LOG_NAME)
@@ -212,6 +219,14 @@ func _process(_delta: float) -> void:
 				ModLoaderLog.error("Failed to send location checks (errno %d)" % err, ArchipelagoMod.LOG_NAME)
 			else:
 				_send_queue.clear()
+		
+		if deathlink_enabled and deathlink_time > _last_deathlink:
+			var this_player: APWSClasses.NetworkPlayer = _players[_player_id - 1]
+			var packet: APWSClasses.Bounce = APWSClasses.Bounce.deathlink(deathlink_time, this_player.name)
+			_last_deathlink = deathlink_time
+			var err: Error = _socket.send_text(JSON.stringify([packet.to_json()]))
+			if err != OK:
+				ModLoaderLog.error("Failed to send death link (errno %d)" % err, ArchipelagoMod.LOG_NAME)
 		
 	elif state == WebSocketPeer.STATE_CLOSING:
 		#ModLoaderLog.debug("Socket state closing", ArchipelagoMod.LOG_NAME)
@@ -247,6 +262,9 @@ func _process_packet(packet: String) -> void:
 			"RoomUpdate":
 				var r: APWSClasses.RoomUpdate = APWSClasses.RoomUpdate.new(pack)
 				packet_room_update.emit(r)
+			"Bounced":
+				var r: APWSClasses.Bounced = APWSClasses.Bounced.new(pack)
+				packet_bounced.emit(r)
 
 func _on_packet_connection_refused(packet: APWSClasses.ConnectionRefused) -> void:
 	var reason: String = "\n".join(packet.errors)
@@ -258,6 +276,7 @@ func _on_packet_connection_refused(packet: APWSClasses.ConnectionRefused) -> voi
 func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	_player_id = packet.slot
 	_players.assign(packet.players)
+	_players.sort_custom(func(a:APWSClasses.NetworkPlayer,b:APWSClasses.NetworkPlayer) -> bool: return a.slot<b.slot)
 	
 	# NOTICE: 'packet.checked_locations' contains a list of location ids that we already collected
 	# We can use this to skip over locations, or we can use a custom save file

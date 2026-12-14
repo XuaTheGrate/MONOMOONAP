@@ -170,6 +170,16 @@ text = "Connect"
 [node name="Selector" parent="SettingsContainer/ConnectButton" unique_id=1351225402 instance=ExtResource("10_7r5e5")]
 layout_mode = 1
 
+[node name="DeathLinkCheck" type="CheckBox" parent="." unique_id=2126575626 groups=["focusable_ui"]]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 491.0
+offset_top = 297.0
+offset_right = 640.0
+offset_bottom = 323.0
+theme_override_font_sizes/font_size = 32
+text = "Death Link"
+
 [node name="SavingIcon" parent="." unique_id=1108278934 instance=ExtResource("11_mn2m5")]
 visible = false
 layout_mode = 1

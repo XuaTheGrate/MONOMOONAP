@@ -63,7 +63,7 @@ func _process_drunk_moon(delta: float) -> void:
 	
 	# Sensitivity shift
 	var t: float = Time.get_ticks_msec() / 1000.0
-	var freq: float = 1.0
+	var freq: float = 1.0 # 2*PI seconds cycle
 	var coeff: float = (sin(t * freq) + 1) / 2
 	var override: float = lerpf(0.01, 9, coeff)
 	GameGlobals.moon.moon_sensitivity_override = override
@@ -71,7 +71,11 @@ func _process_drunk_moon(delta: float) -> void:
 	# Travel direction shift
 	var input_velocity: Vector2 = GameGlobals.moon.get_current_velocity()
 	if not input_velocity.is_zero_approx():
-		input_velocity = input_velocity.rotated(lerp(-2, 2, randf()) * PI / 2)
+		var seconds_per_sway: float = 9
+		var sway_max_rad: float = 0.6
+		freq = (2*PI) / seconds_per_sway
+		
+		input_velocity = input_velocity.rotated(sin(t * freq) * sway_max_rad)
 		GameGlobals.moon._precise_position += delta * input_velocity
 
 func _process_multimoon(delta: float) -> void:

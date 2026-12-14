@@ -7,7 +7,6 @@ const UUID_CHARS: String = "0123456789abcdef"
 const WS_TIMEOUT_MS: int = 10 * 1000 # 10s
 
 var address: String
-var port: String
 var slot: String
 var password: String
 
@@ -55,19 +54,15 @@ func _init() -> void:
 func _create_url() -> String:
 	if not _checked_insecure:
 		_checked_insecure = true
-		return "ws://%s:%s" % [address, port]
+		return "ws://%s" % address
 	_checked_insecure = false
-	return "wss://%s:%s"% [address, port]
+	return "wss://%s" % address
 
 func connect_to_ap() -> void:
 	ModLoaderLog.debug("Begin connection to Archipelago", ArchipelagoMod.LOG_NAME)
 	if address == "":
 		ModLoaderLog.error("Address empty", ArchipelagoMod.LOG_NAME)
 		ArchipelagoMod.instance.ap_ws_connection_failure.emit("Address must not be blank.")
-		return
-	if port == "" or not port.is_valid_int():
-		ModLoaderLog.error("Port empty", ArchipelagoMod.LOG_NAME)
-		ArchipelagoMod.instance.ap_ws_connection_failure.emit("Port must be a valid integer.")
 		return
 	if slot == "":
 		ModLoaderLog.error("Slot empty", ArchipelagoMod.LOG_NAME)

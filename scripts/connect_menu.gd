@@ -17,9 +17,9 @@ func _ready() -> void :
 
 func show_menu() -> void :
 	%AddressInput.text = _preferences.address
-	%PortInput.text = _preferences.port
 	%SlotInput.text = _preferences.slot
 	%PasswordInput.text = _preferences.password
+	%DeathLinkCheck.button_pressed = _preferences.deathlink
 	super()
 
 func _on_ap_ws_connected() -> void:
@@ -27,26 +27,37 @@ func _on_ap_ws_connected() -> void:
 	%ConnectButton.disabled = false
 	%BackButton.disabled = false
 	$SavingIcon.visible = false
+	%DeathLinkCheck.disabled = false
+	%AddressInput.editable = true
+	%SlotInput.editable = true
+	%PasswordInput.editable = true
 	
 	_preferences.address = %AddressInput.text
-	_preferences.port = %PortInput.text
 	_preferences.slot = %SlotInput.text
 	_preferences.password = %PasswordInput.text
+	_preferences.deathlink = %DeathLinkCheck.button_pressed
 	_preferences.save()
 
 func _on_ap_ws_connection_failure(reason: String) -> void:
 	connection_failure.emit(reason)
 	%ConnectButton.disabled = false
 	%BackButton.disabled = false
+	%DeathLinkCheck.disabled = false
 	$SavingIcon.visible = false
+	%AddressInput.editable = true
+	%SlotInput.editable = true
+	%PasswordInput.editable = true
 
 func _on_connect_button_pressed() -> void:
 	%ConnectButton.disabled = true
 	%BackButton.disabled = true
+	%DeathLinkCheck.disabled = true
 	$SavingIcon.visible = true
+	%AddressInput.editable = false
+	%SlotInput.editable = false
+	%PasswordInput.editable = false
 	ArchipelagoMod.instance.connect_to_ap(
 		%AddressInput.text,
-		%PortInput.text,
 		%SlotInput.text,
 		%PasswordInput.text,
 		%DeathLinkCheck.button_pressed

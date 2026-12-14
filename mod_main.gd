@@ -76,9 +76,8 @@ func _ready() -> void:
 	ap_location_collected.connect(_on_ap_location_collected)
 	ws.packet_received_items.connect(_on_ws_packet_received_items)
 
-func connect_to_ap(address: String, port: String, slot: String, password: String, deathlink := false) -> void:
+func connect_to_ap(address: String, slot: String, password: String, deathlink := false) -> void:
 	ws.address = address
-	ws.port = port
 	ws.slot = slot
 	ws.password = password
 	ws.deathlink_enabled = deathlink

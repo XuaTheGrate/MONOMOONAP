@@ -102,49 +102,23 @@ grow_vertical = 0
 texture = ExtResource("9_ilu5n")
 stretch_mode = 3
 
-[node name="BackButton" type="Button" parent="." unique_id=239162565 groups=["focusable_ui"]]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -33.5
-offset_top = -46.0
-offset_right = 33.5
-offset_bottom = -10.0
-grow_horizontal = 2
-grow_vertical = 0
-theme = ExtResource("1_mn2m5")
-text = "Back"
-
-[node name="Selector" parent="BackButton" unique_id=904768829 instance=ExtResource("10_7r5e5")]
-layout_mode = 1
-
 [node name="SettingsContainer" type="VBoxContainer" parent="." unique_id=222556405]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -77.0
+offset_left = -131.0
 offset_top = 70.0
-offset_right = 77.0
-offset_bottom = 240.0
+offset_right = 131.0
+offset_bottom = 256.0
 grow_horizontal = 2
 pivot_offset_ratio = Vector2(0.5, 0)
 
 [node name="AddressInput" type="LineEdit" parent="SettingsContainer" unique_id=250832614 groups=["focusable_ui"]]
 unique_name_in_owner = true
 layout_mode = 2
-placeholder_text = "Address"
-alignment = 1
-
-[node name="PortInput" type="LineEdit" parent="SettingsContainer" unique_id=3800797 groups=["focusable_ui"]]
-unique_name_in_owner = true
-layout_mode = 2
-placeholder_text = "Port"
+placeholder_text = "Address:Port"
 alignment = 1
 
 [node name="SlotInput" type="LineEdit" parent="SettingsContainer" unique_id=1503414809 groups=["focusable_ui"]]
@@ -160,6 +134,15 @@ placeholder_text = "Password"
 alignment = 1
 secret = true
 
+[node name="CenterContainer" type="CenterContainer" parent="SettingsContainer" unique_id=702370386]
+layout_mode = 2
+
+[node name="DeathLinkCheck" type="CheckBox" parent="SettingsContainer/CenterContainer" unique_id=2126575626 groups=["focusable_ui"]]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Death Link"
+
 [node name="ConnectButton" type="Button" parent="SettingsContainer" unique_id=1866452575 groups=["focusable_ui"]]
 unique_name_in_owner = true
 layout_mode = 2
@@ -170,15 +153,18 @@ text = "Connect"
 [node name="Selector" parent="SettingsContainer/ConnectButton" unique_id=1351225402 instance=ExtResource("10_7r5e5")]
 layout_mode = 1
 
-[node name="DeathLinkCheck" type="CheckBox" parent="." unique_id=2126575626 groups=["focusable_ui"]]
+[node name="BackButton" type="Button" parent="." unique_id=239162565 groups=["focusable_ui"]]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 491.0
-offset_top = 297.0
-offset_right = 640.0
-offset_bottom = 323.0
-theme_override_font_sizes/font_size = 32
-text = "Death Link"
+offset_left = 288.0
+offset_top = 304.0
+offset_right = 355.0
+offset_bottom = 340.0
+theme = ExtResource("1_mn2m5")
+text = "Back"
+
+[node name="Selector" parent="BackButton" unique_id=904768829 instance=ExtResource("10_7r5e5")]
+layout_mode = 1
 
 [node name="SavingIcon" parent="." unique_id=1108278934 instance=ExtResource("11_mn2m5")]
 visible = false
@@ -192,5 +178,5 @@ offset_right = 27.0
 offset_bottom = -42.0
 grow_vertical = 0
 
-[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="SettingsContainer/ConnectButton" to="." method="_on_connect_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

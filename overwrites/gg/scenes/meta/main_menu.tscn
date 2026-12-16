@@ -422,6 +422,7 @@ theme_override_font_sizes/font_size = 16
 text = "1.0.0"
 
 [node name="APLabel" type="Label" parent="APVersionLabel" unique_id=292914349]
+unique_name_in_owner = true
 auto_translate_mode = 2
 layout_mode = 0
 offset_top = -11.0

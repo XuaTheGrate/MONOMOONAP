@@ -76,6 +76,9 @@ func _ready() -> void :
 	get_tree().paused = false
 	version_label.text = ProjectSettings.get_setting_with_override("application/config/version")
 	ap_version_label.text = ArchipelagoMod.VERSION
+	if version_label.text != ArchipelagoMod.GAME_VERSION:
+		ap_version_label.text = "%s - INCOMPATIBLE GAME VERSION %s (expected %s)" % [ArchipelagoMod.VERSION, version_label.text, ArchipelagoMod.GAME_VERSION]
+		ap_version_label.add_theme_color_override("font_color", Color.RED)
 	GG.logt(GG.LogTag.GameSetup, "Game Version", version_label.text)
 	#RootMenu.grab_focus_prefer_hovered(main_menu_buttons, play_button)
 	RootMenu.grab_focus_prefer_hovered(main_menu_buttons, connect_button)

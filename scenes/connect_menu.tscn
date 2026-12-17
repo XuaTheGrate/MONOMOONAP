@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://c8j3r5ltrufe8" path="res://gg/textures/game/environment/shared/stars/bg-star2.png" id="7_cukhc"]
 [ext_resource type="Texture2D" uid="uid://pxegxpmpgmu6" path="res://gg/textures/game/environment/shared/stars/bg-star3.png" id="8_rkpan"]
 [ext_resource type="Texture2D" uid="uid://c8x63x52lwhdw" path="res://gg/textures/ui/menus/title-underline.png" id="9_ilu5n"]
+[ext_resource type="PackedScene" uid="uid://bpk5wmh66tmn4" path="res://gg/scenes/meta/settings/value_select.tscn" id="10_1qnf1"]
 [ext_resource type="PackedScene" uid="uid://bpyw0lowguhya" path="res://gg/scenes/game/ui/selector.tscn" id="10_7r5e5"]
 [ext_resource type="PackedScene" uid="uid://c48u4cvguwyf7" path="res://gg/scenes/game/ui/saving_icon.tscn" id="11_mn2m5"]
 
@@ -137,11 +138,11 @@ secret = true
 [node name="CenterContainer" type="CenterContainer" parent="SettingsContainer" unique_id=702370386]
 layout_mode = 2
 
-[node name="DeathLinkCheck" type="CheckBox" parent="SettingsContainer/CenterContainer" unique_id=2126575626 groups=["focusable_ui"]]
+[node name="DeathLinkCheck" parent="SettingsContainer/CenterContainer" unique_id=54246082 instance=ExtResource("10_1qnf1")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Death Link"
+label_text = "Death Link"
 
 [node name="ConnectButton" type="Button" parent="SettingsContainer" unique_id=1866452575 groups=["focusable_ui"]]
 unique_name_in_owner = true

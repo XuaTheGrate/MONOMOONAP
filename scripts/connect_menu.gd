@@ -19,7 +19,7 @@ func show_menu() -> void :
 	%AddressInput.text = _preferences.address
 	%SlotInput.text = _preferences.slot
 	%PasswordInput.text = _preferences.password
-	%DeathLinkCheck.button_pressed = _preferences.deathlink
+	%DeathLinkCheck.value_index = 1 if _preferences.deathlink else 0
 	super()
 
 func _on_ap_ws_connected() -> void:
@@ -35,7 +35,7 @@ func _on_ap_ws_connected() -> void:
 	_preferences.address = %AddressInput.text
 	_preferences.slot = %SlotInput.text
 	_preferences.password = %PasswordInput.text
-	_preferences.deathlink = %DeathLinkCheck.button_pressed
+	_preferences.deathlink = %DeathLinkCheck.value_index == 1
 	_preferences.save()
 
 func _on_ap_ws_connection_failure(reason: String) -> void:
@@ -60,5 +60,5 @@ func _on_connect_button_pressed() -> void:
 		%AddressInput.text,
 		%SlotInput.text,
 		%PasswordInput.text,
-		%DeathLinkCheck.button_pressed
+		%DeathLinkCheck.value_index == 1
 	)

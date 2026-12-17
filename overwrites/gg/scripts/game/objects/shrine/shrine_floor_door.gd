@@ -23,7 +23,7 @@ func _on_door_pressed() -> void :
 			riddle_correct_sfx.play_positional(global_position)
 			number_slots[i].play_animation(1)
 			## </vanilla>
-			var bulb_number: int = first_room_number + i
+			var bulb_number: int = first_room_number + i - 1
 			var location_id: int = 9000 + bulb_number
 			ArchipelagoManager.instance.check_location_with_popup(location_id)
 			## <vanilla>

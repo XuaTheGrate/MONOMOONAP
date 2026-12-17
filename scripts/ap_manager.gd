@@ -131,6 +131,9 @@ const ITEM_ASSETS: Dictionary[String, String] = {
 	"Pulleys": "pulleysoul",
 	"Ability: Frame Locking": "mapsoul",
 	"Ability: Self Infusion": "playersoul",
+	"Ability: Sleep": "sleepability",
+	"Ability: Roll": "rollball",
+	"Ability: Progressive Roll": "rollball"
 }
 
 var traps: TrapManager

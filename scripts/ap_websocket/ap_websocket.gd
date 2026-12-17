@@ -14,6 +14,8 @@ var deathlink_enabled: bool = false
 var deathlink_time: float = 0.0
 var _last_deathlink: float = 0.0
 
+var seed_name: String = ""
+
 var _socket: WebSocketPeer = WebSocketPeer.new()
 var _checked_insecure: bool = false
 
@@ -95,15 +97,13 @@ func connect_to_ap() -> void:
 	var roominfo: APWSClasses.RoomInfo = await packet_room_info
 	
 	_datapackage_checksums.assign(roominfo.datapackage_checksums)
+	seed_name = roominfo.seed_name
 	
 	if roominfo.password and password == "":
 		_connected = false
 		_socket.close()
 		ArchipelagoMod.instance.ap_ws_connection_failure.emit("Password is required to join.")
 		return
-	
-	# handle datapackage before or after?
-	# will datapackage be necessary?
 	
 	_send_connect()
 

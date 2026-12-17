@@ -61,8 +61,6 @@ func install_script_extensions() -> void:
 	pass
 
 func _ready() -> void:
-	ModLoaderLog.info("Ready", LOG_NAME)
-	
 	# handles low level websocket connection
 	if ws == null:
 		ws = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/ap_websocket/ap_websocket.gd").new()
@@ -76,6 +74,10 @@ func _ready() -> void:
 	GameSignals.collectable_collected.connect(_on_collectable_collected)
 	ap_location_collected.connect(_on_ap_location_collected)
 	ws.packet_received_items.connect(_on_ws_packet_received_items)
+	
+	GameSettings.save_path = "APSavedGames/save_%d.cfg"
+	
+	ModLoaderLog.info("Ready", LOG_NAME)
 
 func connect_to_ap(address: String, slot: String, password: String, deathlink := false) -> void:
 	ws.address = address

@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://dvj7owbkqpy7n" path="res://gg/scenes/meta/settings/language_select_popup.tscn" id="23_x0loi"]
 [ext_resource type="PackedScene" uid="uid://cg3i2ooi8ti1a" path="res://gg/scenes/meta/message_popup.tscn" id="24_5v07h"]
 [ext_resource type="Script" uid="uid://b8jh1k5efsbqy" path="res://gg/scripts/gg/audio/intro_loop_music_player.gd" id="25_b801i"]
+[ext_resource type="PackedScene" uid="uid://bs3ugtnqrw56n" path="res://mods-unpacked/MayaXTG-Archipelago/scenes/custom_message_popup.tscn" id="26_8jeok"]
 [ext_resource type="AudioStream" uid="uid://chld0rs6sr2aw" path="res://gg/audio/music/MainMenuIntro.ogg" id="26_rmjwt"]
 [ext_resource type="AudioStream" uid="uid://bjp58hcu8giw3" path="res://gg/audio/music/MainMenuLoop.ogg" id="27_iocqw"]
 [ext_resource type="Script" uid="uid://ba60je00xhorq" path="res://gg/scripts/game/utils/brightness_environment.gd" id="28_7gvq2"]
@@ -461,6 +462,7 @@ layout_mode = 1
 [node name="MessagePopup" parent="." unique_id=671522945 instance=ExtResource("24_5v07h")]
 unique_name_in_owner = true
 visible = false
+z_index = 1
 layout_mode = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
@@ -468,6 +470,12 @@ offset_right = 640.0
 offset_bottom = 353.0
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="CustomMessagePopup" parent="." unique_id=26259800 instance=ExtResource("26_8jeok")]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+layout_mode = 1
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=194940224]
 volume_db = -1.5

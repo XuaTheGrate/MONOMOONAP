@@ -73,7 +73,7 @@ class Earthquake extends Trap:
 		label = "Earthquake"
 	func on_start() -> void:
 		GameSignals.cancel_screen_shake.emit()
-		GameSignals.screen_shake.emit(shake_amount, time_left, null)
+		GameSignals.screen_shake.emit(shake_amount, time_left + TRAP_DURATION, null)
 	func on_stop() -> void:
 		pass
 	func on_process(_delta: float) -> void:

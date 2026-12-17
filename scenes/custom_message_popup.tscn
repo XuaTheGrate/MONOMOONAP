@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bs3ugtnqrw56n"]
+
+[ext_resource type="Theme" uid="uid://bujnxvanlxbrb" path="res://gg/themes/default_theme.tres" id="1_sbb0m"]
+[ext_resource type="Script" uid="uid://djx3yybb68u5x" path="res://mods-unpacked/MayaXTG-Archipelago/scripts/custom_message_popup.tscn.gd" id="2_sbb0m"]
+[ext_resource type="PackedScene" uid="uid://bpyw0lowguhya" path="res://gg/scenes/game/ui/selector.tscn" id="3_0gfq6"]
+
+[node name="MessagePopup" type="MarginContainer" unique_id=2061868041]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme = ExtResource("1_sbb0m")
+theme_override_constants/margin_top = 10
+script = ExtResource("2_sbb0m")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1961869372]
+layout_mode = 2
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=1839128230]
+layout_mode = 2
+theme_type_variation = &"TightPanel"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/Panel" unique_id=24654912]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Message" type="RichTextLabel" parent="CenterContainer/Panel/VBoxContainer" unique_id=1692916639]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+focus_mode = 0
+theme = ExtResource("1_sbb0m")
+theme_type_variation = &"Message"
+bbcode_enabled = true
+text = "Message"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+metadata/lqa_max_lines = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/Panel/VBoxContainer" unique_id=834788711]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/Panel/VBoxContainer/HBoxContainer" unique_id=1110454524 groups=["focusable_ui"]]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("1_sbb0m")
+theme_type_variation = &"SubButton"
+text = "LOAD ANYWAY"
+
+[node name="Selector" parent="CenterContainer/Panel/VBoxContainer/HBoxContainer/ContinueButton" unique_id=904768829 instance=ExtResource("3_0gfq6")]
+layout_mode = 1
+
+[node name="CancelButton" type="Button" parent="CenterContainer/Panel/VBoxContainer/HBoxContainer" unique_id=511795196 groups=["focusable_ui"]]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("1_sbb0m")
+theme_type_variation = &"SubButton"
+text = "CANCEL"
+
+[node name="Selector" parent="CenterContainer/Panel/VBoxContainer/HBoxContainer/CancelButton" unique_id=1757294112 instance=ExtResource("3_0gfq6")]
+layout_mode = 1

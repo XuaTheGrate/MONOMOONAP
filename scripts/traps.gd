@@ -1,12 +1,93 @@
 class_name TrapManager
 extends Node
 
+@abstract class Trap:
+	var label: String
+	var time_left: float = 0
+	@abstract func on_start() -> void
+	@abstract func on_stop() -> void
+	@abstract func on_process(delta: float) -> void
+
+class DrunkMoon extends Trap:
+	func _init() -> void:
+		label = "Drunk Moon"
+	func on_start() -> void:
+		pass
+	func on_stop() -> void:
+		GameGlobals.moon.moon_sensitivity_override = 0
+	func on_process(delta: float) -> void:
+		# Sensitivity shift
+		var t: float = Time.get_ticks_msec() / 1000.0
+		var freq: float = 1.0 # 2*PI seconds cycle
+		var coeff: float = (sin(t * freq) + 1) / 2
+		var override: float = lerpf(0.01, 9, coeff)
+		GameGlobals.moon.moon_sensitivity_override = override
+		
+		# Travel direction shift
+		var input_velocity: Vector2 = GameGlobals.moon.get_current_velocity()
+		if not input_velocity.is_zero_approx():
+			var seconds_per_sway: float = 9
+			var sway_max_rad: float = 0.6
+			freq = (2*PI) / seconds_per_sway
+			
+			input_velocity = input_velocity.rotated(sin(t * freq) * sway_max_rad)
+			GameGlobals.moon._precise_position += delta * input_velocity
+
+class MultiMoon extends Trap:
+	func _init() -> void:
+		label = "Polymoon"
+	var fake_moons: Array[Moon] = []
+	func on_start() -> void:
+		if fake_moons:
+			return
+		for i:int in range(10):
+			var fake: Moon = load("res://gg/scenes/game/moon/moon.tscn").instantiate()
+			fake.fake = true
+			fake.moon_sensitivity_override = randf_range(0.3, 2.5)
+			GameGlobals.moon.get_parent().add_child(fake)
+			fake_moons.append(fake)
+	func on_stop() -> void:
+		for fake:Moon in fake_moons:
+			if is_instance_valid(fake):
+				fake.queue_free()
+		fake_moons.clear()
+	func on_process(_delta: float) -> void:
+		pass
+	
+class InvertedMoon extends Trap:
+	func _init() -> void:
+		label = 'Inverted Moon'
+	func on_start() -> void:
+		pass
+	func on_stop() -> void:
+		pass
+	func on_process(delta: float) -> void:
+		# Travel direction inversion
+		var input_velocity: Vector2 = GameGlobals.moon.get_current_velocity()
+		if not input_velocity.is_zero_approx():
+			GameGlobals.moon._precise_position -= 2.0 * input_velocity * delta
+
+class Earthquake extends Trap:
+	var shake_amount: int = 40
+	func _init() -> void:
+		label = "Earthquake"
+	func on_start() -> void:
+		GameSignals.cancel_screen_shake.emit()
+		GameSignals.screen_shake.emit(shake_amount, time_left, null)
+	func on_stop() -> void:
+		pass
+	func on_process(_delta: float) -> void:
+		pass
+
 const TRAP_DURATION: float = 10
-var _drunk_time_left: float = 0
-var _multimoon_time_left: float = 0
-var fake_moons: Array[Moon] = []
 
 var _countdown: RichTextLabel
+var _traps: Dictionary[int, Trap] = {
+	13000: DrunkMoon.new(),
+	13001: MultiMoon.new(),
+	13002: InvertedMoon.new(),
+	13003: Earthquake.new()
+}
 
 func _ready() -> void:
 	# For gui
@@ -31,78 +112,33 @@ func _ready() -> void:
 	layer.add_child(_countdown)
 	_countdown.text = ""
 
-func trigger(trap:int) -> void:
-	match trap:
-		13000:
-			# Drunk Moon
-			_drunk_time_left += TRAP_DURATION
-		13001:
-			# Multi Moon
-			_multimoon_time_left += TRAP_DURATION
-			if fake_moons:
-				return
-			for i:int in range(10):
-				var fake: Moon = load("res://gg/scenes/game/moon/moon.tscn").instantiate()
-				fake.fake = true
-				fake.moon_sensitivity_override = randf_range(0.3, 2.5)
-				GameGlobals.moon.get_parent().add_child(fake)
-				fake_moons.append(fake)
-
-func _process_drunk_moon(delta: float) -> void:
-	if GameGlobals.moon == null or GameGlobals.moon.moon_action == null:
-		return
-	
-	if _drunk_time_left <= 0:
-		return
-	
-	if GameGlobals.is_world_in_focus and not GameGlobals.showing_pause_menu:
-		_drunk_time_left -= delta
-		if _drunk_time_left <= 0:
-			GameGlobals.moon.moon_sensitivity_override = 0
-			return
-	
-	# Sensitivity shift
-	var t: float = Time.get_ticks_msec() / 1000.0
-	var freq: float = 1.0 # 2*PI seconds cycle
-	var coeff: float = (sin(t * freq) + 1) / 2
-	var override: float = lerpf(0.01, 9, coeff)
-	GameGlobals.moon.moon_sensitivity_override = override
-	
-	# Travel direction shift
-	var input_velocity: Vector2 = GameGlobals.moon.get_current_velocity()
-	if not input_velocity.is_zero_approx():
-		var seconds_per_sway: float = 9
-		var sway_max_rad: float = 0.6
-		freq = (2*PI) / seconds_per_sway
-		
-		input_velocity = input_velocity.rotated(sin(t * freq) * sway_max_rad)
-		GameGlobals.moon._precise_position += delta * input_velocity
-
-func _process_multimoon(delta: float) -> void:
-	if _multimoon_time_left <= 0:
-		return
-	
-	if GameGlobals.is_world_in_focus and not GameGlobals.showing_pause_menu:
-		_multimoon_time_left -= delta
-		if _multimoon_time_left <= 0:
-			for fake:Moon in fake_moons:
-				if is_instance_valid(fake):
-					fake.queue_free()
-			fake_moons.clear()
-			return
+func trigger(item_id:int) -> void:
+	var trap: Trap = _traps[item_id]
+	trap.on_start()
+	trap.time_left += TRAP_DURATION
 
 func _process_countdown(_delta: float) -> void:
 	_countdown.text = ""
-	if _drunk_time_left > 0:
-		_countdown.text += "\nDrunk Moon %ds" % ceil(_drunk_time_left)
-	if _multimoon_time_left > 0:
-		_countdown.text += "\nPolymoon %ds" % ceil(_multimoon_time_left)
-	
+	for trap:Trap in _traps.values():
+		if trap.time_left > 0:
+			_countdown.text += "\n%s %ds" % [trap.label, ceil(trap.time_left)]
 	_countdown.text = ArchipelagoManager.format_text(_countdown.text)
 
 
+func _process_traps(delta: float) -> void:
+	if GameGlobals.moon == null or GameGlobals.moon.moon_action == null:
+		return
+	var is_playing: bool = GameGlobals.is_world_in_focus and not GameGlobals.showing_pause_menu
+	for trap:Trap in _traps.values():
+		if trap.time_left <= 0:
+			continue
+		if is_playing:
+			trap.time_left -= delta
+			if trap.time_left <= 0:
+				trap.on_stop()
+				continue
+		trap.on_process(delta)
+
 func _process(delta: float) -> void:
-	_process_drunk_moon(delta)
-	_process_multimoon(delta)
+	_process_traps(delta)
 	_process_countdown(delta)
-	

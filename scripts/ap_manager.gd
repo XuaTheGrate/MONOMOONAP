@@ -607,8 +607,11 @@ func _on_ap_location_collected(location: int) -> void:
 func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 	var item: int = network_item.item
 	while not _setup_complete:
-		ModLoaderLog.debug("Received items before setup, sleeping", ArchipelagoMod.LOG_NAME)
-		await get_tree().create_timer(5.0).timeout
+		#ModLoaderLog.debug("Received items before setup, sleeping", ArchipelagoMod.LOG_NAME)
+		await get_tree().create_timer(1.0).timeout
+		if not ArchipelagoMod.instance.ws.is_connected_to_ap(): # Disconnected for whatever reason
+			ModLoaderLog.debug("Cancelled receiving items due to websocket disconnect", ArchipelagoMod.LOG_NAME)
+			return
 	
 	if item / 1000 == 3:
 		if _cached_orb_count[item] >= MAX_ORB_COUNT:

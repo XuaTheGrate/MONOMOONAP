@@ -86,3 +86,6 @@ func _init() -> void:
 	
 	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scenes/meta/main_menu.tscn")
 	r.take_over_path("res://gg/scenes/meta/main_menu.tscn")
+
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/globals/state/game_state.gd")
+	r.take_over_path("res://gg/scripts/game/globals/state/game_state.gd")

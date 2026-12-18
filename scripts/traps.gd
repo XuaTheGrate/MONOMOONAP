@@ -9,6 +9,8 @@ extends Node
 	@abstract func on_stop() -> void
 	@abstract func on_process(delta: float) -> void
 
+static var fake_moons: Array[Moon] = []
+
 class DrunkMoon extends Trap:
 	func _init() -> void:
 		duration = 30
@@ -39,9 +41,9 @@ class MultiMoon extends Trap:
 	func _init() -> void:
 		duration = 30
 		label = "Polymoon"
-	var fake_moons: Array[Moon] = []
+	
 	func on_start() -> void:
-		if fake_moons:
+		if TrapManager.fake_moons:
 			return
 		for i:int in range(10):
 			var fake: Moon = load("res://gg/scenes/game/moon/moon.tscn").instantiate()
@@ -49,12 +51,12 @@ class MultiMoon extends Trap:
 			fake.moon_sensitivity_override = randf_range(0.3, 2.5)
 			fake.position += Vector2(randf_range(-5, 5), randf_range(-5, 5))
 			GameGlobals.moon.get_parent().add_child(fake)
-			fake_moons.append(fake)
+			TrapManager.fake_moons.append(fake)
 	func on_stop() -> void:
-		for fake:Moon in fake_moons:
+		for fake:Moon in TrapManager.fake_moons:
 			if is_instance_valid(fake):
 				fake.queue_free()
-		fake_moons.clear()
+		TrapManager.fake_moons.clear()
 	func on_process(_delta: float) -> void:
 		pass
 	
@@ -71,6 +73,10 @@ class InvertedMoon extends Trap:
 		var input_velocity: Vector2 = GameGlobals.moon.get_current_velocity()
 		if not input_velocity.is_zero_approx():
 			GameGlobals.moon._precise_position -= 2.0 * input_velocity * delta
+			for fake:Moon in TrapManager.fake_moons:
+				var v:Vector2 = fake.get_current_velocity()
+				fake._precise_position -= 2.0 * v * delta
+				
 
 class Earthquake extends Trap:
 	var shake_amount: int = 40

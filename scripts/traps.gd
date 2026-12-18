@@ -2,6 +2,7 @@ class_name TrapManager
 extends Node
 
 @abstract class Trap:
+	var duration: int = 10
 	var label: String
 	var time_left: float = 0
 	@abstract func on_start() -> void
@@ -10,6 +11,7 @@ extends Node
 
 class DrunkMoon extends Trap:
 	func _init() -> void:
+		duration = 30
 		label = "Drunk Moon"
 	func on_start() -> void:
 		pass
@@ -35,6 +37,7 @@ class DrunkMoon extends Trap:
 
 class MultiMoon extends Trap:
 	func _init() -> void:
+		duration = 30
 		label = "Polymoon"
 	var fake_moons: Array[Moon] = []
 	func on_start() -> void:
@@ -44,6 +47,7 @@ class MultiMoon extends Trap:
 			var fake: Moon = load("res://gg/scenes/game/moon/moon.tscn").instantiate()
 			fake.fake = true
 			fake.moon_sensitivity_override = randf_range(0.3, 2.5)
+			fake.position += Vector2(randf_range(-5, 5), randf_range(-5, 5))
 			GameGlobals.moon.get_parent().add_child(fake)
 			fake_moons.append(fake)
 	func on_stop() -> void:
@@ -56,6 +60,7 @@ class MultiMoon extends Trap:
 	
 class InvertedMoon extends Trap:
 	func _init() -> void:
+		duration = 30
 		label = 'Inverted Moon'
 	func on_start() -> void:
 		pass
@@ -70,16 +75,15 @@ class InvertedMoon extends Trap:
 class Earthquake extends Trap:
 	var shake_amount: int = 40
 	func _init() -> void:
+		duration = 10
 		label = "Earthquake"
 	func on_start() -> void:
 		GameSignals.cancel_screen_shake.emit()
-		GameSignals.screen_shake.emit(shake_amount, time_left + TRAP_DURATION, null)
+		GameSignals.screen_shake.emit(shake_amount, time_left + duration, null)
 	func on_stop() -> void:
 		pass
 	func on_process(_delta: float) -> void:
 		pass
-
-const TRAP_DURATION: float = 10
 
 var _countdown: RichTextLabel
 var _traps: Dictionary[int, Trap] = {
@@ -115,7 +119,7 @@ func _ready() -> void:
 func trigger(item_id:int) -> void:
 	var trap: Trap = _traps[item_id]
 	trap.on_start()
-	trap.time_left += TRAP_DURATION
+	trap.time_left += trap.duration
 
 func _process_countdown(_delta: float) -> void:
 	_countdown.text = ""

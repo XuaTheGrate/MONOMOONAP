@@ -646,6 +646,7 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 	var c: Collectable # for some items we instiate a temp vanilla collectible to emit a signal
 	var show_popup: bool = false
 	match item:
+		1: pass
 		1000: c = preload("res://gg/scenes/game/collectables/collectable_map.tscn").instantiate()
 		1001: c = preload("res://gg/scenes/game/collectables/collectable_conch.tscn").instantiate()
 		1002: c = preload("res://gg/scenes/game/collectables/collectable_instrument.tscn").instantiate()
@@ -711,7 +712,7 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 					show_popup = true
 				13:
 					traps.trigger(item)
-					show_popup = true
+					#show_popup = true
 				_:
 					show_popup = true
 				

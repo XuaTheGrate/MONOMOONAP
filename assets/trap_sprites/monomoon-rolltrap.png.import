@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0lsqswsy46im"
-path="res://.godot/imported/collectible_ap_unlit.png-03177b6255a8108124d278d5cf072a49.ctex"
+uid="uid://brxfano2y0i2p"
+path="res://.godot/imported/monomoon-rolltrap.png-5fb6634f9712f34b3ad6be37fef36d6c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/collectible_ap_unlit.png"
-dest_files=["res://.godot/imported/collectible_ap_unlit.png-03177b6255a8108124d278d5cf072a49.ctex"]
+source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/trap_sprites/monomoon-rolltrap.png"
+dest_files=["res://.godot/imported/monomoon-rolltrap.png-5fb6634f9712f34b3ad6be37fef36d6c.ctex"]
 
 [params]
 

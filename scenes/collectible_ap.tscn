@@ -1,19 +1,19 @@
-[gd_scene format=3 uid="uid://chnttxr7wilu2"]
+[gd_scene format=3 uid="uid://cx5dgjj5atty0"]
 
 [ext_resource type="PackedScene" uid="uid://bhifbuxer58ds" path="res://gg/scenes/game/collectables/orb/collectable_item.tscn" id="1_2hcds"]
 [ext_resource type="Script" uid="uid://bsrqh3fkpaatd" path="res://mods-unpacked/MayaXTG-Archipelago/scripts/collectable_ap.gd" id="2_olirh"]
 [ext_resource type="PackedScene" uid="uid://dilh6fkayq6h8" path="res://mods-unpacked/MayaXTG-Archipelago/scenes/ap_collected_effect.tscn" id="4_6yv8k"]
 [ext_resource type="Shader" uid="uid://yhlqd262cvkd" path="res://gg/shaders/dither.gdshader" id="5_6qy8e"]
-[ext_resource type="Texture2D" uid="uid://cod0jn6kkbx51" path="res://mods-unpacked/MayaXTG-Archipelago/assets/collectible_ap_normals.png" id="5_6yv8k"]
-[ext_resource type="Texture2D" uid="uid://c0lsqswsy46im" path="res://mods-unpacked/MayaXTG-Archipelago/assets/collectible_ap_unlit.png" id="6_odtpc"]
-[ext_resource type="Texture2D" uid="uid://xrrkitc0pa74" path="res://mods-unpacked/MayaXTG-Archipelago/assets/collectible_ap.png" id="7_ndhwf"]
+[ext_resource type="Texture2D" uid="uid://cod0jn6kkbx51" path="res://mods-unpacked/MayaXTG-Archipelago/assets/collectible-ap-normal.png" id="5_6yv8k"]
+[ext_resource type="Texture2D" uid="uid://c0lsqswsy46im" path="res://mods-unpacked/MayaXTG-Archipelago/assets/collectible-ap-unlit.png" id="6_odtpc"]
+[ext_resource type="Texture2D" uid="uid://xrrkitc0pa74" path="res://mods-unpacked/MayaXTG-Archipelago/assets/collectible-ap.png" id="7_ndhwf"]
 [ext_resource type="Texture2D" uid="uid://ejx6mhhk1id2" path="res://gg/textures/game/effects/moon_locked/star-particle.png" id="8_odtpc"]
 [ext_resource type="Material" uid="uid://csr0sqt400xwo" path="res://gg/materials/particles/collectable_page_blue_moon_particles.tres" id="9_ndhwf"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ebpeo"]
 load_path = "res://.godot/imported/bayer8.png-014a09faf332a1db6f7966496a827394.ctex"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_m40hq"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_odtpc"]
 resource_local_to_scene = true
 shader = ExtResource("5_6qy8e")
 shader_parameter/unlit_texture = ExtResource("6_odtpc")
@@ -49,7 +49,7 @@ collected_effect = ExtResource("4_6yv8k")
 
 [node name="Sprite" parent="Squasher" parent_id_path=PackedInt32Array(881018182) index="0" unique_id=1857260621]
 light_mask = 4
-material = SubResource("ShaderMaterial_m40hq")
+material = SubResource("ShaderMaterial_odtpc")
 texture = ExtResource("7_ndhwf")
 
 [node name="SelectedOutline" parent="Squasher/Sprite" index="0" unique_id=79338765]
@@ -59,6 +59,19 @@ texture = ExtResource("7_ndhwf")
 unique_name_in_owner = true
 visible = false
 self_modulate = Color(1, 0.7783333, 0.3, 1)
+material = SubResource("CanvasItemMaterial_2711q")
+scale = Vector2(1.0400009, 1.080001)
+amount = 4
+texture = ExtResource("8_odtpc")
+lifetime = 1.2
+preprocess = 0.41
+trail_lifetime = 1.0
+process_material = ExtResource("9_ndhwf")
+
+[node name="TrapItemParticles" type="GPUParticles2D" parent="Squasher/Sprite" index="2" unique_id=1450055338]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(1, 0, 0, 1)
 material = SubResource("CanvasItemMaterial_2711q")
 scale = Vector2(1.0400009, 1.080001)
 amount = 4

@@ -25,13 +25,13 @@ const BLUE_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipel
 const GREEN_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/green_orb.tres")
 const RED_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/red_orb.tres")
 const YELLOW_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/yellow_orb.tres")
-const EARTH_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/earth_emblem.tres")
-const STAR_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/star_emblem.tres")
-const WATER_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/water_emblem.tres")
-const CROWN_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/crown_emblem.tres")
+const EARTH_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/earth-emblem.tres")
+const STAR_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/star-emblem.tres")
+const WATER_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/water-emblem.tres")
+const CROWN_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/crown-emblem.tres")
 const BRAZIERS_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/braziersoul.png")
 const EGG_CRACK_SPRITES: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg1.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg2.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg3.png")]
-const AP_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/collectible_ap.png")
+const AP_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/collectible-ap.png")
 #endregion
 
 const EGG_CRACK_UNLIT: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg1-unlit.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg2-unlit.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg3-unlit.png")]

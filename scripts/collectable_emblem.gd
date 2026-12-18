@@ -10,29 +10,29 @@ enum EmblemType {
 static func get_sprites(t: EmblemType) -> Array[Texture2D]:
 	match t:
 		EmblemType.Star: return [
-			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/star_emblem.tres"),
-			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/star_emblem_unlit.tres"),
-			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/star_emblem_normals.tres")
+			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/star-emblem.tres"),
+			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/star-emblem-unlit.tres"),
+			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/star-emblem-normal.tres")
 		]
 		EmblemType.Earth: return [
-			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/earth_emblem.tres"),
-			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/earth_emblem_unlit.tres"),
-			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/earth_emblem_normals.tres")
+			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/earth-emblem.tres"),
+			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/earth-emblem-unlit.tres"),
+			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/earth-emblem-normal.tres")
 		]
 		EmblemType.Water: return [
-			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/water_emblem.tres"),
-			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/water_emblem_unlit.tres"),
-			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/water_emblem_normals.tres")
+			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/water-emblem.tres"),
+			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/water-emblem-unlit.tres"),
+			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/water-emblem-normal.tres")
 		]
 		EmblemType.Crown: return [
-			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/crown_emblem.tres"),
-			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/crown_emblem_unlit.tres"),
-			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/crown_emblem_normals.tres")
+			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/crown-emblem.tres"),
+			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/crown-emblem-unlit.tres"),
+			preload("res://mods-unpacked/MayaXTG-Archipelago/assets/crown-emblem-normal.tres")
 		]
 	return [
-		preload("res://mods-unpacked/MayaXTG-Archipelago/assets/collectible_ap.png"),
-		preload("res://mods-unpacked/MayaXTG-Archipelago/assets/collectible_ap_unlit.png"),
-		preload("res://mods-unpacked/MayaXTG-Archipelago/assets/collectible_ap_normals.png")
+		preload("res://mods-unpacked/MayaXTG-Archipelago/assets/collectible-ap.png"),
+		preload("res://mods-unpacked/MayaXTG-Archipelago/assets/collectible-ap-unlit.png"),
+		preload("res://mods-unpacked/MayaXTG-Archipelago/assets/collectible-ap-normal.png")
 	]
 
 func _ready() -> void:

@@ -18,6 +18,43 @@ var location_id: int
 var room_index:Vector2i = Vector2i(-1, -1)
 var is_in_darkness:bool = false
 
+var trap_sprites: Array[String] = [
+	#"acorntrap",
+	#"geartrap",
+	#"hammertrap",
+	#"pulleytrap",
+	"rolltrap",
+	"skulltrap",
+	#"springtrap",
+	#"sunstonetrap
+]
+var unlits: Dictionary = {
+	"rolltrap": "rollball%s.png",
+	"skulltrap": "playersoul%s.png",
+	"geartrap": "gearsoul%s.png"
+}
+var trap_sprite_path: String = "res://mods-unpacked/MayaXTG-Archipelago/assets/trap_sprites/monomoon-%s.png"
+
+var progression_sprites: Array[String] = [
+	#"braziersoul%s.png",
+	#"collectable-ap%s.png",
+	"dragonegg1%s.png",
+	#"gearsoul%s.png",
+	"mapsoul%s.png",
+	#"mechsoul%s.png",
+	#"moonblocksoul%s.png",
+	"playersoul%s.png",
+	#"progressive_acorn%s.png",
+	#"pulleysoul%s.png",
+	"rollball%s.png",
+	"sleepability%s.png",
+	"star-emblem%s.tres",
+	"water-emblem%s.tres",
+	"earth-emblem%s.tres",
+	"crown-emblem%s.tres"
+]
+var progression_sprite_path: String = "res://mods-unpacked/MayaXTG-Archipelago/assets/%s"
+
 @onready var progresion_item_particles: GPUParticles2D = get_node_or_null("%ProgressionItemParticles")
 
 static func create_new(location: int, item_id: int) -> CollectableAP:
@@ -48,6 +85,9 @@ static func create_new(location: int, item_id: int) -> CollectableAP:
 				7:
 					s = ITEM_EMBLEM.instantiate()
 					s.setup_emblem(item_id)
+				13:
+					s = ITEM_AP.instantiate()
+					s.setup_trap()
 				_:
 					s = ITEM_AP.instantiate()
 					var item_name: String = ArchipelagoMod.instance.manager.item_id_to_name_by_game["MONOMOON"][item_id]
@@ -58,6 +98,44 @@ static func create_new(location: int, item_id: int) -> CollectableAP:
 	
 	s.location_id = location
 	return s
+
+func trap_randomize_sprite() -> void:
+	var apsprite: Sprite2D = $Squasher/Sprite
+	var rand: String = trap_sprites.pick_random()
+	apsprite.texture = load(trap_sprite_path % rand)
+	apsprite.material.set_shader_parameter("unlit_texture", load(progression_sprite_path % (unlits[rand] % "-unlit")))
+	apsprite.material.set_shader_parameter("normalmap", load(progression_sprite_path % (unlits[rand] % "-normal")))
+	$Squasher/Sprite/SelectedOutline.texture = apsprite.texture
+	icon = apsprite.texture
+	ModLoaderLog.debug("Instantiated trap sprite with texture '%s'" % rand, ArchipelagoMod.LOG_NAME)
+
+func set_trap_sprite() -> void:
+	var item: String = progression_sprites.pick_random()
+	$Squasher/Sprite.texture = load(progression_sprite_path % (item % ""))
+	$Squasher/Sprite.material.set_shader_parameter("unlit_texture", load(progression_sprite_path % (item % "-unlit")))
+	$Squasher/Sprite.material.set_shader_parameter("normalmap", load(progression_sprite_path % (item % "-normal")))
+	$Squasher/Sprite/SelectedOutline.texture = $Squasher/Sprite.texture
+	icon = $Squasher/Sprite.texture
+	ModLoaderLog.debug("Hidden trap as %s" % item, ArchipelagoMod.LOG_NAME)
+
+func trap_flip_sprite_x() -> void:
+	set_trap_sprite()
+	scale.x = -1
+	ModLoaderLog.debug("Trap sprite has been flipped on the X axis", ArchipelagoMod.LOG_NAME)
+
+func trap_particles() -> void:
+	set_trap_sprite()
+	%TrapItemParticles.visible = true
+	ModLoaderLog.debug("Trap has particles enabled", ArchipelagoMod.LOG_NAME)
+
+func setup_trap() -> void:
+	var i: int = randi_range(1, 3)
+	if i == 1:
+		trap_randomize_sprite()
+	elif i == 2:
+		trap_flip_sprite_x()
+	elif i == 3:
+		trap_particles()
 
 func setup_orb(item_id: int) -> void:
 	match item_id / 100:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xrrkitc0pa74"
-path="res://.godot/imported/collectible_ap.png-c3f5c3dc4bd39e22af92ea63a75e2c63.ctex"
+uid="uid://c6x21umdatsij"
+path="res://.godot/imported/monomoon-sunstonetrap.png-0f960e5594ccae19c99c8ea9f2b4d576.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/collectible_ap.png"
-dest_files=["res://.godot/imported/collectible_ap.png-c3f5c3dc4bd39e22af92ea63a75e2c63.ctex"]
+source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/trap_sprites/monomoon-sunstonetrap.png"
+dest_files=["res://.godot/imported/monomoon-sunstonetrap.png-0f960e5594ccae19c99c8ea9f2b4d576.ctex"]
 
 [params]
 

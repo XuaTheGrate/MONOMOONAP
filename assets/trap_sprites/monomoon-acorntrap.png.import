@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cod0jn6kkbx51"
-path="res://.godot/imported/collectible_ap_normals.png-b84a977d256d64e361ca90c865efbe95.ctex"
+uid="uid://conpulh8xmgnv"
+path="res://.godot/imported/monomoon-acorntrap.png-00a96f27f1729f26f5f7c9b996ca608b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/collectible_ap_normals.png"
-dest_files=["res://.godot/imported/collectible_ap_normals.png-b84a977d256d64e361ca90c865efbe95.ctex"]
+source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/trap_sprites/monomoon-acorntrap.png"
+dest_files=["res://.godot/imported/monomoon-acorntrap.png-00a96f27f1729f26f5f7c9b996ca608b.ctex"]
 
 [params]
 
@@ -21,7 +21,7 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1

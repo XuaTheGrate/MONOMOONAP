@@ -43,7 +43,7 @@ func randomize_diamond_wall(mesh_book: MeshBook) -> void:
 	# Generate password
 	var numbers:Array = range(1 ,19)
 	numbers.shuffle()
-	var password:Array = numbers.slice(0, 6)
+	var password:Array = numbers.slice(0, 5)
 	
 	diamond_wall_page.correct_slot_ids.clear()
 	for idx:int in password:

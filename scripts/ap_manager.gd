@@ -374,9 +374,9 @@ func _on_packet_data_package(packet: APWSClasses.DataPackage) -> void:
 class Goal:
 	## Receive the 4 moon pieces and reunite the moon
 	const FIX_MOON:String = "Fix Moon"
-	## Fix the moon, activate all earth pillars, open all chests and activate all fountains,
-	## and obtain all 4 Emblems, then obtain the Crown Relic at the Sky Shrine
-	const THE_END:String = "The End"
+	## Activate all earth pillars, open all chests, activate all fountains
+	## then obtain the Crown Relic at the Sky Shrine
+	const CROWN:String = "Crown"
 	## Obtain all 8 relics and all 28 orbs, activate the 3 OOB statues and hatch the dragon egg
 	const FULL_MOON:String = "Full Moon"
 
@@ -744,7 +744,7 @@ func _on_ap_goal_reached(goal: String) -> void:
 			match g:
 				Goal.FIX_MOON:
 					success = success and GameState.DoorType.SKY_MOON in GameState.open_doors
-				Goal.THE_END:
+				Goal.CROWN:
 					success = success and GameState.is_constellation_solved(5)
 				Goal.FULL_MOON:
 					success = success and GameState.DoorType.STATUE_ORB_BROKEN in GameState.open_doors

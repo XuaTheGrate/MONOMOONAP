@@ -13,13 +13,13 @@ func _ready() -> void:
 
 func get_current_velocity() -> Vector2:
 	if fake:
-		moon_sensitivity_override = base_sensitivity_override * GameGlobals.moon.moon_sensitivity_override
+		moon_sensitivity_override = base_sensitivity_override
+		if GameGlobals.moon.moon_sensitivity_override > 0:
+			moon_sensitivity_override *= GameGlobals.moon.moon_sensitivity_override
 	return super()
 
 
 func _process(delta:float) -> void:
-	if fake:
-		moon_sensitivity_override = base_sensitivity_override * GameGlobals.moon.moon_sensitivity_override
 	super(delta)
 
 func _on_entered_new_room(room_index: Vector2i) -> void:

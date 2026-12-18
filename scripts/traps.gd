@@ -1,9 +1,8 @@
 class_name TrapManager
 extends Node
 
-const TRAP_DURATION:int = 10
-
 @abstract class Trap:
+	var duration: int
 	var label: String
 	var time_left: float = 0
 	@abstract func on_start() -> void
@@ -11,9 +10,11 @@ const TRAP_DURATION:int = 10
 	@abstract func on_process(delta: float) -> void
 
 static var fake_moons: Array[Moon] = []
+static var fake_cursors: Array[Node2D] = []
 
 class DrunkMoon extends Trap:
 	func _init() -> void:
+		duration = 30
 		label = "Drunk Moon"
 	func on_start() -> void:
 		pass
@@ -42,28 +43,42 @@ class DrunkMoon extends Trap:
 
 class MultiMoon extends Trap:
 	func _init() -> void:
+		duration = 30
 		label = "Polymoon"
 	
 	func on_start() -> void:
 		if TrapManager.fake_moons:
 			return
 		for i:int in range(10):
+			# World moon
 			var fake: Moon = load("res://gg/scenes/game/moon/moon.tscn").instantiate()
 			fake.fake = true
 			fake.base_sensitivity_override = randf_range(0.15, 2.2)
 			fake.position += Vector2(randf_range(-5, 5), randf_range(-5, 5))
 			GameGlobals.moon.get_parent().add_child(fake)
 			TrapManager.fake_moons.append(fake)
+
+			# Inventory moon
+			var cursor: Node2D = GameGlobals.inventory.cursor.duplicate()
+			GameGlobals.inventory.cursor.get_parent().add_child(cursor)
+			TrapManager.fake_cursors.append(cursor)
+			
+			
 	func on_stop() -> void:
 		for fake:Moon in TrapManager.fake_moons:
 			if is_instance_valid(fake):
 				fake.queue_free()
 		TrapManager.fake_moons.clear()
+		for fake:Node2D in TrapManager.fake_cursors:
+			if is_instance_valid(fake):
+				fake.queue_free()
+		TrapManager.fake_cursors.clear()
 	func on_process(_delta: float) -> void:
 		pass
 	
 class InvertedMoon extends Trap:
 	func _init() -> void:
+		duration = 30
 		label = 'Inverted Moon'
 	func on_start() -> void:
 		pass
@@ -82,10 +97,11 @@ class InvertedMoon extends Trap:
 class Earthquake extends Trap:
 	var shake_amount: int = 40
 	func _init() -> void:
+		duration = 10
 		label = "Earthquake"
 	func on_start() -> void:
 		GameSignals.cancel_screen_shake.emit()
-		GameSignals.screen_shake.emit(shake_amount, time_left + TRAP_DURATION, null)
+		GameSignals.screen_shake.emit(shake_amount, time_left + duration, null)
 	func on_stop() -> void:
 		pass
 	func on_process(_delta: float) -> void:
@@ -125,7 +141,7 @@ func _ready() -> void:
 func trigger(item_id:int) -> void:
 	var trap: Trap = _traps[item_id]
 	trap.on_start()
-	trap.time_left += TRAP_DURATION
+	trap.time_left += trap.duration
 
 func _process_countdown(_delta: float) -> void:
 	_countdown.text = ""
@@ -138,7 +154,7 @@ func _process_countdown(_delta: float) -> void:
 func _process_traps(delta: float) -> void:
 	if GameGlobals.moon == null or GameGlobals.moon.moon_action == null:
 		return
-	var is_playing: bool = GameGlobals.is_world_in_focus and not GameGlobals.showing_pause_menu
+	var is_playing: bool = not GameGlobals.showing_pause_menu
 	for trap:Trap in _traps.values():
 		if trap.time_left <= 0:
 			continue

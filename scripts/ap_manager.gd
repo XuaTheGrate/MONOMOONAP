@@ -587,6 +587,7 @@ func _on_outside_level_ready() -> void:
 		_apply_dizzy_ability()
 	if slot_data.get("randomize_puzzles", false):
 		puzzle_randomizer.randomize_power_switch(_mesh_book, _castle_power_device)
+		puzzle_randomizer.randomize_diamond_wall(_mesh_book)
 
 func is_checkpoint_sanity() -> bool:
 	return slot_data["checkpoint_sanity"]

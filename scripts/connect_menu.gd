@@ -60,5 +60,5 @@ func _on_connect_button_pressed() -> void:
 		%AddressInput.text,
 		%SlotInput.text,
 		%PasswordInput.text,
-		%DeathLinkCheck.value_index == 1
+		%DeathLinkCheck.value_index == 0
 	)

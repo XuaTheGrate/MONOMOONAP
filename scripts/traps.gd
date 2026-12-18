@@ -34,11 +34,13 @@ class DrunkMoon extends Trap:
 			var seconds_per_sway: float = 4
 			var sway_max_rad: float = 0.6
 			freq = (2*PI) / seconds_per_sway
-			input_velocity = input_velocity.rotated(sin(t * freq) * sway_max_rad)
+			var theta:float = sin(t * freq)
+			var angle:float = lerpf(-1, 1, ease(inverse_lerp(-1, 1, theta), -4)) * sway_max_rad
+			input_velocity = input_velocity.rotated(angle)
 			GameGlobals.moon._precise_position += delta * input_velocity
 			
 			for fake:Moon in TrapManager.fake_moons:
-				var v: Vector2 = fake.get_current_velocity().rotated(sin(t * freq) * sway_max_rad)
+				var v: Vector2 = fake.get_current_velocity().rotated(angle)
 				fake._precise_position += delta * v
 
 class MultiMoon extends Trap:

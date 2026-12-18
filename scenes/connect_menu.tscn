@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://d2060ouldgvir"]
+[gd_scene format=3 uid="uid://cf4tcu1op33tg"]
 
 [ext_resource type="Theme" uid="uid://bujnxvanlxbrb" path="res://gg/themes/default_theme.tres" id="1_mn2m5"]
 [ext_resource type="Script" uid="uid://c4ldxxeinyg5i" path="res://mods-unpacked/MayaXTG-Archipelago/scripts/connect_menu.gd" id="2_4u86f"]
@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://dxgjpardxk34v" path="res://gg/textures/game/environment/shared/stars/bg-star1.png" id="6_qx7dm"]
 [ext_resource type="Texture2D" uid="uid://c8j3r5ltrufe8" path="res://gg/textures/game/environment/shared/stars/bg-star2.png" id="7_cukhc"]
 [ext_resource type="Texture2D" uid="uid://pxegxpmpgmu6" path="res://gg/textures/game/environment/shared/stars/bg-star3.png" id="8_rkpan"]
+[ext_resource type="Texture2D" uid="uid://drkjk3q5kkpyt" path="res://gg/textures/ui/menus/main_menu/main-menu-skyline-grad.png" id="9_46cx4"]
+[ext_resource type="Texture2D" uid="uid://c2xdj14dvnsty" path="res://mods-unpacked/MayaXTG-Archipelago/assets/monomoon-connectmenu.png" id="9_cx7gh"]
 [ext_resource type="Texture2D" uid="uid://c8x63x52lwhdw" path="res://gg/textures/ui/menus/title-underline.png" id="9_ilu5n"]
 [ext_resource type="PackedScene" uid="uid://bpk5wmh66tmn4" path="res://gg/scenes/meta/settings/value_select.tscn" id="10_1qnf1"]
 [ext_resource type="PackedScene" uid="uid://bpyw0lowguhya" path="res://gg/scenes/game/ui/selector.tscn" id="10_7r5e5"]
@@ -31,6 +33,16 @@ shader_parameter/num_colors = 8
 shader_parameter/flicker_speed = 2.0
 shader_parameter/flicker_speed_variance = 0.8190000389025
 shader_parameter/flicker_duty = 0.7450000353875
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k8hji"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_46cx4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qx7dm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cukhc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rkpan"]
 
 [node name="ConnectMenu" type="Control" unique_id=119604659 node_paths=PackedStringArray("first_focused_item", "back_button", "title_label")]
 layout_mode = 3
@@ -73,6 +85,21 @@ layout_mode = 0
 offset_right = 640.0
 offset_bottom = 352.0
 mouse_filter = 2
+
+[node name="Gradient" type="TextureRect" parent="." unique_id=245262875]
+layout_mode = 0
+offset_top = 277.0
+offset_right = 640.0
+offset_bottom = 352.0
+texture = ExtResource("9_46cx4")
+
+[node name="Flair" type="TextureRect" parent="." unique_id=953798867]
+layout_mode = 0
+offset_left = 485.0
+offset_top = 282.0
+offset_right = 581.0
+offset_bottom = 352.0
+texture = ExtResource("9_cx7gh")
 
 [node name="Label" type="Label" parent="." unique_id=1871191421]
 layout_mode = 1
@@ -162,6 +189,11 @@ offset_top = 304.0
 offset_right = 355.0
 offset_bottom = 340.0
 theme = ExtResource("1_mn2m5")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_k8hji")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_46cx4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_qx7dm")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_cukhc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rkpan")
 text = "Back"
 
 [node name="Selector" parent="BackButton" unique_id=904768829 instance=ExtResource("10_7r5e5")]

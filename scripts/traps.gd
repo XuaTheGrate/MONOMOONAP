@@ -152,6 +152,7 @@ func _ready() -> void:
 	_countdown.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_countdown.add_theme_font_override("normal_font", font)
 	_countdown.add_theme_font_size_override("normal_font_size", font_size)
+	_countdown.add_theme_constant_override("line_separation", 4)
 	_countdown.position = Vector2(8, 8)
 	_countdown.size.x = 320
 	layer.add_child(_countdown)

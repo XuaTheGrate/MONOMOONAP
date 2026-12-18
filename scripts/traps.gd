@@ -1,8 +1,9 @@
 class_name TrapManager
 extends Node
 
+const TRAP_DURATION:int = 10
+
 @abstract class Trap:
-	var duration: int = 10
 	var label: String
 	var time_left: float = 0
 	@abstract func on_start() -> void
@@ -13,7 +14,6 @@ static var fake_moons: Array[Moon] = []
 
 class DrunkMoon extends Trap:
 	func _init() -> void:
-		duration = 30
 		label = "Drunk Moon"
 	func on_start() -> void:
 		pass
@@ -30,16 +30,18 @@ class DrunkMoon extends Trap:
 		# Travel direction shift
 		var input_velocity: Vector2 = GameGlobals.moon.get_current_velocity()
 		if not input_velocity.is_zero_approx():
-			var seconds_per_sway: float = 9
+			var seconds_per_sway: float = 4
 			var sway_max_rad: float = 0.6
 			freq = (2*PI) / seconds_per_sway
-			
 			input_velocity = input_velocity.rotated(sin(t * freq) * sway_max_rad)
 			GameGlobals.moon._precise_position += delta * input_velocity
+			
+			for fake:Moon in TrapManager.fake_moons:
+				var v: Vector2 = fake.get_current_velocity().rotated(sin(t * freq) * sway_max_rad)
+				fake._precise_position += delta * v
 
 class MultiMoon extends Trap:
 	func _init() -> void:
-		duration = 30
 		label = "Polymoon"
 	
 	func on_start() -> void:
@@ -48,7 +50,7 @@ class MultiMoon extends Trap:
 		for i:int in range(10):
 			var fake: Moon = load("res://gg/scenes/game/moon/moon.tscn").instantiate()
 			fake.fake = true
-			fake.moon_sensitivity_override = randf_range(0.3, 2.5)
+			fake.base_sensitivity_override = randf_range(0.15, 2.2)
 			fake.position += Vector2(randf_range(-5, 5), randf_range(-5, 5))
 			GameGlobals.moon.get_parent().add_child(fake)
 			TrapManager.fake_moons.append(fake)
@@ -62,7 +64,6 @@ class MultiMoon extends Trap:
 	
 class InvertedMoon extends Trap:
 	func _init() -> void:
-		duration = 30
 		label = 'Inverted Moon'
 	func on_start() -> void:
 		pass
@@ -81,11 +82,10 @@ class InvertedMoon extends Trap:
 class Earthquake extends Trap:
 	var shake_amount: int = 40
 	func _init() -> void:
-		duration = 10
 		label = "Earthquake"
 	func on_start() -> void:
 		GameSignals.cancel_screen_shake.emit()
-		GameSignals.screen_shake.emit(shake_amount, time_left + duration, null)
+		GameSignals.screen_shake.emit(shake_amount, time_left + TRAP_DURATION, null)
 	func on_stop() -> void:
 		pass
 	func on_process(_delta: float) -> void:
@@ -125,7 +125,7 @@ func _ready() -> void:
 func trigger(item_id:int) -> void:
 	var trap: Trap = _traps[item_id]
 	trap.on_start()
-	trap.time_left += trap.duration
+	trap.time_left += TRAP_DURATION
 
 func _process_countdown(_delta: float) -> void:
 	_countdown.text = ""

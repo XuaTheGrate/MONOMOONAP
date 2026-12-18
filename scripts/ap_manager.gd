@@ -845,7 +845,7 @@ static func format_text(text: String) -> String:
 	if use_moonscript:
 		text = text.to_upper().replace("[", "[lb]")  # escapes "["
 		
-		var re :RegEx = RegEx.create_from_string("[^A-Z0-9 ]+")
+		var re :RegEx = RegEx.create_from_string("[^A-Z0-9\\s]+")
 		text = re.sub(text, "[font_size=16]$0[/font_size]", true)
 	else:
 		text = text.replace("[", "[lb]")

@@ -62,9 +62,9 @@ class MultiMoon extends Trap:
 
 			# Inventory moon
 			var cursor: Node2D = GameGlobals.inventory.cursor.duplicate()
+			cursor.get_node('Area2D').queue_free()
 			GameGlobals.inventory.cursor.get_parent().add_child(cursor)
 			TrapManager.fake_cursors.append(cursor)
-			
 			
 	func on_stop() -> void:
 		for fake:Moon in TrapManager.fake_moons:
@@ -75,8 +75,25 @@ class MultiMoon extends Trap:
 			if is_instance_valid(fake):
 				fake.queue_free()
 		TrapManager.fake_cursors.clear()
+
 	func on_process(_delta: float) -> void:
-		pass
+		for i:int in range(len(TrapManager.fake_cursors)):
+			var cursor: Node2D = TrapManager.fake_cursors[i]
+			var moon: Moon = TrapManager.fake_moons[i]
+			
+			if GameGlobals.moon.is_locked() or GameGlobals.moon._current_room != GameGlobals.room_index:
+				cursor.global_position = moon.position_for_map / 16.0 + GameGlobals.map.map_container.global_position
+			else:
+				cursor.global_position = moon.global_position
+
+			var glow: Node2D = cursor.get_node("LightScaler")
+			glow.scale = GameGlobals.inventory.cursor_light_scaler.scale
+			glow.modulate = GameGlobals.inventory.cursor_light_scaler.modulate
+			var small_light: LightFlicker = glow.get_node("SmallLight")
+			small_light.color = GameGlobals.inventory.cursor_light.color
+			var sprite: Sprite2D = cursor.get_node("CursorSprite")
+			sprite.frame = GameGlobals.inventory.cursor_sprite.frame
+			
 	
 class InvertedMoon extends Trap:
 	func _init() -> void:

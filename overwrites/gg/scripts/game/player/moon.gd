@@ -8,6 +8,9 @@ func _ready() -> void:
 	super()
 	if fake:
 		_precise_position = GameGlobals.moon.global_position
+		_current_room = GameGlobals.moon._current_room
+		_last_global_position = GameGlobals.moon._last_global_position
+		
 		collision_layer = 0
 		bright_light_area.collision_layer = 0
 
@@ -32,3 +35,10 @@ func _on_entered_new_room(room_index: Vector2i) -> void:
 		is_big_light = false
 		super(room_index)
 		is_big_light = was_big_light
+
+func set_big_light_on() -> void:
+	super()
+	if not fake:
+		# Also affect the fakes
+		for m: Moon in TrapManager.fake_moons:
+			m.set_big_light_on()

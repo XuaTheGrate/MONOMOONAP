@@ -12,6 +12,7 @@ func _ready() -> void :
 	
 	ArchipelagoMod.instance.ap_ws_connected.connect(_on_ap_ws_connected)
 	ArchipelagoMod.instance.ap_ws_connection_failure.connect(_on_ap_ws_connection_failure)
+	ArchipelagoMod.instance.manager.abort_connection.connect(_on_ap_ws_connection_failure)
 	_preferences = Preferences.load()
 	super()
 

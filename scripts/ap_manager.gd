@@ -144,7 +144,7 @@ signal ap_goal_reached(goal: String)
 
 static var instance: ArchipelagoManager
 
-class RawCollectible:
+class RawCollectible extends RefCounted:
 	var location_id: int
 	var item_id: int
 	var item_name: String
@@ -188,7 +188,6 @@ var statue_by_location_id: Dictionary[int, MiniOrbStatue] = {}
 var dragon_by_location_id: Dictionary[int, Dragon] = {}
 var checkpoint_by_location_id: Dictionary[int, Checkpoint] = {}
 
-
 var _setup_complete: bool = false
 var _seed: String = ""
 var _save: ArchipelagoSave
@@ -202,6 +201,8 @@ var _cached_moon_fragment_count: int = 0
 var _cached_golden_quill_count: int = 0
 var _cached_items: Dictionary[int,int] = {}
 var _skip_deathlink: bool = false
+
+signal abort_connection(reason: String)
 
 ## Pass -1 to get the AP sprite without a warning
 func get_sprite_override(item_id: int) -> Texture2D:

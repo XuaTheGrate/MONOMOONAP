@@ -75,6 +75,8 @@ func _ready() -> void:
 	ap_location_collected.connect(_on_ap_location_collected)
 	ws.packet_received_items.connect(_on_ws_packet_received_items)
 	
+	manager.abort_connection.connect(ws._manager_abort_connection)
+	
 	GameSettings.save_path = "APSavedGames/save_%d.cfg"
 	
 	ModLoaderLog.info("Ready", LOG_NAME)

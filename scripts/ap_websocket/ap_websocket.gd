@@ -6,6 +6,38 @@ extends Node
 const UUID_CHARS: String = "0123456789abcdef"
 const WS_TIMEOUT_MS: int = 10 * 1000 # 10s
 
+class Version extends RefCounted:
+	var major: int
+	var minor: int
+	var patch: int
+	
+	func _init(i: int, j: int, k: int) -> void:
+		major = i
+		minor = j
+		patch = k
+	
+	static func string(s: String) -> Version:
+		s = s.lstrip("v")
+		var nums: Array = s.split(".")
+		return Version.new(int(nums[0]), int(nums[1]), int(nums[2]))
+	
+	func ge(other: Version) -> bool:
+		if major >= other.major: return true
+		if major < other.major: return false
+		if minor >= other.minor: return true
+		if minor < other.minor: return false
+		return patch >= other.patch
+	
+	func lt(other: Version) -> bool:
+		if major < other.major: return true
+		if major > other.major: return false
+		if minor < other.minor: return true
+		if minor > other.minor: return false
+		return patch < other.patch
+
+var lower_compatible: Version = Version.new(0, 0, 0)
+var upper_compatible: Version = Version.new(0, 1, 0)
+
 var address: String
 var slot: String
 var password: String
@@ -280,6 +312,14 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	#GetDataPackage
 	_send_get_datapackage(packet.slot_info)
 	
+	var cur_version: Version = Version.string(packet.slot_data['apworld_version'])
+	
+	if not cur_version.ge(lower_compatible) or not cur_version.lt(upper_compatible):
+		ArchipelagoMod.instance.ap_ws_connection_failure.emit("APWorld version '%s' is incompatible with current mod version." % packet.slot_data['apworld_version'])
+		_socket.close()
+		_connected = false
+		return
+	
 	ArchipelagoMod.instance.ap_ws_connected.emit()
 
 func _get_cached_datapackage(game: String) -> Dictionary:
@@ -339,3 +379,6 @@ func _send_get_datapackage(slot_info: Dictionary[int, APWSClasses.NetworkSlot]) 
 		package.data['games'][slot.game] = data
 	
 	packet_data_package.emit(package)
+
+func _manager_abort_connection(_reason: String) -> void:
+	_socket.close(1008)

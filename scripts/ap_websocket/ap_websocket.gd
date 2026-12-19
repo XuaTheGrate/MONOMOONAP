@@ -35,8 +35,8 @@ class Version extends RefCounted:
 		if minor > other.minor: return false
 		return patch < other.patch
 
-var lower_compatible: Version = Version.new(0, 0, 0)
-var upper_compatible: Version = Version.new(0, 1, 0)
+var lower_compatible: Version = Version.new(0, 2, 0)
+var upper_compatible: Version = Version.new(0, 3, 0)
 
 var address: String
 var slot: String

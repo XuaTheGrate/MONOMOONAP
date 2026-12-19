@@ -479,6 +479,8 @@ func disable_location_if_dragon(location_id:int)->void:
 
 var _mesh_book: MeshBook
 var _castle_power_device: CastlePowerDevice
+var _checkpoint_engineer_tower: Checkpoint
+var _engineer_tower: EngineerTower
 
 func _on_node_added(node: Node) -> void:
 	if node.name == "OutsideLevel":
@@ -497,6 +499,10 @@ func _on_node_added(node: Node) -> void:
 		_mesh_book = node
 	if node is CastlePowerDevice:
 		_castle_power_device = node
+	if node.name == 'CheckpointEngineerTower':
+		_checkpoint_engineer_tower = node
+	if node is EngineerTower:
+		_engineer_tower = node
 	
 	if node is Collectable and node is not CollectableAP:
 		var location: int
@@ -588,6 +594,9 @@ func _on_outside_level_ready() -> void:
 	if slot_data.get("randomize_puzzles", false):
 		puzzle_randomizer.randomize_power_switch(_mesh_book, _castle_power_device)
 		puzzle_randomizer.randomize_diamond_wall(_mesh_book)
+	# Fix tower checkpoint broken by overwrites
+	_engineer_tower.inside_checkpoints.clear()
+	_engineer_tower.inside_checkpoints.append(_checkpoint_engineer_tower)
 
 func is_checkpoint_sanity() -> bool:
 	return slot_data["checkpoint_sanity"]

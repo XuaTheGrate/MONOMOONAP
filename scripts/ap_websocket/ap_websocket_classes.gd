@@ -313,3 +313,72 @@ class DataPackage extends RefCounted:
 	var data: Dictionary
 	func _init(json: Dictionary) -> void:
 		data = json["data"]
+		
+## Sent when there is a need to update information about the present game session.
+class RoomUpdate extends RefCounted:
+	## May be a partial update, containing new locations that were checked, especially from a coop partner in the same slot.
+	var checked_locations: Array[int]
+	func _init(json: Dictionary) -> void:
+		checked_locations.assign(json.get('checked_locations', []))
+
+## See https://github.com/ArchipelagoMW/Archipelago/blob/main/docs/network%20protocol.md#Bounce
+class Bounce extends RefCounted:
+	## Optional. Teams that should receive this message. Defaults to own team.
+	var teams: Array[int]
+	## Optional. Game names that should receive this message.
+	var games: Array[String]
+	## Optional. Player IDs that should receive this message.
+	var slots: Array[int]
+	## Optional. Client tags that should receive this message.
+	var tags: Array[String]
+	## Optional. Controls how the "teams", games", "slots" and "tags" conditions are chained. Options are "or", "and" and "legacy". Default: "legacy".
+	var operator: String = "legacy"
+	## Optional. Any data you want to send.
+	var data: Dictionary
+	
+	static func deathlink(time: float, source: String, cause: String = "") -> Bounce:
+		var b: Bounce = Bounce.new()
+		b.tags.append("DeathLink")
+		b.data.assign({
+			"time": Time.get_unix_time_from_system(),
+			"source": source,
+			"cause": cause
+		})
+		return b
+	
+	func to_json() -> Dictionary:
+		var d: Dictionary = {"cmd":"Bounce"}
+		if teams.size() > 0:
+			d['teams'] = teams
+		if games.size() > 0:
+			d['games'] = games
+		if slots.size() > 0:
+			d['slots'] = slots
+		if tags.size() > 0:
+			d['tags'] = tags
+		if data.size() > 0:
+			d['data'] = data
+		return d
+
+## Sent to clients after a client requested this message be sent to them, more info in the [Bounce] package.
+class Bounced extends RefCounted:
+	## Optional. Teams that should receive this message. Defaults to own team.
+	var teams: Array[int]
+	## Optional. Game names that should receive this message.
+	var games: Array[String]
+	## Optional. Player IDs that should receive this message.
+	var slots: Array[int]
+	## Optional. Client tags that should receive this message.
+	var tags: Array[String]
+	## Optional. Controls how the "teams", games", "slots" and "tags" conditions are chained. Options are "or", "and" and "legacy". Default: "legacy".
+	var operator: String = "legacy"
+	## Optional. Any data you want to send.
+	var data: Dictionary
+	
+	func _init(json: Dictionary) -> void:
+		teams.assign(json.get("teams", []))
+		games.assign(json.get("games", []))
+		slots.assign(json.get("slots", []))
+		tags.assign(json.get("tags", []))
+		operator = json.get("operator", "legacy")
+		data.assign(json.get("data", {}))

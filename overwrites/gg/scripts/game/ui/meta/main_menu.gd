@@ -15,6 +15,7 @@ extends RootMenu
 @onready var ap_version_label: Label = %APVersionLabel
 @onready var language_select_popup: LanguageSelectPopup = %LanguageSelectPopup
 @onready var message_popup: MessagePopup = %MessagePopup
+@onready var custom_message_popup: CustomMessagePopup = %CustomMessagePopup
 @onready var music: IntroLoopMusicPlayer = $Music
 @onready var loading_label: Label = %LoadingLabel
 @onready var loading_progress_bar: TextureProgressBar = %LoadingProgressBar
@@ -63,6 +64,11 @@ static var _did_autorun: bool
 
 func _ready() -> void :
 	if Engine.is_editor_hint(): return
+
+	if ArchipelagoMod.instance.ws.is_connected_to_ap():
+		ArchipelagoMod.instance.disconnect_from_ap()
+	ArchipelagoManager.instance.reset()
+	
 	StartupProfiler.mark(&"main_menu_ready")
 	_last_frame_usec = Time.get_ticks_usec()
 
@@ -71,6 +77,9 @@ func _ready() -> void :
 	get_tree().paused = false
 	version_label.text = ProjectSettings.get_setting_with_override("application/config/version")
 	ap_version_label.text = ArchipelagoMod.VERSION
+	if version_label.text != ArchipelagoMod.GAME_VERSION:
+		ap_version_label.text = "%s - INCOMPATIBLE GAME VERSION (expected %s)" % [ArchipelagoMod.VERSION, ArchipelagoMod.GAME_VERSION]
+		ap_version_label.add_theme_color_override("font_color", Color.RED)
 	GG.logt(GG.LogTag.GameSetup, "Game Version", version_label.text)
 	#RootMenu.grab_focus_prefer_hovered(main_menu_buttons, play_button)
 	RootMenu.grab_focus_prefer_hovered(main_menu_buttons, connect_button)
@@ -326,6 +335,7 @@ func on_saves_menu_closed_play_button() -> void: # testing purposes
 
 func _on_connect_menu_connection_success() -> void:
 	GG.set_disabled_and_hide(connect_menu)
+	GG.match_enabled_and_show(%APLabel, connect_menu)
 	saves_menu.show_menu()
 	saves_menu.closed.connect(on_saves_menu_closed)
 
@@ -335,6 +345,7 @@ func _on_connect_menu_connection_failure(reason: String) -> void:
 func on_saves_menu_closed() -> void :
 	saves_menu.closed.disconnect(on_saves_menu_closed)
 	GG.set_enabled_and_show(connect_menu)
+	GG.match_enabled_and_show(%APLabel, connect_menu)
 	ArchipelagoMod.instance.disconnect_from_ap()
 
 func _on_saves_menu_game_starting() -> void :

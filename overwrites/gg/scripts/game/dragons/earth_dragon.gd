@@ -1,5 +1,9 @@
 extends "res://gg/scripts/game/dragons/earth_dragon.gd"
 
+func _ready()->void:
+	ArchipelagoManager.instance.dragon_by_location_id[7000] = self
+	super()
+
 func _on_healed() -> void :
 	GG.logt(GG.LogTag.Gameplay, "Dragon healed", element)
 	GameSignals.helped_dragon.emit(element)

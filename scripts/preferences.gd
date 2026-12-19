@@ -1,9 +1,9 @@
 class_name Preferences extends Resource
 
 @export var address: String
-@export var port: String
 @export var slot: String
 @export var password: String
+@export var deathlink: bool = false
 
 static func load() -> Preferences:
 	if ResourceLoader.exists("user://ap_pref.tres"):

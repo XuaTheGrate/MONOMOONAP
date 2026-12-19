@@ -3,7 +3,8 @@ extends Node
 
 const MOD_DIR: String = "MayaXTG-Archipelago"
 const LOG_NAME: String = "MayaXTG-Archipelago:Main"
-const VERSION: String = "0.1.2"
+const VERSION: String = "0.2.0"
+const GAME_VERSION: String = "1.0.33"
 
 const AP_COLLECTABLE_TYPE: Collectable.Type = (1 << 16) as Collectable.Type
 
@@ -60,8 +61,6 @@ func install_script_extensions() -> void:
 	pass
 
 func _ready() -> void:
-	ModLoaderLog.info("Ready", LOG_NAME)
-	
 	# handles low level websocket connection
 	if ws == null:
 		ws = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/ap_websocket/ap_websocket.gd").new()
@@ -75,12 +74,16 @@ func _ready() -> void:
 	GameSignals.collectable_collected.connect(_on_collectable_collected)
 	ap_location_collected.connect(_on_ap_location_collected)
 	ws.packet_received_items.connect(_on_ws_packet_received_items)
+	
+	GameSettings.save_path = "APSavedGames/save_%d.cfg"
+	
+	ModLoaderLog.info("Ready", LOG_NAME)
 
-func connect_to_ap(address: String, port: String, slot: String, password: String) -> void:
+func connect_to_ap(address: String, slot: String, password: String, deathlink := false) -> void:
 	ws.address = address
-	ws.port = port
 	ws.slot = slot
 	ws.password = password
+	ws.deathlink_enabled = deathlink
 	ws.connect_to_ap()
 
 func disconnect_from_ap() -> void:

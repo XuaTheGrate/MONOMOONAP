@@ -1,8 +1,7 @@
 extends Node
 
 func _init() -> void:
-	var r: Resource = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scenes/meta/main_menu.tscn")
-	r.take_over_path("res://gg/scenes/meta/main_menu.tscn")
+	var r: Resource
 	
 	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/ui/meta/main_menu.gd")
 	r.take_over_path("res://gg/scripts/game/ui/meta/main_menu.gd")
@@ -58,3 +57,35 @@ func _init() -> void:
 	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/dragons/sky_shrine.gd")
 	r.take_over_path("res://gg/scripts/game/dragons/sky_shrine.gd")
 	
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/objects/interact_area.gd")
+	r.take_over_path("res://gg/scripts/game/objects/interact_area.gd")
+	
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/objects/mini_orb_statue.gd")
+	r.take_over_path("res://gg/scripts/game/objects/mini_orb_statue.gd")
+	
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/objects/checkpoint.gd")
+	r.take_over_path("res://gg/scripts/game/objects/checkpoint.gd")
+	
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/player/sleep_timer.gd")
+	r.take_over_path("res://gg/scripts/game/player/sleep_timer.gd")
+	
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/objects/tiles_popper.gd")
+	r.take_over_path("res://gg/scripts/game/objects/tiles_popper.gd")
+	
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/player/moon.gd")
+	r.take_over_path("res://gg/scripts/game/player/moon.gd")
+	
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scenes/game/ui/pause_menu.tscn")
+	r.take_over_path("res://gg/scenes/game/ui/pause_menu.tscn")
+	
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/objects/shrine/shrine_floor_door.gd")
+	r.take_over_path("res://gg/scripts/game/objects/shrine/shrine_floor_door.gd")
+	
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scenes/meta/saves_menu.tscn")
+	r.take_over_path("res://gg/scenes/meta/saves_menu.tscn")
+	
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scenes/meta/main_menu.tscn")
+	r.take_over_path("res://gg/scenes/meta/main_menu.tscn")
+
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/globals/state/game_state.gd")
+	r.take_over_path("res://gg/scripts/game/globals/state/game_state.gd")

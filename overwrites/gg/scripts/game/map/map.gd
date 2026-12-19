@@ -38,3 +38,9 @@ func _reveal_markers_for_room(room_index: Vector2i) -> void:
 		if marker.collectable.room_index == room_index\
 		and ( not marker.collectable.is_in_darkness or not darkness.visible):
 			marker.visible = true
+
+func show_item() -> bool:
+	var show_moon:bool = ArchipelagoMod.instance.manager.has_unlocked_frame_locking()
+	map_moon_button.visible = show_moon
+	map_moon_button.process_mode = PROCESS_MODE_INHERIT if show_moon else PROCESS_MODE_DISABLED
+	return await super()

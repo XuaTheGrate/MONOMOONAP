@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://dyvud1pc6qf2n"]
+
+[ext_resource type="Theme" uid="uid://bujnxvanlxbrb" path="res://gg/themes/default_theme.tres" id="1_p70oy"]
+[ext_resource type="Script" uid="uid://dvlprm3pvww8x" path="res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/ui/meta/saves_menu.gd" id="2_nto2j"]
+[ext_resource type="Resource" uid="uid://bc51piobmwnr1" path="res://gg/input/skip_action.tres" id="3_lvryd"]
+[ext_resource type="PackedScene" uid="uid://bpyw0lowguhya" path="res://gg/scenes/game/ui/selector.tscn" id="4_11ucd"]
+[ext_resource type="PackedScene" uid="uid://dsjr7ppu0uth" path="res://gg/scenes/meta/save_slot_panel.tscn" id="5_gnxcm"]
+[ext_resource type="Texture2D" uid="uid://0dgttk7c0sq3" path="res://gg/textures/ui/menus/save_slots/save-slot-plate-star.png" id="6_xhcd2"]
+[ext_resource type="Texture2D" uid="uid://dwywieuendyr4" path="res://gg/textures/ui/menus/save_slots/save-slot-plate-earth.png" id="7_lay2x"]
+[ext_resource type="PackedScene" uid="uid://c48u4cvguwyf7" path="res://gg/scenes/game/ui/saving_icon.tscn" id="8_6uowp"]
+
+[node name="SavesMenu" type="Control" unique_id=512343055 node_paths=PackedStringArray("first_focused_item", "back_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_p70oy")
+script = ExtResource("2_nto2j")
+game_scene = "uid://dowj482o3oexk"
+intro_scene = "uid://c61k5eei8cuss"
+close_menu_action = ExtResource("3_lvryd")
+first_focused_item = NodePath("HBoxContainer/SaveSlotPanel1")
+back_button = NodePath("BackButton")
+
+[node name="BG" type="ColorRect" parent="." unique_id=1840796773]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BackButton" type="Button" parent="." unique_id=991359822 groups=["focusable_ui"]]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = -41.0
+offset_right = 72.0
+offset_bottom = -5.0
+grow_vertical = 0
+theme = ExtResource("1_p70oy")
+theme_type_variation = &"SubButton"
+text = "Back"
+
+[node name="Selector" parent="BackButton" unique_id=904768829 instance=ExtResource("4_11ucd")]
+layout_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1980551159]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 18.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="SaveSlotPanel1" parent="HBoxContainer" unique_id=652723781 instance=ExtResource("5_gnxcm")]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_left = NodePath("../SaveSlotPanel3")
+focus_neighbor_right = NodePath("../SaveSlotPanel2")
+focus_next = NodePath("../SaveSlotPanel2")
+focus_previous = NodePath("../SaveSlotPanel3")
+
+[node name="Corner" parent="HBoxContainer/SaveSlotPanel1/MouseFollower/Control/SaveSlotData/ItemBook/Sprite" parent_id_path=PackedInt32Array(652723781, 1323082030) index="0" unique_id=388819223]
+modulate = Color(0.29000002, 0.503, 1, 1)
+
+[node name="Corner2" parent="HBoxContainer/SaveSlotPanel1/MouseFollower/Control/SaveSlotData/ItemBook/Sprite" parent_id_path=PackedInt32Array(652723781, 1323082030) index="1" unique_id=48961135]
+modulate = Color(0.29000002, 0.503, 1, 1)
+
+[node name="SaveSlotPanel2" parent="HBoxContainer" unique_id=248662319 instance=ExtResource("5_gnxcm")]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_left = NodePath("../SaveSlotPanel1")
+focus_neighbor_right = NodePath("../SaveSlotPanel3")
+focus_next = NodePath("../SaveSlotPanel3")
+focus_previous = NodePath("../SaveSlotPanel1")
+number = 2
+
+[node name="Panel" parent="HBoxContainer/SaveSlotPanel2/MouseFollower/Control" parent_id_path=PackedInt32Array(248662319, 1522678072) index="0" unique_id=504318624]
+texture = ExtResource("6_xhcd2")
+
+[node name="SelectionHighlight" parent="HBoxContainer/SaveSlotPanel2/MouseFollower/Control/Panel" index="0" unique_id=889738448]
+visible = true
+
+[node name="Corner" parent="HBoxContainer/SaveSlotPanel2/MouseFollower/Control/SaveSlotData/ItemBook/Sprite" parent_id_path=PackedInt32Array(248662319, 1323082030) index="0" unique_id=388819223]
+modulate = Color(1, 0.8509804, 0, 1)
+
+[node name="Corner2" parent="HBoxContainer/SaveSlotPanel2/MouseFollower/Control/SaveSlotData/ItemBook/Sprite" parent_id_path=PackedInt32Array(248662319, 1323082030) index="1" unique_id=48961135]
+modulate = Color(1, 0.8509804, 0, 1)
+
+[node name="SaveSlotPanel3" parent="HBoxContainer" unique_id=1995099393 instance=ExtResource("5_gnxcm")]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_left = NodePath("../SaveSlotPanel2")
+focus_neighbor_right = NodePath("../SaveSlotPanel1")
+focus_next = NodePath("../SaveSlotPanel1")
+focus_previous = NodePath("../SaveSlotPanel2")
+number = 3
+
+[node name="Panel" parent="HBoxContainer/SaveSlotPanel3/MouseFollower/Control" parent_id_path=PackedInt32Array(1995099393, 1522678072) index="0" unique_id=504318624]
+texture = ExtResource("7_lay2x")
+
+[node name="SelectionHighlight" parent="HBoxContainer/SaveSlotPanel3/MouseFollower/Control/Panel" index="0" unique_id=889738448]
+visible = true
+
+[node name="Corner" parent="HBoxContainer/SaveSlotPanel3/MouseFollower/Control/SaveSlotData/ItemBook/Sprite" parent_id_path=PackedInt32Array(1995099393, 1323082030) index="0" unique_id=388819223]
+visible = false
+modulate = Color(0, 1, 0.3833332, 1)
+
+[node name="Corner2" parent="HBoxContainer/SaveSlotPanel3/MouseFollower/Control/SaveSlotData/ItemBook/Sprite" parent_id_path=PackedInt32Array(1995099393, 1323082030) index="1" unique_id=48961135]
+visible = false
+modulate = Color(0, 1, 0.3833332, 1)
+
+[node name="SavingIcon" parent="." unique_id=1108278934 instance=ExtResource("8_6uowp")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -27.0
+offset_right = 27.0
+offset_bottom = -9.0
+grow_vertical = 0
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+
+[editable path="HBoxContainer/SaveSlotPanel1"]
+[editable path="HBoxContainer/SaveSlotPanel2"]
+[editable path="HBoxContainer/SaveSlotPanel3"]

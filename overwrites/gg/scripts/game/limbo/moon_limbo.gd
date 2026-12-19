@@ -10,7 +10,7 @@ func _entered_limbo() -> void :
 
 func _on_reached_ghost() -> void:
 	# This is the "Fix Moon Reward" location, don't send if the goal is Fix Moon
-	if ArchipelagoMod.instance.manager.goal != ArchipelagoManager.Goal.FIX_MOON:
+	if not ArchipelagoManager.instance.is_goal_fix_moon():
 		ArchipelagoMod.instance.ap_location_collected.emit(7003)
 	
 	# Setting KING_MARKER was done when receiving the crown emblem, which stops

@@ -7,3 +7,6 @@ func _on_collectable_collected(collectable: Collectable) -> void:
 		GameGlobals.player._play_animation(&"idle")
 		return
 	super(collectable)
+
+func is_ui_blocking_moon() -> bool:
+	return super() or not ArchipelagoMod.instance.manager.has_unlocked_eye_infusion()

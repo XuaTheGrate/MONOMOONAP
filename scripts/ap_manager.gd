@@ -25,12 +25,20 @@ const BLUE_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipel
 const GREEN_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/green_orb.tres")
 const RED_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/red_orb.tres")
 const YELLOW_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/yellow_orb.tres")
-const EARTH_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/earth_emblem.tres")
-const STAR_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/star_emblem.tres")
-const WATER_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/water_emblem.tres")
-const CROWN_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/crown_emblem.tres")
-const AP_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/collectible_ap.png")
+const EARTH_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/earth-emblem.tres")
+const STAR_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/star-emblem.tres")
+const WATER_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/water-emblem.tres")
+const CROWN_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/crown-emblem.tres")
+const BRAZIERS_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/braziersoul.png")
+const EGG_CRACK_SPRITES: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg1.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg2.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg3.png")]
+const AP_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/collectible-ap.png")
 #endregion
+
+const EGG_CRACK_UNLIT: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg1-unlit.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg2-unlit.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg3-unlit.png")]
+const EGG_CRACK_NORMAL: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg1-normal.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg2-normal.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg3-normal.png")]
+
+const FONT_MONOGRAM: Font = preload("res://gg/fonts/monogram-extended.ttf")
+const FONT_MOONSCRIPT: Font = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/fonts/moonscript_with_digits.ttf")
 
 const MAX_ORB_COUNT:int = 7
 const COLOUR_PROGRESSION:Color = Color('AF99EF')
@@ -70,6 +78,16 @@ const PAGE_TYPE: Dictionary[int, BookPage.Type] = {
 	2028: BookPage.Type.EARTH_DRAGON_PUZZLE_HINT
 }
 
+const ABILITIES: Dictionary[int,String] = {
+	12000: 'Ability: Dizzy',
+	12001: 'Ability: Sleep',
+	12002: 'Ability: Roll',
+	12003: 'Ability: Progressive Roll',
+	12005: 'Ability: Self Infusion',
+	12006: 'Ability: Frame Locking',
+	12007: 'Ability: Extended Bounds'
+}
+
 const RELICS: Dictionary[int, int] = {
 	5000: 1,
 	5001: 5,
@@ -81,6 +99,13 @@ const RELICS: Dictionary[int, int] = {
 	5007: 0
 }
 
+const CONSTELLATION_IDS: Dictionary[int, int] = {
+	6000: 1,
+	6001: 3,
+	6002: 4,
+	6003: 2,
+}
+
 const COMPASS_IDS: Dictionary[int, Array] = {
 	3000: [2,3,4,5,7,17,21],
 	3100: [11,12,13,14,15,20,27],
@@ -88,7 +113,36 @@ const COMPASS_IDS: Dictionary[int, Array] = {
 	3300: [0,1,8,9,16,18,19]
 }
 
-signal ap_goal_reached(goal: ArchipelagoManager.Goal)
+const DRAGON_ELEMENTS: Dictionary[int, GameGlobals.Element] = {
+	7000: GameGlobals.Element.EARTH,
+	7001: GameGlobals.Element.WATER,
+	7002: GameGlobals.Element.SKY,
+}
+
+const EGG_CRACK_ITEM_ID:int = 8000
+const ASSET_DIR: String = "res://mods-unpacked/MayaXTG-Archipelago/assets/"
+const ITEM_ASSETS: Dictionary[String, String] = {
+	"Braziers": "braziersoul",
+	"Rail Platforms": "gearsoul",
+	"Mech": "mechsoul",
+	"Moonlight Platforms": "moonblocksoul",
+	"Moon Dust": "moon_dust",
+	"Progressive Acorns+Squirrels": "progressive_acorn",
+	"Pulleys": "pulleysoul",
+	"Ability: Frame Locking": "mapsoul",
+	"Ability: Self Infusion": "playersoul",
+	"Ability: Sleep": "sleepability",
+	"Ability: Roll": "rollball",
+	"Ability: Progressive Roll": "rollball"
+}
+
+var traps: TrapManager
+var puzzle_randomizer: PuzzleRandomizer
+var warnings: Warnings
+
+signal ap_goal_reached(goal: String)
+
+static var instance: ArchipelagoManager
 
 class RawCollectible:
 	var location_id: int
@@ -121,13 +175,19 @@ var item_id_to_name_by_game: Dictionary[String, Dictionary] = {}
 var item_name_to_id_by_game: Dictionary[String, Dictionary] = {}
 var slot_info: Dictionary[int,APWSClasses.NetworkSlot] = {}
 
-var all_location_ids: Array[int] = []
 var collectibles: Array[RawCollectible] = []
 var collectible_by_location_name: Dictionary[String, RawCollectible] = {}
 var collectible_by_item_name: Dictionary[String, RawCollectible] = {}
 var collectible_by_item_id: Dictionary[int, RawCollectible] = {}
 var collectible_by_location_id: Dictionary[int, RawCollectible] = {}
 var collectible_by_node_name: Dictionary[String, RawCollectible] = {}
+
+# For disabling locations cause by a /collect
+var ap_collectible_by_location_id: Dictionary[int, CollectableAP] = {}
+var statue_by_location_id: Dictionary[int, MiniOrbStatue] = {}
+var dragon_by_location_id: Dictionary[int, Dragon] = {}
+var checkpoint_by_location_id: Dictionary[int, Checkpoint] = {}
+
 
 var _setup_complete: bool = false
 var _seed: String = ""
@@ -140,8 +200,8 @@ var _cached_orb_count: Dictionary[int, int] = {
 }
 var _cached_moon_fragment_count: int = 0
 var _cached_golden_quill_count: int = 0
-# Currently used for junk
-var _cached_generic_count: Dictionary[int,int] = {}
+var _cached_items: Dictionary[int,int] = {}
+var _skip_deathlink: bool = false
 
 ## Pass -1 to get the AP sprite without a warning
 func get_sprite_override(item_id: int) -> Texture2D:
@@ -163,6 +223,10 @@ func get_sprite_override(item_id: int) -> Texture2D:
 		7001: return WATER_EMBLEM_SPRITE
 		7002: return STAR_EMBLEM_SPRITE
 		7003: return CROWN_EMBLEM_SPRITE
+		8000:
+			var idx:int = min(2,get_next_egg_crack())
+			return EGG_CRACK_SPRITES[idx]
+		8003: return BRAZIERS_SPRITE
 		_:
 			match item_id / 1000:
 				2: return PAGE_SPRITE
@@ -180,12 +244,17 @@ func get_sprite_override(item_id: int) -> Texture2D:
 						Collectable.Type.FRAGMENT_3: return MOON_FRAGMENT_3
 						Collectable.Type.FRAGMENT_4: return MOON_FRAGMENT_4
 					return MOON_FRAGMENT_1
-				7:
-					# TODO: emblems
-					return AP_SPRITE
-	# Fallback
+	# Fallbacks
+	var item_name: String = item_id_to_name_by_game["MONOMOON"][item_id]
+	if item_name in ITEM_ASSETS:
+		var base: String = ASSET_DIR + ITEM_ASSETS[item_name]
+		if ResourceLoader.exists(base + ".png"):
+			return load(base + ".png")
 	ModLoaderLog.warning("Item ID '%d' wasn't found, falling back to AP sprite" % item_id, ArchipelagoMod.LOG_NAME)
 	return AP_SPRITE
+
+static func get_next_egg_crack() -> int:
+	return GameState.idols.size()
 
 static func get_next_fragment() -> Collectable.Type:
 	var fragment_types: Array[int] = [Collectable.Type.FRAGMENT_1, Collectable.Type.FRAGMENT_2, Collectable.Type.FRAGMENT_3, Collectable.Type.FRAGMENT_4]
@@ -206,6 +275,7 @@ func load_from_data_file(filename: String) -> Array[PackedStringArray]:
 	return lines
 
 func _init() -> void:
+	instance = self
 	var pickups_csv: Array[PackedStringArray] = load_from_data_file("pickups.csv.txt")
 	
 	for line:PackedStringArray in pickups_csv:
@@ -227,26 +297,63 @@ func _init() -> void:
 		if item_name not in collectible_by_item_name:
 			collectible_by_item_name[item_name] = raw
 			collectible_by_item_id[item_id] = raw
-		if ap_id not in all_location_ids:
-			all_location_ids.append(ap_id)
 
 func _ready() -> void:
-	get_tree().node_added.connect(_on_node_added)
-	ArchipelagoMod.instance.ws.packet_connected.connect(_on_packet_connected, CONNECT_ONE_SHOT)
+	ArchipelagoMod.instance.ws.packet_connected.connect(_on_packet_connected)
 	ArchipelagoMod.instance.ws.packet_room_info.connect(_on_packet_room_info)
+	ArchipelagoMod.instance.ws.packet_room_update.connect(_on_packet_room_update)
 	ArchipelagoMod.instance.ws.packet_data_package.connect(_on_packet_data_package)
+	ArchipelagoMod.instance.ws.packet_bounced.connect(_on_packet_bounced)
 	ArchipelagoMod.instance.ap_item_received.connect(_on_ap_item_received)
 	ArchipelagoMod.instance.ap_location_collected.connect(_on_ap_location_collected)
 	GameSignals.request_save_game.connect(_on_request_save_game)
-	ap_goal_reached.connect(_on_ap_goal_reached)
 	GameSignals.helped_dragon.connect(_on_helped_dragon)
+	GameSignals.player_crushed.connect(_on_player_died)
+	GameSignals.player_drowned.connect(_on_player_died)
+	GameSignals.player_killed_by_curse.connect(_on_player_died)
+	GameSignals.player_entered_dead_zone.connect(func(p:MovementController,_a:Area2D)->void:_on_player_died(p))
+	ap_goal_reached.connect(_on_ap_goal_reached)
+	# moving process priority so we can stop roll on the same frame as it starts
+	process_physics_priority = 100
+	
+	if not is_instance_valid(puzzle_randomizer):
+		puzzle_randomizer = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/puzzle_randomizer.gd").new()
+		add_child(puzzle_randomizer)
+	
+	if not is_instance_valid(warnings):
+		warnings = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/warnings.gd").new()
+		add_child(warnings)
+	
+	# set up warp to start
+	GameSignals.add_user_signal("warp_to_start")
+	GameSignals.connect("warp_to_start", _on_warp_to_start)
 
+func _is_in_start_limbo() -> bool:
+	return GameGlobals.room_index.y == 20\
+	and GameGlobals.room_index.x >= 19\
+	and GameGlobals.room_index.x <= 21
+
+func _on_warp_to_start() -> void:
+	if _is_in_start_limbo():
+		return
+
+	var spawn: Vector2 = GameGlobals.current_region.spawn_points[1].global_position
+	GameGlobals.player.global_position = spawn
+	GameGlobals.player.velocity = Vector2.ZERO
+	GameGlobals.player.stop_sliding()
+	if GameGlobals.moon.is_locked():
+		GameGlobals.moon.force_release()
+	GameGlobals.moon.is_big_light = false
+	
 func _on_request_save_game() -> void:
 	if _save != null:
-		_save.save_to_disk(_seed)
+		_save.save_to_disk(_seed, ArchipelagoMod.instance.player_id)
 
 func _on_packet_room_info(packet: APWSClasses.RoomInfo) -> void:
 	_seed = packet.seed_name
+
+func get_seed() -> String:
+	return _seed
 
 func _on_packet_data_package(packet: APWSClasses.DataPackage) -> void:
 	#ModLoaderLog.info(JSON.stringify(packet.data, "\t"), ArchipelagoMod.LOG_NAME)
@@ -263,35 +370,133 @@ func _on_packet_data_package(packet: APWSClasses.DataPackage) -> void:
 		item_id_to_name_by_game[game] = item_id_to_name
 		item_name_to_id_by_game[game] = item_name_to_id
 
-enum Goal {
+
+class Goal:
 	## Receive the 4 moon pieces and reunite the moon
-	FIX_MOON = 0,
-	## Fix the moon, activate all earth pillars, open all chests and activate all fountains,
-	## and obtain all 4 Emblems, then obtain the Crown Relic at the Sky Shrine
-	THE_END = 1,
+	const FIX_MOON:String = "Fix Moon"
+	## Activate all earth pillars, open all chests, activate all fountains
+	## then obtain the Crown Relic at the Sky Shrine
+	const CROWN:String = "Crown"
 	## Obtain all 8 relics and all 28 orbs, activate the 3 OOB statues and hatch the dragon egg
-	FULL_MOON = 2
-}
+	const FULL_MOON:String = "Full Moon"
 
 var slot_data: Dictionary = {}
-var goal: Goal
+var goals: Array[String]
 
 func _on_packet_connected(packet: APWSClasses.Connected) -> void:
-	_save = ArchipelagoSave.load_from_disk(_seed)
+	if not get_tree().node_added.is_connected(_on_node_added):
+		get_tree().node_added.connect(_on_node_added)
+	_setup_complete = false
+	
+	_save = ArchipelagoSave.load_from_disk(_seed, packet.slot)
 	slot_data = packet.slot_data
-	goal = slot_data['goal']
+	goals.assign(slot_data['goals'])
 	slot_info = packet.slot_info
 	
+	var all_location_ids: Array[int] = packet.checked_locations + packet.missing_locations	
 	for item: APWSClasses.NetworkItem in await ArchipelagoMod.instance.get_location_scouts(all_location_ids):
 		scouts[item.location] = item
 	
-	for i in _save.locations:
+	for i:int in _save.locations:
 		# in case we disconnect during play
 		ArchipelagoMod.instance.ws.queue_send_location(i)
+	
+	# Someone collected from our world while offline
+	for location_id:int in packet.checked_locations:
+		if location_id not in _save.locations:
+			_save.locations.append(location_id)
+	
+	# Instatiates the trap manager, it needs slot data
+	if not is_instance_valid(traps):
+		traps = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/traps.gd").new()
+		add_child(traps)
+
+func _on_packet_room_update(packet: APWSClasses.RoomUpdate) -> void:
+	# Someone just collected from our world
+	for location_id:int in packet.checked_locations:
+		if location_id not in _save.locations:
+			_save.locations.append(location_id)
+			# Find and disable the location in the world
+			disable_location_if_ap_collectible(location_id)
+			disable_location_if_statue(location_id)
+			disable_location_if_dragon(location_id)
+			disable_location_if_checkpoint(location_id)
+			disable_location_if_constellation(location_id)
+
+func _on_packet_bounced(packet: APWSClasses.Bounced) -> void:
+	if packet.tags.has("DeathLink") and ArchipelagoMod.instance.ws.deathlink_enabled:
+		if is_equal_approx(ArchipelagoMod.instance.ws._last_deathlink, Time.get_unix_time_from_system()):
+			ModLoaderLog.debug("Skipping DeathLink as time was approximately the same as last sent", ArchipelagoMod.LOG_NAME)
+			return
+		var cause: String = packet.data.get("cause", "")
+		if cause.is_empty():
+			cause = packet.data['source'] + " died."
+		ModLoaderLog.info("Received DeathLink packet: %s" % packet.data['cause'], ArchipelagoMod.LOG_NAME)
+		_skip_deathlink = true
+		GameSignals.player_crushed.emit(GameGlobals.player)
+
+# this could probably be done directly in the websocket but I'd have to track
+# skipping death link there instead, can't be bothered lamo
+func _on_player_died(_player: MovementController) -> void:
+	if not ArchipelagoMod.instance.ws.deathlink_enabled: return
+	
+	if _skip_deathlink:
+		_skip_deathlink = false
+		ModLoaderLog.debug("Player died via DeathLink, skipping emission", ArchipelagoMod.LOG_NAME)
+	else:
+		ModLoaderLog.debug("Player died, sending death link", ArchipelagoMod.LOG_NAME)
+		ArchipelagoMod.instance.ws.deathlink_time = Time.get_unix_time_from_system()
+
+func disable_location_if_constellation(location_id:int) -> void:
+	if location_id in CONSTELLATION_IDS:
+		GameState.constellation_solved(CONSTELLATION_IDS[location_id])
+
+func disable_location_if_checkpoint(location_id:int)->void:
+	var cp: Checkpoint = checkpoint_by_location_id.get(location_id)
+	if is_instance_valid(cp):
+		cp.restore_original_texture()
+
+func disable_location_if_ap_collectible(location_id:int)->void:
+	var ap: CollectableAP = ap_collectible_by_location_id.get(location_id)
+	if is_instance_valid(ap):
+		ap.collected.emit()
+		ap._collected = true
+		ap.queue_free()
+
+func disable_location_if_statue(location_id:int)->void:
+	var statue: MiniOrbStatue = statue_by_location_id.get(location_id)
+	if statue:
+		statue.disable()
+
+func disable_location_if_dragon(location_id:int)->void:
+	if location_id in DRAGON_ELEMENTS:
+		GameSignals.helped_dragon.emit(DRAGON_ELEMENTS[location_id])
+	
+	var dragon: Dragon = dragon_by_location_id.get(location_id)
+	if dragon:
+		dragon.animation_player.play(&"after_moon")
+		dragon.interact_area.set_not_interactable()
+
+var _mesh_book: MeshBook
+var _castle_power_device: CastlePowerDevice
 
 func _on_node_added(node: Node) -> void:
 	if node.name == "OutsideLevel":
+		# stuff that needs editing before the instantiated nodes call _ready()
+		for location_id:int in _save.locations:
+			disable_location_if_constellation(location_id)
+			disable_location_if_dragon(location_id)
+		if slot_data.get("random_start_location", false):
+			var spawn: Node2D = get_tree().current_scene.get_node('Outside/OutsideLevel/SpawnPoints/Point1')
+			spawn.global_position.x = slot_data.get("spawn_x")
+			spawn.global_position.y = slot_data.get("spawn_y")
+			ModLoaderLog.error(spawn.name, ArchipelagoMod.LOG_NAME)
 		node.ready.connect(_on_outside_level_ready, CONNECT_ONE_SHOT)
+	
+	if node is MeshBook:
+		_mesh_book = node
+	if node is CastlePowerDevice:
+		_castle_power_device = node
 	
 	if node is Collectable and node is not CollectableAP:
 		var location: int
@@ -314,6 +519,9 @@ func _on_node_added(node: Node) -> void:
 				return
 			else:
 				location = collectible_by_node_name[node.name].location_id
+		
+		if node.get_parent() is SkyShrine:
+			node.get_parent().trophy_position = node.global_position
 		
 		if location in _save.locations:
 			ModLoaderLog.info("Skipping location %d as it's already collected" % location, ArchipelagoMod.LOG_NAME)
@@ -339,14 +547,53 @@ func _on_node_added(node: Node) -> void:
 		if node.get_parent() is SkyShrine:
 			node.get_parent().trophy_override = ap
 		
+		ap_collectible_by_location_id[location] = ap
+		
 		node.name = "BEINGDELETED"
 		node.add_sibling.call_deferred(ap)
 		node.queue_free()
+
+func _apply_dizzy_ability() -> void:
+	var dizzy_unlocked: bool = _save.items.get(12000, 0) > 0
+	GameGlobals.player.can_be_dizzy = dizzy_unlocked
+	GameGlobals.player.dizzy_duration = 9999 if dizzy_unlocked else 0
+
+func has_unlocked_offscreen_moon() -> bool:
+	# Or is it Soul Bond?
+	return have_item('Ability: Extended Bounds')
+
+func has_unlocked_frame_locking() -> bool:
+	return have_item('Ability: Frame Locking')
+
+func has_unlocked_sleep() -> bool:
+	return have_item('Ability: Sleep')
+
+func has_unlocked_roll() -> bool:
+	return have_items('Ability: Progressive Roll', 1) or have_item('Ability: Roll')
+
+func has_unlocked_roll_bonk() -> bool:
+	return have_items('Ability: Progressive Roll', 2) or have_item('Ability: Roll')
+
+func has_unlocked_roll_smash() -> bool:
+	return have_items('Ability: Progressive Roll', 3) or have_item('Ability: Roll')
+
+func has_unlocked_eye_infusion() -> bool:
+	return have_item('Ability: Self Infusion')
 
 func _on_outside_level_ready() -> void:
 	if get_tree().node_added.is_connected(_on_node_added):
 		get_tree().node_added.disconnect(_on_node_added)
 		_setup_complete = true
+		_apply_dizzy_ability()
+	if slot_data.get("randomize_puzzles", false):
+		puzzle_randomizer.randomize_power_switch(_mesh_book, _castle_power_device)
+		puzzle_randomizer.randomize_diamond_wall(_mesh_book)
+
+func is_checkpoint_sanity() -> bool:
+	return slot_data["checkpoint_sanity"]
+
+func is_setup_complete() -> bool:
+	return _setup_complete
 
 func _on_ap_location_collected(location: int) -> void:
 	while not _setup_complete:
@@ -361,18 +608,13 @@ func _on_ap_location_collected(location: int) -> void:
 func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 	var item: int = network_item.item
 	while not _setup_complete:
-		ModLoaderLog.debug("Received items before setup, sleeping", ArchipelagoMod.LOG_NAME)
-		await get_tree().create_timer(5.0).timeout
-	
-	if item / 1000 == 0:
-		# Junk item
-		ModLoaderLog.debug("Received junk item %d" % item, ArchipelagoMod.LOG_NAME)
-		_cached_generic_count[item] = _cached_generic_count.get(item, 0) + 1
-		if _cached_generic_count[item] <= _save.generic.get(item, 0):
-			ModLoaderLog.debug("Skipping receiving junk %d as cached count <= acquired count" % item, ArchipelagoMod.LOG_NAME)
+		#ModLoaderLog.debug("Received items before setup, sleeping", ArchipelagoMod.LOG_NAME)
+		await get_tree().create_timer(1.0).timeout
+		if not ArchipelagoMod.instance.ws.is_connected_to_ap(): # Disconnected for whatever reason
+			ModLoaderLog.debug("Cancelled receiving items due to websocket disconnect", ArchipelagoMod.LOG_NAME)
 			return
-		_save.generic[item] = _save.generic.get(item, 0) + 1
-	elif item / 1000 == 3:
+	
+	if item / 1000 == 3:
 		if _cached_orb_count[item] >= MAX_ORB_COUNT:
 			ModLoaderLog.debug("Skipping receiving orb %d as cached count >= max count" % item, ArchipelagoMod.LOG_NAME)
 			return
@@ -395,13 +637,20 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 			return
 		_save.golden_quills += 1
 	elif item in _save.items:
-		ModLoaderLog.debug("Skipping receiving item %d as it's already been acquired" % item, ArchipelagoMod.LOG_NAME)
-		return
+		ModLoaderLog.debug("Received item %d" % item, ArchipelagoMod.LOG_NAME)
+		_cached_items[item] = _cached_items.get(item, 0) + 1
+		if _cached_items[item] <= _save.items.get(item, 0):
+			ModLoaderLog.debug("Skipping receiving item %d as cached count <= acquired count" % item, ArchipelagoMod.LOG_NAME)
+			return
+		_save.items[item] = _save.items.get(item, 0) + 1
 	else:
-		_save.items.append(item)
+		_cached_items[item] = _cached_items.get(item, 0) + 1
+		_save.items[item] = _save.items.get(item, 0) + 1
 	
-	var c: Collectable
+	var c: Collectable # for some items we instiate a temp vanilla collectible to emit a signal
+	var show_popup: bool = false
 	match item:
+		1: pass
 		1000: c = preload("res://gg/scenes/game/collectables/collectable_map.tscn").instantiate()
 		1001: c = preload("res://gg/scenes/game/collectables/collectable_conch.tscn").instantiate()
 		1002: c = preload("res://gg/scenes/game/collectables/collectable_instrument.tscn").instantiate()
@@ -433,27 +682,74 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 					c.id = RELICS[item]
 					c.frame = RELICS[item]
 					# I think I can skip assigning the achievement? Probably
-					CollectableAP.show_popup_for_item(get_item_info_for_incoming(network_item))
+					show_popup = true
+					
 				6: 
 					c = CollectableMoonFragment.new()
 					c.display_name = 'MOONFRAGMENT'
 					c.update_progressive_type()
+					# vanilla signal will create a moon fragment popup that leads into inventory opening
 				7: 
 					# Handled in [BookFrontCoverOverwrite]
+					# Which might not be loaded yet if this check got received offline,
+					# which is fine animation will play when book is next opened
+					
+					# NOTE: We could show popup here instead of returning, but this way is kinda cool
 					return
+				8:
+					if item == 8003:
+						GG.append_if_unique(GameState.open_doors, GameState.DoorType.TORCHES_SWITCH)
+						GameSignals.door_opened.emit(GameState.DoorType.TORCHES_SWITCH)
+						show_popup = true
+					elif item == 8000:
+						if GameState.idols.size() < 3:
+							var idx:int = GameState.idols.size()
+							GameState.idols.add(idx)
+							var temp_statue:MiniOrbStatue = load("res://gg/scenes/game/environment/trophies_statue/mini_orb_statue.tscn").instantiate()
+							await temp_statue.ap_apply_vanilla_interact(idx)
+							temp_statue.queue_free()
+							return
+					else:
+						show_popup = true
+				12:
+					_apply_dizzy_ability()
+					show_popup = true
+				13:
+					traps.trigger(item)
+					#show_popup = true
+				_:
+					show_popup = true
+				
+	if show_popup:
+		ModLoaderLog.debug("Showing popup for incoming item id %d" % item, ArchipelagoMod.LOG_NAME)
+		show_popup_for_item(get_item_info_for_incoming(network_item))
+	
 	if c == null:
-		ModLoaderLog.warning("Handling non-pickup item id %d" % item, ArchipelagoMod.LOG_NAME)
-		# No collectible exists for this, let's show a generic popup
-		CollectableAP.show_popup_for_item(get_item_info_for_incoming(network_item))
+		# No collectible exists for this, we probably showed a popup or launched an animation
 		return
-
+	
 	# Calls the collectable's (not CollectableAP's) code to actually receive the item.
 	GameSignals.collectable_collected.emit(c)
 	c.queue_free()
 
-func _on_ap_goal_reached(goal: Goal) -> void:
-	if self.goal == goal:
+func is_goal_fix_moon() -> bool:
+	return len(goals) == 1 and goals[0] == Goal.FIX_MOON
+
+func _on_ap_goal_reached(goal: String) -> void:
+	if len(goals) == 1 and goals[0] == goal:
 		ArchipelagoMod.instance.ws.send_goal()
+	elif len(goals) > 1:
+		var success: bool = true
+		for g:String in goals:
+			match g:
+				Goal.FIX_MOON:
+					success = success and GameState.DoorType.SKY_MOON in GameState.open_doors
+				Goal.CROWN:
+					success = success and GameState.is_constellation_solved(5)
+				Goal.FULL_MOON:
+					success = success and GameState.DoorType.STATUE_ORB_BROKEN in GameState.open_doors
+		if success:
+			ArchipelagoMod.instance.ws.send_goal()
 
 func _on_helped_dragon(element: GameGlobals.Element)->void:
 	var location_id: int = -1
@@ -461,11 +757,11 @@ func _on_helped_dragon(element: GameGlobals.Element)->void:
 		GameGlobals.Element.EARTH:
 			location_id = 7000
 		GameGlobals.Element.WATER:
-				location_id = 7001
+			location_id = 7001
 		GameGlobals.Element.SKY:
-				location_id = 7002
-	ArchipelagoMod.instance.ap_location_collected.emit(location_id)
-	CollectableAP.show_popup_for_location(location_id)
+			location_id = 7002
+	if not has_checked_location(location_id):
+		check_location_with_popup(location_id)
 
 static func item_colour_from_scout(scout: APWSClasses.NetworkItem) -> Color:
 	if scout.flags & 0b0001 == 0b0001:
@@ -502,6 +798,7 @@ func _get_item_info_for(item:APWSClasses.NetworkItem, outgoing:bool) -> ItemDisp
 
 func get_item_info_for_incoming(item:APWSClasses.NetworkItem) -> ItemDisplayInfo:
 	return _get_item_info_for(item, false)
+
 func get_item_info_for_outgoing(item:APWSClasses.NetworkItem) -> ItemDisplayInfo:
 	return _get_item_info_for(item, true)
 
@@ -512,8 +809,122 @@ func get_item_info_at(location:int) -> ItemDisplayInfo:
 func have_moon_pieces(at_least: int) -> bool:
 	return _save.moon_fragments >= at_least
 
-## Works for unique items that aren't stored outside of _save.items
+## Works for unique items stored in _save.items
 func have_item(ap_item_name:String) -> bool:
 	var item_id: int = item_name_to_id_by_game["MONOMOON"][ap_item_name]
 	return item_id in _save.items
+## Works for items stored in _save.items
+func have_items(ap_item_name:String, at_least: int) -> bool:
+	var item_id: int = item_name_to_id_by_game["MONOMOON"][ap_item_name]
+	return _save.items.get(item_id, 0) >= at_least
 	
+func has_checked_location(location_id:int) -> bool:
+	return location_id in _save.locations
+
+func check_location_with_popup(location_id: int) -> void:
+	var is_new: bool = not has_checked_location(location_id)
+	ArchipelagoMod.instance.ap_location_collected.emit(location_id)
+	if is_new:
+		try_show_popup_for_location(location_id)
+
+func try_show_popup_for_location(location_id: int) -> void:
+	var scout: APWSClasses.NetworkItem = scouts.get(location_id)
+	if not scout:
+		return
+	if scout.player == ArchipelagoMod.instance.player_id:
+		# If it's a local item, a popup will be created when receiving that item from the server
+		return
+	
+	var info: ArchipelagoManager.ItemDisplayInfo = ArchipelagoMod.instance.manager.get_item_info_at(location_id)
+	show_popup_for_item(info)
+
+## NOTE: to handle moonscript_only option
+static func format_text(text: String) -> String:
+	var use_moonscript: bool = instance.slot_data.get("moon_script_only", false)
+	
+	if use_moonscript:
+		text = text.to_upper().replace("[", "[lb]")  # escapes "["
+		
+		var re :RegEx = RegEx.create_from_string("[^A-Z0-9\\s]+")
+		text = re.sub(text, "[font_size=16]$0[/font_size]", true)
+	else:
+		text = text.replace("[", "[lb]")
+	
+	return text
+
+func show_popup_for_item(info: ArchipelagoManager.ItemDisplayInfo) -> void:
+	var temp: CollectableAP = CollectableAP.create_new(-1, -1)
+	temp.type = ArchipelagoMod.AP_COLLECTABLE_TYPE
+	temp.icon = info.icon
+	temp.queue_free()
+	
+	var popup: ItemCollectedPopup = load(GameGlobals.inventory.new_item_popup).instantiate()
+	GameGlobals.inventory.get_parent().add_child(popup)
+	popup.get_node('Instruction').visible = false
+	
+	var use_moonscript: bool = slot_data.get("moon_script_only", false)
+	var font: Font = FONT_MOONSCRIPT if use_moonscript else FONT_MONOGRAM
+	var font_size:int = 8 if use_moonscript else 16
+	
+	var item_colour: Color = info.colour
+	var name_text: String = "%s's" % info.player_name if info.player_name else ""
+	var item_text: String = info.item_name
+	
+	item_text = format_text(item_text)
+	name_text = format_text(name_text)
+		
+	var text :String = "%s [color=#%s]%s[/color]" % [
+		name_text,
+		item_colour.to_html(false), 
+		item_text
+	]
+	
+	var ap_label: RichTextLabel = RichTextLabel.new()
+	ap_label.bbcode_enabled = true
+	ap_label.fit_content = true
+	ap_label.scroll_active = false
+	ap_label.text = text
+	ap_label.add_theme_font_override("normal_font", font)
+	ap_label.add_theme_font_size_override("normal_font_size", font_size)
+	ap_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ap_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var offset_x:int = 70
+	var offset_y:int = 6
+	ap_label.position.x = -offset_x
+	ap_label.position.y = offset_y
+	ap_label.size.x = offset_x * 2
+	# Animate arrival
+	ap_label.modulate = Color(0,0,0,0)
+	var start_fade: float = 0.4333
+	var end_fade: float = 0.9667
+	popup.add_child(ap_label)
+	ap_label.create_tween().tween_property(ap_label, "modulate", Color.WHITE, end_fade - start_fade).set_delay(start_fade)
+	
+	temp.display_name = 'ITEM '
+	popup.show_popup(temp)
+	SoundBus.item_collect.play()
+
+func reset() -> void:
+	_setup_complete = false
+	ap_collectible_by_location_id.clear()
+	statue_by_location_id.clear()
+	dragon_by_location_id.clear()
+	checkpoint_by_location_id.clear()
+	scouts.clear()
+	if is_instance_valid(traps):
+		traps.queue_free()
+	_cached_orb_count = {3000: 0, 3100: 0, 3200: 0, 3300: 0}
+	_cached_moon_fragment_count = 0
+	_cached_golden_quill_count = 0
+	_cached_items.clear()
+
+func _physics_process(_delta: float) -> void:
+	if not _setup_complete:
+		return
+	if GameGlobals.player.is_rolling and not has_unlocked_roll():
+		GameGlobals.player.stop_sliding()
+	
+	if self.slot_data['progressive_roll']:
+		if GameGlobals.player._did_roll_bump and not has_unlocked_roll_bonk():
+			GameGlobals.player.velocity = Vector2.ZERO
+			GameGlobals.player.stop_sliding()

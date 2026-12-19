@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://2k3hin3satj"]
+[gd_scene format=3 uid="uid://d0uugna06r8mb"]
 
 [ext_resource type="Theme" uid="uid://bujnxvanlxbrb" path="res://gg/themes/default_theme.tres" id="1_qtqk6"]
-[ext_resource type="Script" uid="uid://dej6gxu4kgnlj" path="res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/ui/meta/main_menu.gd" id="2_pgvel"]
+[ext_resource type="Script" path="res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/ui/meta/main_menu.gd" id="2_pgvel"]
 [ext_resource type="Texture2D" uid="uid://bk1a2yx1qr4rg" path="res://gg/textures/ui/menus/main_menu/small-stars.png" id="3_8jeok"]
 [ext_resource type="Shader" uid="uid://dsdjjlfq55lck" path="res://gg/shaders/stars.gdshader" id="4_vfwsj"]
 [ext_resource type="Texture2D" uid="uid://dxgjpardxk34v" path="res://gg/textures/game/environment/shared/stars/bg-star1.png" id="5_fpxti"]
@@ -11,10 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://drkjk3q5kkpyt" path="res://gg/textures/ui/menus/main_menu/main-menu-skyline-grad.png" id="9_hs5au"]
 [ext_resource type="Texture2D" uid="uid://bqsnimdnjemo3" path="res://gg/textures/ui/menus/main_menu/main-menu-skyline.png" id="10_7jxbx"]
 [ext_resource type="PackedScene" uid="uid://bpyw0lowguhya" path="res://gg/scenes/game/ui/selector.tscn" id="11_fl2nh"]
-[ext_resource type="PackedScene" uid="uid://kyofq442f4iw" path="res://gg/scenes/meta/saves_menu.tscn" id="12_oit66"]
+[ext_resource type="PackedScene" path="res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scenes/meta/saves_menu.tscn" id="12_8jeok"]
 [ext_resource type="PackedScene" uid="uid://11fpwo1rndyf" path="res://gg/scenes/meta/settings/main_settings_menu.tscn" id="13_p07lt"]
 [ext_resource type="PackedScene" uid="uid://cld2o735dd8f1" path="res://gg/scenes/meta/settings/main_audio_menu.tscn" id="14_a1ruy"]
-[ext_resource type="PackedScene" uid="uid://d2060ouldgvir" path="res://mods-unpacked/MayaXTG-Archipelago/scenes/connect_menu.tscn" id="14_pgvel"]
+[ext_resource type="PackedScene" path="res://mods-unpacked/MayaXTG-Archipelago/scenes/connect_menu.tscn" id="14_pgvel"]
 [ext_resource type="PackedScene" uid="uid://bf1ijijcpc101" path="res://gg/scenes/meta/settings/main_graphics_menu.tscn" id="15_5e47j"]
 [ext_resource type="PackedScene" uid="uid://blpw1488t0csn" path="res://gg/scenes/meta/settings/main_controls_menu.tscn" id="16_blyuh"]
 [ext_resource type="PackedScene" uid="uid://dags3bbplocg7" path="res://gg/scenes/meta/settings/main_language_menu.tscn" id="17_hjs4w"]
@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://dvj7owbkqpy7n" path="res://gg/scenes/meta/settings/language_select_popup.tscn" id="23_x0loi"]
 [ext_resource type="PackedScene" uid="uid://cg3i2ooi8ti1a" path="res://gg/scenes/meta/message_popup.tscn" id="24_5v07h"]
 [ext_resource type="Script" uid="uid://b8jh1k5efsbqy" path="res://gg/scripts/gg/audio/intro_loop_music_player.gd" id="25_b801i"]
+[ext_resource type="PackedScene" path="res://mods-unpacked/MayaXTG-Archipelago/scenes/custom_message_popup.tscn" id="26_8jeok"]
 [ext_resource type="AudioStream" uid="uid://chld0rs6sr2aw" path="res://gg/audio/music/MainMenuIntro.ogg" id="26_rmjwt"]
 [ext_resource type="AudioStream" uid="uid://bjp58hcu8giw3" path="res://gg/audio/music/MainMenuLoop.ogg" id="27_iocqw"]
 [ext_resource type="Script" uid="uid://ba60je00xhorq" path="res://gg/scripts/game/utils/brightness_environment.gd" id="28_7gvq2"]
@@ -342,7 +343,7 @@ text = "Quit"
 [node name="Selector3" parent="MainMenuButtons/BoxContainer/QuitButton" unique_id=1363668621 instance=ExtResource("11_fl2nh")]
 layout_mode = 1
 
-[node name="SavesMenu" parent="." unique_id=123979698 instance=ExtResource("12_oit66")]
+[node name="SavesMenu" parent="." unique_id=512343055 instance=ExtResource("12_8jeok")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -422,6 +423,7 @@ theme_override_font_sizes/font_size = 16
 text = "1.0.0"
 
 [node name="APLabel" type="Label" parent="APVersionLabel" unique_id=292914349]
+unique_name_in_owner = true
 auto_translate_mode = 2
 layout_mode = 0
 offset_top = -11.0
@@ -460,6 +462,7 @@ layout_mode = 1
 [node name="MessagePopup" parent="." unique_id=671522945 instance=ExtResource("24_5v07h")]
 unique_name_in_owner = true
 visible = false
+z_index = 1
 layout_mode = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
@@ -467,6 +470,12 @@ offset_right = 640.0
 offset_bottom = 353.0
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="CustomMessagePopup" parent="." unique_id=26259800 instance=ExtResource("26_8jeok")]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+layout_mode = 1
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=194940224]
 volume_db = -1.5

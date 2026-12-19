@@ -1,0 +1,61 @@
+# MONOMOON v0.2.0 (The Ability update)
+
+**This update is not compatible with previous versions!!**
+
+**Additions**:
+- "Abilities" can now be randomized, such as (SPOILERS AHEAD):
+  - ||Making yourself dizzy.||
+  - ||Falling asleep.||
+  - ||Rolling down slopes.||
+    - ||Rolling can also be made progressive, in which it becomes split into 3 Progressive Roll items - one for being able to roll at all, next for gaining height by hitting walls, and the last for smashing through breakable walls.||
+  - ||"Extended Bounds", being able to leave the moon outside your current room.||
+  - ||"Frame Locking", placing the moon onto the map to lock the room grid and create platforms.||
+  - ||"Self Infusion", placing the moon into your eye.||
+- Checkpoints can now be added to the locations pool.
+  - This does NOT add them as items! Activating a checkpoint only sends a check!
+  - This may change in the future, keep an eye out!
+- Braziers have been added to the item pool ahead of the other mechanisms.
+  - Future mechanisms and creatures will be added in v0.3.
+- Logic has been COMPLETELY overhauled via a custom Godot editor tool.
+  - Hopefully, this means logic can be pretty air-tight yet also expandable for future items, locations or otherwise.
+  - Logic may not be perfect! If you find a logic error, please report it!
+- ENDING SPOILERS AHEAD ||Dragon Egg Statues have been added as locations, and 3 "Dragon Egg Crack" progressive items have been added to the pool, to extend the requirements for the third ending.||
+- Added 4 new traps
+  - "Drunk Moon", which causes your mouse sensitivity to fluctuate for 20 seconds.
+  - "Polymoon", which causes duplicate moon cursors to appear on screen for 30 seconds.
+  - "Inverted Moon", which flips the direction of your cursor movement for 30 seconds.
+  - "Earthquake", which violently shakes the screen for 10 seconds.
+  - More traps to be added in the future!
+  - Traps can also be "disguised" as other items, keep your eyes peeled!
+- Added a "warp to start" option in the pause menu, which is important for the next one.
+- Added randomized start locations.
+  - Going through the arch in limbo can now teleport you to a pseudo-random place instead of in Glade.
+  - The spawn points were hand picked by the logic team to ensure you can always reach 2-3 locations minimum before getting stuck.
+- Added an option to randomize puzzles across the world.
+  - This applies to 2 puzzles currently: the ||Castle Power Grid|| and the ||City Diamond Wall||.
+  - Logically, you'll need the right pages to solve the puzzle.
+  - More puzzles to be added in future updates!
+- Added DeathLink support.
+  - This is handled via a checkbox in game, not in the YAML!
+
+**Changes**:
+- Goaling is now a list of goals, instead of one. In essence, this gives you the option to require multiple or all endings in order to goal.
+- Merged address and port text boxes in the connect menu UI.
+
+**Fixes**:
+- You can now quit to menu and it will not cause everything to break. I should've done that earlier, thanks Chickentuna.
+- Disconnecting from Archipelago will cause a warning to pop up. It's recommended to quit to menu and reconnect as soon as possible.
+- The ||Skull Relic|| location now clears correctly from the ||Conch||.
+
+Download the mod [here](LINK TO 0.2 MOD RELEASE) and the APWorld [here](LINK TO 0.2 APWORLD RELEASE). Check out the [Setup Guide](https://discord.com/channels/731205301247803413/1575974872171946064/1575974903981809857) on how to install the mod.
+
+Special thanks to my co-developer Chickentuna for most of the work on the mod while I worked on the logic tool. Thanks to Athebyne, EmeraldNM, 1e1001 and Chickentuna for helping create logic. Thanks to DragonSlayr15001 for multiple custom sprites for the mod.
+
+---
+
+# MONOMOON v0.1.2
+
+- Fixed an issue causing the websocket to overload with too much data from game datapackages.
+  - In essence, this means you can now play with more than 1 friend at a time.
+
+Compatible with APWorld versions 0.1.x.

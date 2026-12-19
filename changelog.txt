@@ -47,7 +47,7 @@
 - Disconnecting from Archipelago will cause a warning to pop up. It's recommended to quit to menu and reconnect as soon as possible.
 - The ||Skull Relic|| location now clears correctly from the ||Conch||.
 
-Download the mod [here](LINK TO 0.2 MOD RELEASE) and the APWorld [here](LINK TO 0.2 APWORLD RELEASE). Check out the [Setup Guide](https://discord.com/channels/731205301247803413/1575974872171946064/1575974903981809857) on how to install the mod.
+Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/tag/0.2.0) and the APWorld [here](https://github.com/chickentuna/MonomoonApworld/releases/tag/v0.2.0). Check out the [Setup Guide](https://discord.com/channels/731205301247803413/1575974872171946064/1575974903981809857) on how to install the mod.
 
 Special thanks to my co-developer Chickentuna for most of the work on the mod while I worked on the logic tool. Thanks to Athebyne, EmeraldNM, 1e1001 and Chickentuna for helping create logic. Thanks to DragonSlayr15001 for multiple custom sprites for the mod.
 

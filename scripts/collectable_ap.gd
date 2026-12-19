@@ -18,6 +18,7 @@ var location_id: int
 var room_index:Vector2i = Vector2i(-1, -1)
 var is_in_darkness:bool = false
 
+# uncomment sprites when we add them as actual collectables
 var trap_sprites: Array[String] = [
 	#"acorntrap",
 	#"geartrap",
@@ -26,18 +27,23 @@ var trap_sprites: Array[String] = [
 	"rolltrap",
 	"skulltrap",
 	#"springtrap",
-	#"sunstonetrap
+	#"sunstonetrap,
+	"mapsoul-trap",
+	#"mechsoul-trap",
+	#"iceblocksoul-trap",
+	"wallbreaktrap"
 ]
 var unlits: Dictionary = {
 	"rolltrap": "rollball%s.png",
 	"skulltrap": "playersoul%s.png",
-	"geartrap": "gearsoul%s.png"
+	"mapsoul-trap": "mapsoul%s.png",
+	"wallbreaktrap": "armadilloball%s.png"
 }
 var trap_sprite_path: String = "res://mods-unpacked/MayaXTG-Archipelago/assets/trap_sprites/monomoon-%s.png"
 
 var progression_sprites: Array[String] = [
-	#"braziersoul%s.png",
-	#"collectable-ap%s.png",
+	"braziersoul%s.png",
+	"collectable-ap%s.png",
 	"dragonegg1%s.png",
 	#"gearsoul%s.png",
 	"mapsoul%s.png",
@@ -47,6 +53,7 @@ var progression_sprites: Array[String] = [
 	#"progressive_acorn%s.png",
 	#"pulleysoul%s.png",
 	"rollball%s.png",
+	"armadilloball%s.png",
 	"sleepability%s.png",
 	"star-emblem%s.tres",
 	"water-emblem%s.tres",
@@ -129,6 +136,8 @@ func trap_particles() -> void:
 	ModLoaderLog.debug("Trap has particles enabled", ArchipelagoMod.LOG_NAME)
 
 func setup_trap() -> void:
+	if not ArchipelagoMod.instance.manager.slot_data.get("disguise_traps", false):
+		return
 	var i: int = randi_range(1, 3)
 	if i == 1:
 		trap_randomize_sprite()

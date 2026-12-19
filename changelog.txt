@@ -1,6 +1,14 @@
 # MONOMOON v0.2.1
 
-- Fixed the Engineer Tower door unable to open.
+**This update IS backwards compatible with versions 0.2.x!!**
+
+**Fixes**:
+- The Engineer Tower is no longer bugged due to checkpoints.
+- Now confirms APWorld version compatibility.
+  - This won't have any noticeable impact unless you update to future versions of the game.
+- Various logic fixes.
+
+Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/latest) and the APWorld [here](https://github.com/chickentuna/MonomoonApworld/releases/latest). Check out the [Setup Guide](https://discord.com/channels/731205301247803413/1575974872171946064/1575974903981809857) on how to install the mod.
 
 ---
 

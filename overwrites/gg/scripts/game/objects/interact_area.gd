@@ -40,7 +40,7 @@ func _interact() -> void :
 		## NOTE: AP hook
 		_was_interacted = true
 		GG.safe_disconnect(GameGlobals.player.input_model.interact_action.triggered, _on_interact_pressed)
-		ArchipelagoMod.instance.ap_location_collected.emit(LOCATIONS[remember_interacted])
+		ArchipelagoManager.instance.check_location_with_popup(LOCATIONS[remember_interacted])
 		return
 	
 	## Vanilla

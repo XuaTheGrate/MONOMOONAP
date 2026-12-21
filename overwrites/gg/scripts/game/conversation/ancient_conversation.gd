@@ -46,4 +46,4 @@ func start(ancient: GameGlobals.AncientType) -> void:
 	GameSignals.collectable_collected.emit(temp_collectable)
 	ModLoaderLog.debug("Emitted new collectable", ArchipelagoMod.LOG_NAME)
 	temp_collectable.queue_free()
-	ArchipelagoMod.instance.ap_location_collected.emit(location)
+	ArchipelagoManager.instance.check_location_with_popup(location)

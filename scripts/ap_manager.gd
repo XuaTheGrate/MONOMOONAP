@@ -201,6 +201,8 @@ var _cached_moon_fragment_count: int = 0
 var _cached_golden_quill_count: int = 0
 var _cached_items: Dictionary[int,int] = {}
 var _skip_deathlink: bool = false
+var _item_queue: Array[APWSClasses.NetworkItem] = []
+var _is_processing_item: bool = false
 
 signal abort_connection(reason: String)
 
@@ -371,7 +373,6 @@ func _on_packet_data_package(packet: APWSClasses.DataPackage) -> void:
 		item_id_to_name_by_game[game] = item_id_to_name
 		item_name_to_id_by_game[game] = item_name_to_id
 
-
 class Goal:
 	## Receive the 4 moon pieces and reunite the moon
 	const FIX_MOON:String = "Fix Moon"
@@ -493,7 +494,7 @@ func _on_node_added(node: Node) -> void:
 			var spawn: Node2D = get_tree().current_scene.get_node('Outside/OutsideLevel/SpawnPoints/Point1')
 			spawn.global_position.x = slot_data.get("spawn_x")
 			spawn.global_position.y = slot_data.get("spawn_y")
-			ModLoaderLog.error(spawn.name, ArchipelagoMod.LOG_NAME)
+			ModLoaderLog.debug(spawn.name, ArchipelagoMod.LOG_NAME)
 		node.ready.connect(_on_outside_level_ready, CONNECT_ONE_SHOT)
 	
 	if node is MeshBook:
@@ -616,13 +617,15 @@ func _on_ap_location_collected(location: int) -> void:
 	_save.locations.append(location)
 
 func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
+	_item_queue.append(network_item)
+
+func _process_item_queue() -> void:
+	var network_item: APWSClasses.NetworkItem = _item_queue.pop_front()
+	if network_item == null: return
+	ModLoaderLog.debug("process item queue %s" % network_item, ArchipelagoMod.LOG_NAME)
+	_is_processing_item = true
+	
 	var item: int = network_item.item
-	while not _setup_complete:
-		#ModLoaderLog.debug("Received items before setup, sleeping", ArchipelagoMod.LOG_NAME)
-		await get_tree().create_timer(1.0).timeout
-		if not ArchipelagoMod.instance.ws.is_connected_to_ap(): # Disconnected for whatever reason
-			ModLoaderLog.debug("Cancelled receiving items due to websocket disconnect", ArchipelagoMod.LOG_NAME)
-			return
 	
 	if item / 1000 == 3:
 		if _cached_orb_count[item] >= MAX_ORB_COUNT:
@@ -658,6 +661,7 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 		_save.items[item] = _save.items.get(item, 0) + 1
 	
 	var c: Collectable # for some items we instiate a temp vanilla collectible to emit a signal
+	var pause_for_orb := false
 	var show_popup: bool = false
 	match item:
 		1: pass
@@ -683,6 +687,9 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 							c.orb_color = CollectableOrb.OrbColor.RED
 						33:
 							c.orb_color = CollectableOrb.OrbColor.YELLOW
+					
+					var total_orbs: int = _save.orbs.values().reduce(func(a,b):return a+b, 0)
+					pause_for_orb = total_orbs > 1
 				4:
 					c = preload("res://gg/scenes/game/collectables/orb/collectable_golden_quill.tscn").instantiate()
 					c.id = _save.golden_quills - 1
@@ -732,15 +739,20 @@ func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 				
 	if show_popup:
 		ModLoaderLog.debug("Showing popup for incoming item id %d" % item, ArchipelagoMod.LOG_NAME)
-		show_popup_for_item(get_item_info_for_incoming(network_item))
+		await show_popup_for_item(get_item_info_for_incoming(network_item))
 	
-	if c == null:
-		# No collectible exists for this, we probably showed a popup or launched an animation
-		return
-	
-	# Calls the collectable's (not CollectableAP's) code to actually receive the item.
-	GameSignals.collectable_collected.emit(c)
-	c.queue_free()
+	if c != null:
+		# Calls the collectable's (not CollectableAP's) code to actually receive the item.
+		GameSignals.collectable_collected.emit(c)
+		c.queue_free()
+		if pause_for_orb:
+			while true:
+				var i: int = await GameSignals.player_using_item
+				if i == 0: break
+		else:
+			while true:
+				await GameGlobals.inventory.visibility_changed
+				if not GameGlobals.inventory.visible: break
 
 func is_goal_fix_moon() -> bool:
 	return len(goals) == 1 and goals[0] == Goal.FIX_MOON
@@ -913,6 +925,9 @@ func show_popup_for_item(info: ArchipelagoManager.ItemDisplayInfo) -> void:
 	temp.display_name = 'ITEM '
 	popup.show_popup(temp)
 	SoundBus.item_collect.play()
+	
+	while is_instance_valid(popup) and not popup.is_queued_for_deletion():
+		await get_tree().create_timer(1/30.0).timeout
 
 func reset() -> void:
 	_setup_complete = false
@@ -927,6 +942,20 @@ func reset() -> void:
 	_cached_moon_fragment_count = 0
 	_cached_golden_quill_count = 0
 	_cached_items.clear()
+	_item_queue.clear()
+
+func _process(_delta: float) -> void:
+	if GameGlobals.player == null: return
+	if GameGlobals.moon == null: return
+	if GameGlobals.inventory == null: return
+	if not _setup_complete: return
+	if _is_processing_item: return
+	if GameGlobals.player.is_rolling: return
+	if not GameGlobals.player.is_on_floor(): return
+	if GameGlobals.moon.is_held_but_not_forced: return
+	if GameGlobals.inventory.visible: return
+	await _process_item_queue()
+	_is_processing_item = false
 
 func _physics_process(_delta: float) -> void:
 	if not _setup_complete:

@@ -8,7 +8,10 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 - Stall loading to saves menu until all game data packages have been loaded.
   - Loading to the saves menu will take a lot longer if you are connecting to a multiworld with a lot of different, unique games.
   - Basically, prevents crashes due to a high amount of unique games.
-- 
+- Fixed accidental loading of items from another multiworld.
+  - This is too complicated to explain in a changelog, just trust me on this one.
+- Items are now placed into a queue and received one at a time, instead of all at once.
+  - This should hopefully prevent items received while offline not syncing correctly.
 
 # MONOMOON v0.2.1
 

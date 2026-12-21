@@ -43,7 +43,7 @@ var trap_sprite_path: String = "res://mods-unpacked/MayaXTG-Archipelago/assets/t
 
 var progression_sprites: Array[String] = [
 	"braziersoul%s.png",
-	"collectable-ap%s.png",
+	"collectible-ap%s.png",
 	"dragonegg1%s.png",
 	#"gearsoul%s.png",
 	"mapsoul%s.png",

@@ -13,6 +13,11 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 - Items are now placed into a queue and received one at a time, instead of all at once.
   - This should hopefully prevent items received while offline not syncing correctly.
 
+# MONOMOON v0.2.1-hotfix2
+
+**Fixes**:
+- Addd a guard against a presumed race condition: some items were not applied when received offline.
+
 # MONOMOON v0.2.1
 
 **This update IS backwards compatible with versions 0.2.x!!**

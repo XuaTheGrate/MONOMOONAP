@@ -626,7 +626,7 @@ func _process_item_queue() -> void:
 	_is_processing_item = true
 	
 	var item: int = network_item.item
-	
+
 	if item / 1000 == 3:
 		if _cached_orb_count[item] >= MAX_ORB_COUNT:
 			ModLoaderLog.debug("Skipping receiving orb %d as cached count >= max count" % item, ArchipelagoMod.LOG_NAME)
@@ -931,6 +931,7 @@ func show_popup_for_item(info: ArchipelagoManager.ItemDisplayInfo) -> void:
 
 func reset() -> void:
 	_setup_complete = false
+	_is_processing_item = false
 	ap_collectible_by_location_id.clear()
 	statue_by_location_id.clear()
 	dragon_by_location_id.clear()
@@ -945,6 +946,7 @@ func reset() -> void:
 	_item_queue.clear()
 
 func _process(_delta: float) -> void:
+	if GameGlobals.loading_state < GameSignals.LoadingState.LOADING_COMPLETE: return
 	if GameGlobals.player == null: return
 	if GameGlobals.moon == null: return
 	if GameGlobals.inventory == null: return

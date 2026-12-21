@@ -12,6 +12,17 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
   - This is too complicated to explain in a changelog, just trust me on this one.
 - Items are now placed into a queue and received one at a time, instead of all at once.
   - This should hopefully prevent items received while offline not syncing correctly.
+- Fix inconsistent line heights when using `moonscript_only`.
+- Fixed moon fragment item showing as an egg crack in the overworld.
+- Loading a game save while connected to an ongoing slot from a different save will grant you any items that we detect are missing from the save.
+- Fixed missing item popups on the current locations:
+  - Activate Braziers
+  - City Telescope
+  - Forest Telescope
+  - Cliffs Telescope
+  - Coast Telescope
+  - Fix Moon Reward
+
 
 # MONOMOON v0.2.1-hotfix2
 

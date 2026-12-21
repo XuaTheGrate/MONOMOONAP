@@ -22,6 +22,7 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
   - Cliffs Telescope
   - Coast Telescope
   - Fix Moon Reward
+- Fixed Drunk and Inverted moon traps stacking causing the moon to go haywire.
 
 
 # MONOMOON v0.2.1-hotfix2

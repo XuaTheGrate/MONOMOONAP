@@ -20,7 +20,7 @@ class DrunkMoon extends Trap:
 		pass
 	func on_stop() -> void:
 		GameGlobals.moon.moon_sensitivity_override = 0
-	func on_process(delta: float) -> void:
+	func on_process(_delta: float) -> void:
 		# Sensitivity shift
 		var t: float = Time.get_ticks_msec() / 1000.0
 		var freq: float = 1.0 # 2*PI seconds cycle
@@ -29,19 +29,19 @@ class DrunkMoon extends Trap:
 		GameGlobals.moon.moon_sensitivity_override = override
 		
 		# Travel direction shift
-		var input_velocity: Vector2 = GameGlobals.moon.get_current_velocity()
-		if not input_velocity.is_zero_approx():
+		var real_input: Vector2 = GameGlobals.moon.get_active_input()
+
+		if not real_input.is_zero_approx():
 			var seconds_per_sway: float = 4
 			var sway_max_rad: float = 0.6
 			freq = (2*PI) / seconds_per_sway
 			var theta:float = sin(t * freq)
 			var angle:float = lerpf(-1, 1, ease(inverse_lerp(-1, 1, theta), -4)) * sway_max_rad
-			input_velocity = input_velocity.rotated(angle)
-			GameGlobals.moon._precise_position += delta * input_velocity
+			var fake_input: Vector2 = real_input.rotated(angle)
+			GameGlobals.moon.moon_action_value_axis_2d_override = fake_input
 			
 			for fake:Moon in TrapManager.fake_moons:
-				var v: Vector2 = fake.get_current_velocity().rotated(angle)
-				fake._precise_position += delta * v
+				fake.moon_action_value_axis_2d_override = fake_input
 
 class MultiMoon extends Trap:
 	func _init() -> void:
@@ -103,14 +103,14 @@ class InvertedMoon extends Trap:
 		pass
 	func on_stop() -> void:
 		pass
-	func on_process(delta: float) -> void:
+	func on_process(_delta: float) -> void:
 		# Travel direction inversion
-		var input_velocity: Vector2 = GameGlobals.moon.get_current_velocity()
-		if not input_velocity.is_zero_approx():
-			GameGlobals.moon._precise_position -= 2.0 * input_velocity * delta
+		var real_input: Vector2 = GameGlobals.moon.get_active_input()
+		if not real_input.is_zero_approx():
+			var fake_input: Vector2 = real_input.rotated(PI)
+			GameGlobals.moon.moon_action_value_axis_2d_override = fake_input
 			for fake:Moon in TrapManager.fake_moons:
-				var v:Vector2 = fake.get_current_velocity()
-				fake._precise_position -= 2.0 * v * delta
+				fake.moon_action_value_axis_2d_override = fake_input
 				
 
 class Earthquake extends Trap:
@@ -135,6 +135,9 @@ var _traps: Dictionary[int, Trap] = {
 }
 
 func _ready() -> void:
+	# real moon moves after
+	process_priority = -100
+	
 	# For gui
 	var layer:CanvasLayer = CanvasLayer.new()
 	layer.layer = 200
@@ -174,7 +177,9 @@ func _process_countdown(_delta: float) -> void:
 func _process_traps(delta: float) -> void:
 	if GameGlobals.moon == null or GameGlobals.moon.moon_action == null:
 		return
+
 	var is_playing: bool = not GameGlobals.showing_pause_menu
+	
 	for trap:Trap in _traps.values():
 		if trap.time_left <= 0:
 			continue
@@ -185,6 +190,14 @@ func _process_traps(delta: float) -> void:
 				continue
 		trap.on_process(delta)
 
+func _reset_override()->void:
+	GameGlobals.moon.moon_action_value_axis_2d_override = Vector2.ZERO
+	for fake: Moon in TrapManager.fake_moons:
+		fake.moon_action_value_axis_2d_override = Vector2.ZERO
+
 func _process(delta: float) -> void:
+	if not GameGlobals.moon:
+		return
+	_reset_override()
 	_process_traps(delta)
 	_process_countdown(delta)

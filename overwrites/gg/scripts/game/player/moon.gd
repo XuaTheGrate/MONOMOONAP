@@ -2,7 +2,7 @@ extends "res://gg/scripts/game/player/moon.gd"
 
 var fake: bool = false
 var base_sensitivity_override: float
-
+var moon_action_value_axis_2d_override: Vector2
 
 func _ready() -> void:
 	super()
@@ -19,8 +19,22 @@ func get_current_velocity() -> Vector2:
 		moon_sensitivity_override = base_sensitivity_override
 		if GameGlobals.moon.moon_sensitivity_override > 0:
 			moon_sensitivity_override *= GameGlobals.moon.moon_sensitivity_override
-	return super()
+	
+	# <Vanilla>
+	var scale_x: float = viewport_scale_override if viewport_scale_override > 0.0\
+	else get_viewport_transform().get_scale().x
+	var sensitivity: float = moon_sensitivity_override if moon_sensitivity_override > 0.0\
+	else GameSettings.moon_sensitivity
+	# </Vanilla>
+	if not moon_action_value_axis_2d_override:
+		moon_action_value_axis_2d_override = moon_action.value_axis_2d
+	return moon_action_value_axis_2d_override * scale_x * sensitivity * 25.0
 
+# Returns the real movement input unless it already got overrided this frame
+func get_active_input() -> Vector2:
+	if moon_action_value_axis_2d_override:
+		return moon_action_value_axis_2d_override
+	return moon_action.value_axis_2d
 
 func _process(delta:float) -> void:
 	super(delta)

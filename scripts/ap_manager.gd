@@ -617,7 +617,7 @@ func _on_ap_location_collected(location: int) -> void:
 
 func _on_ap_item_received(network_item: APWSClasses.NetworkItem) -> void:
 	var item: int = network_item.item
-	while not _setup_complete:
+	while not _setup_complete or GameGlobals.loading_state < GameSignals.LoadingState.LOADING_COMPLETE:
 		#ModLoaderLog.debug("Received items before setup, sleeping", ArchipelagoMod.LOG_NAME)
 		await get_tree().create_timer(1.0).timeout
 		if not ArchipelagoMod.instance.ws.is_connected_to_ap(): # Disconnected for whatever reason

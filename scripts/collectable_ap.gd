@@ -14,6 +14,7 @@ const ITEM_FRAGMENT: PackedScene = preload("res://mods-unpacked/MayaXTG-Archipel
 const ITEM_EMBLEM: PackedScene = preload("res://mods-unpacked/MayaXTG-Archipelago/scenes/ap_collectables/ap_collectible_emblem.tscn")
 
 var location_id: int
+var item_id: int
 
 var room_index:Vector2i = Vector2i(-1, -1)
 var is_in_darkness:bool = false
@@ -104,6 +105,7 @@ static func create_new(location: int, item_id: int) -> CollectableAP:
 						ModLoaderLog.warning("Unsupported item ID %d" % item_id, ArchipelagoMod.LOG_NAME)
 	
 	s.location_id = location
+	s.item_id = item_id
 	return s
 
 func trap_randomize_sprite() -> void:
@@ -182,6 +184,9 @@ func setup_relic(item_id: int) -> void:
 			$Squasher/Sprite/SelectedOutline.frame = 0
 
 func _on_ap_item_received(item: APWSClasses.NetworkItem) -> void:
+	if item_id != item.item:
+		return
+
 	if item.item / 1000 == 6:
 		var t: Collectable.Type = ArchipelagoManager.get_next_fragment()
 		var texture: Texture2D = CollectableMoonFragment.sprites[t]

@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://j7mnfa6fic7d"
-path="res://.godot/imported/moonscript_with_digits.ttf-d62c4bc36c1926f5f87a198d45e01132.fontdata"
+path="res://.godot/imported/moonscript_with_digits_and_extra_height.ttf-6d3b814ed21808725e445e2e56e74547.fontdata"
 
 [deps]
 
-source_file="res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/fonts/moonscript_with_digits.ttf"
-dest_files=["res://.godot/imported/moonscript_with_digits.ttf-d62c4bc36c1926f5f87a198d45e01132.fontdata"]
+source_file="res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/fonts/moonscript_with_digits_and_extra_height.ttf"
+dest_files=["res://.godot/imported/moonscript_with_digits_and_extra_height.ttf-6d3b814ed21808725e445e2e56e74547.fontdata"]
 
 [params]
 

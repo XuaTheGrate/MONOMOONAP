@@ -38,7 +38,7 @@ const EGG_CRACK_UNLIT: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-
 const EGG_CRACK_NORMAL: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg1-normal.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg2-normal.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg3-normal.png")]
 
 const FONT_MONOGRAM: Font = preload("res://gg/fonts/monogram-extended.ttf")
-const FONT_MOONSCRIPT: Font = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/fonts/moonscript_with_digits.ttf")
+const FONT_MOONSCRIPT: Font = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/fonts/moonscript_with_digits_and_extra_height.ttf")
 
 const MAX_ORB_COUNT:int = 7
 const COLOUR_PROGRESSION:Color = Color('AF99EF')
@@ -911,7 +911,7 @@ func show_popup_for_item(info: ArchipelagoManager.ItemDisplayInfo) -> void:
 	ap_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ap_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var offset_x:int = 65
-	var offset_y:int = 6
+	var offset_y:int = 7
 	ap_label.position.x = -offset_x
 	ap_label.position.y = offset_y
 	ap_label.size.x = offset_x * 2

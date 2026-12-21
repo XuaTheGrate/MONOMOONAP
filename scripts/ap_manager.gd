@@ -895,7 +895,7 @@ func show_popup_for_item(info: ArchipelagoManager.ItemDisplayInfo) -> void:
 	item_text = format_text(item_text)
 	name_text = format_text(name_text)
 		
-	var text :String = "%s [color=#%s]%s[/color]" % [
+	var text: String = "%s [color=#%s]%s[/color]" % [
 		name_text,
 		item_colour.to_html(false), 
 		item_text
@@ -910,7 +910,7 @@ func show_popup_for_item(info: ArchipelagoManager.ItemDisplayInfo) -> void:
 	ap_label.add_theme_font_size_override("normal_font_size", font_size)
 	ap_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ap_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var offset_x:int = 70
+	var offset_x:int = 65
 	var offset_y:int = 6
 	ap_label.position.x = -offset_x
 	ap_label.position.y = offset_y

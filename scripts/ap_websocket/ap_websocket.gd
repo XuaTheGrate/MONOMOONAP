@@ -310,7 +310,7 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	# Either one works
 	
 	#GetDataPackage
-	_send_get_datapackage(packet.slot_info)
+	await _send_get_datapackage(packet.slot_info)
 	
 	var cur_version: Version = Version.string(packet.slot_data['apworld_version'])
 	
@@ -322,6 +322,7 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	
 	ArchipelagoMod.instance.ap_ws_connected.emit()
 
+# NOTICE: this may have a memory issue. not significant enough to warrant investigation yet however
 func _get_cached_datapackage(game: String) -> Dictionary:
 	if not DirAccess.dir_exists_absolute("user://archipelago_datapackages"):
 		ModLoaderLog.debug("Creating datapackage cache folder", ArchipelagoMod.LOG_NAME)

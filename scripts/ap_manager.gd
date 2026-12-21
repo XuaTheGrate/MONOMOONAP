@@ -484,17 +484,25 @@ var _castle_power_device: CastlePowerDevice
 var _checkpoint_engineer_tower: Checkpoint
 var _engineer_tower: EngineerTower
 
+func disable_collected_npc_locations()-> void:
+	for location_id:int in _save.locations:
+		disable_location_if_constellation(location_id)
+		disable_location_if_dragon(location_id)
+
+func set_custom_spawn()->void:
+	if slot_data.get("random_start_location", false):
+		var spawn: Node2D = get_tree().current_scene.get_node('Outside/OutsideLevel/SpawnPoints/Point1')
+		spawn.global_position.x = slot_data.get("spawn_x")
+		spawn.global_position.y = slot_data.get("spawn_y")
+		ModLoaderLog.info("Setting spawn to %s" % spawn.name, ArchipelagoMod.LOG_NAME)
+
+
 func _on_node_added(node: Node) -> void:
 	if node.name == "OutsideLevel":
 		# stuff that needs editing before the instantiated nodes call _ready()
-		for location_id:int in _save.locations:
-			disable_location_if_constellation(location_id)
-			disable_location_if_dragon(location_id)
-		if slot_data.get("random_start_location", false):
-			var spawn: Node2D = get_tree().current_scene.get_node('Outside/OutsideLevel/SpawnPoints/Point1')
-			spawn.global_position.x = slot_data.get("spawn_x")
-			spawn.global_position.y = slot_data.get("spawn_y")
-			ModLoaderLog.debug(spawn.name, ArchipelagoMod.LOG_NAME)
+		disable_collected_npc_locations()
+		set_custom_spawn()
+
 		node.ready.connect(_on_outside_level_ready, CONNECT_ONE_SHOT)
 	
 	if node is MeshBook:
@@ -588,17 +596,103 @@ func has_unlocked_roll_smash() -> bool:
 func has_unlocked_eye_infusion() -> bool:
 	return have_item('Ability: Self Infusion')
 
-func _on_outside_level_ready() -> void:
-	if get_tree().node_added.is_connected(_on_node_added):
-		get_tree().node_added.disconnect(_on_node_added)
-		_setup_complete = true
-		_apply_dizzy_ability()
+func _apply_randomize_puzzles() -> void:
 	if slot_data.get("randomize_puzzles", false):
 		puzzle_randomizer.randomize_power_switch(_mesh_book, _castle_power_device)
 		puzzle_randomizer.randomize_diamond_wall(_mesh_book)
+
+func _apply_tower_fix() -> void:
 	# Fix tower checkpoint broken by overwrites
 	_engineer_tower.inside_checkpoints.clear()
 	_engineer_tower.inside_checkpoints.append(_checkpoint_engineer_tower)
+
+func _sync_with_save() -> void:
+	# Check orbs
+	for item_id:int in COMPASS_IDS:
+		var n_ap:int = _save.orbs[item_id]
+		var n_game:int = 0
+		for orb_id:int in GameState.orbs.data:
+			if orb_id in COMPASS_IDS[item_id]:
+				n_game += 1
+		if n_game < n_ap:
+			ModLoaderLog.warning("Attempt to fix discrepency: %d (game) vs %d (ap) for item id %d" % [n_game, n_ap, item_id], ArchipelagoMod.LOG_NAME)
+			_save.orbs[item_id] = n_game
+
+	# Check inventory items
+	var item_id_to_type: Dictionary[int, Collectable.Type] = {
+		1000: Collectable.Type.MAP,
+		1001: Collectable.Type.CONCH,
+		1002: Collectable.Type.INSTRUMENT,
+		1003: Collectable.Type.MARKERS
+	}
+	for item_id: int in item_id_to_type:
+		var type:Collectable.Type = item_id_to_type.get(item_id, null)
+		var ap_got:bool = _save.items.get(item_id, 0) > 0
+		if ap_got and type not in GameState.items:
+			var item_name: String = item_id_to_name_by_game["MONOMOON"][item_id]
+			ModLoaderLog.warning("Attempt to fix discrepency: missing %s" % [item_name], ArchipelagoMod.LOG_NAME)
+			_save.items[item_id] = 0
+	
+	# Check moon fragments
+	var n_game_frags: int = 0
+	for item_type: Collectable.Type in GameState.items:
+		if item_type == Collectable.Type.FRAGMENT_1 \
+		or item_type == Collectable.Type.FRAGMENT_2 \
+		or item_type == Collectable.Type.FRAGMENT_3 \
+		or item_type == Collectable.Type.FRAGMENT_4:
+			n_game_frags += 1
+	##NOTE: Fixing moon removes them from GameState!
+	if GameState.DoorType.SKY_MOON in GameState.open_doors:
+		n_game_frags = 4
+	if _save.moon_fragments > n_game_frags:
+		ModLoaderLog.warning("Attempt to fix discrepency: %d (game) vs %d (ap) moon fragments" % [n_game_frags, _save.moon_fragments], ArchipelagoMod.LOG_NAME)
+		_save.moon_fragments = n_game_frags
+		
+	# Check golden quills
+	if GameState.golden_quills.size() < _save.golden_quills:
+		ModLoaderLog.warning("Attempt to fix discrepency: %d (game) vs %d (ap) golden quills" % [GameState.golden_quills.size(), _save.golden_quills], ArchipelagoMod.LOG_NAME)
+		_save.golden_quills = GameState.golden_quills.size()
+	
+	# Check pages
+	for item_id: int in PAGE_TYPE:
+		var book_page: BookPage.Type = PAGE_TYPE[item_id]
+		if _save.items.get(item_id, 0) > 0  and not GameState.book.has(book_page):
+			var item_name: String = item_id_to_name_by_game["MONOMOON"][item_id]
+			ModLoaderLog.warning("Attempt to fix discrepency: missing %s" % [item_name], ArchipelagoMod.LOG_NAME)
+			_save.items[item_id] = 0
+
+	# Check Relics
+	for item_id: int in RELICS:
+		var relic_id:int = RELICS[item_id]
+		if _save.items.get(item_id, 0) > 0  and not GameState.trophies.has(relic_id):
+			var item_name: String = item_id_to_name_by_game["MONOMOON"][item_id]
+			ModLoaderLog.warning("Attempt to fix discrepency: missing %s" % [item_name], ArchipelagoMod.LOG_NAME)
+			_save.items[item_id] = 0
+	
+	# Check Braziers
+	if _save.items.get(8003, 0) > 0 and GameState.DoorType.TORCHES_SWITCH not in GameState.open_doors:
+		ModLoaderLog.warning("Attempt to fix discrepency: missing Braziers", ArchipelagoMod.LOG_NAME)
+		_save.items[8003] = 0
+
+	# Check Egg cracks
+	if _save.items.get(8000, 0) > GameState.idols.size():
+		ModLoaderLog.warning("Attempt to fix discrepency: missing Egg Crack", ArchipelagoMod.LOG_NAME)
+		_save.items[8000] = GameState.idols.size()
+	
+
+func _on_outside_level_ready() -> void:
+	if get_tree().node_added.is_connected(_on_node_added):
+		get_tree().node_added.disconnect(_on_node_added)
+	
+	_apply_dizzy_ability()
+	_apply_randomize_puzzles()
+	_apply_tower_fix()
+	
+	# If player switches save file, try and keep ap save in sync
+	_sync_with_save()
+	
+	_setup_complete = true
+	ModLoaderLog.info("Modding world complete", ArchipelagoMod.LOG_NAME)
 
 func is_checkpoint_sanity() -> bool:
 	return slot_data["checkpoint_sanity"]

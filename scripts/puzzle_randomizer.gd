@@ -19,6 +19,10 @@ const PUZZLE_1_CORNERS_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-
 const PUZZLE_1_HORIZ_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/horiz-normal.png")
 const PUZZLE_1_VERT_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/vert-normal.png")
 
+const PUZZLE_4_XORS: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/xor.png")
+const PUZZLE_4_XORS_UNLIT: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/xor-unlit.png")
+const PUZZLE_4_XORS_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/xor-normal.png")
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	rng = RandomNumberGenerator.new()
@@ -163,10 +167,10 @@ class ImageGroup:
 		normal.blend_rect(_normal, rect, Vector2i.ZERO)
 		add(name,lit, unlit, normal)
 	
-	func blend_rect(name:String, rect:Rect2i, pos:Vector2i)->void:
-		_lit.blend_rect(_img_map[name], rect, pos)
-		_unlit.blend_rect(_img_map[name+"-unlit"], rect, pos)
-		_normal.blend_rect(_img_map[name+"-normal"], rect, pos)
+	func blend_rect(name:String, src:Rect2i, pos:Vector2i)->void:
+		_lit.blend_rect(_img_map[name], src, pos)
+		_unlit.blend_rect(_img_map[name+"-unlit"], src, pos)
+		_normal.blend_rect(_img_map[name+"-normal"], src, pos)
 
 	func blend(name:String, pos:Vector2i)->void:
 		var size: Vector2i = _img_map[name].get_size()
@@ -189,7 +193,8 @@ var corner_size :Vector2i = Vector2i(8,9)
 
 var number_puzzle_funcs: Dictionary[int, Callable] = {
 	0: randomize_number_puzzle_0,
-	1: randomize_number_puzzle_1
+	1: randomize_number_puzzle_1,
+	4: randomize_number_puzzle_4
 }
 
 func init_seed()->void:
@@ -341,3 +346,32 @@ func randomize_number_puzzle_1(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 	imgs.apply()
 	shrine_riddle_numbers.correct_value = solution
 	ModLoaderLog.debug("solution for number puzzle %d is %d" % [shrine_riddle_numbers.id, shrine_riddle_numbers.correct_value], ArchipelagoMod.LOG_NAME)	
+	
+func randomize_number_puzzle_4(puzzle_sprite: Sprite2D, shrine_riddle_numbers: ShrineRiddleNumbers) -> void:
+	var imgs:ImageGroup = ImageGroup.new(puzzle_sprite)
+	var puzzle_pos: Vector2i = Vector2i(11, 103)
+	var puzzle_size: Vector2i = Vector2i(204, 116)
+	var digit_size:int = 48
+	imgs.add("xor", PUZZLE_4_XORS.get_image(), PUZZLE_4_XORS_UNLIT.get_image(), PUZZLE_4_XORS_NORMAL.get_image())
+	imgs.fill_rect(Rect2i(puzzle_pos, puzzle_size), Color.TRANSPARENT)
+	var solution:Array[int] = []
+	for i:int in range(3):
+		var n_1:int = rng.randi_range(0,9)
+		var n_2:int = n_1
+		while n_1 == n_2:
+			n_1 = rng.randi_range(0,9)
+		solution.append(n_2)
+		imgs.blend_rect("xor", Rect2i(digit_size * n_1, 0, digit_size, digit_size), Vector2i(puzzle_pos.x + (i * puzzle_size.x / 3), puzzle_pos.y))
+		if n_1 < n_2:
+			var t:int = n_2
+			n_2 = n_1
+			n_1 = t
+		
+		var x:int = n_1 * digit_size
+		var y:int = (n_2+1) * digit_size
+		imgs.blend_rect("xor", Rect2i(x, y, digit_size, digit_size), Vector2i(puzzle_pos.x + (i * puzzle_size.x / 3), puzzle_pos.y + puzzle_size.y - digit_size))
+		
+	imgs.apply()
+	shrine_riddle_numbers.correct_value = solution[0] * 100 + solution[1] * 10 + solution[2]
+	ModLoaderLog.debug("solution for number puzzle %d is %d" % [shrine_riddle_numbers.id, shrine_riddle_numbers.correct_value], ArchipelagoMod.LOG_NAME)
+	

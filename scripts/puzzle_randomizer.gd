@@ -154,7 +154,23 @@ class ImageGroup:
 		_img_map[name+"-unlit"] = unlit
 		_img_map[name+"-normal"] = normal
 	
+	func extract(name:String, rect:Rect2i)->void:
+		var lit:Image = Image.create_empty(rect.size.x,rect.size.y,false,Image.FORMAT_RGBA8)
+		var unlit:Image = Image.create_empty(rect.size.x,rect.size.y,false,Image.FORMAT_RGBA8)
+		var normal:Image = Image.create_empty(rect.size.x,rect.size.y,false,Image.FORMAT_RGBA8)
+		lit.blend_rect(_lit, rect, Vector2i.ZERO)
+		unlit.blend_rect(_unlit, rect, Vector2i.ZERO)
+		normal.blend_rect(_normal, rect, Vector2i.ZERO)
+		add(name,lit, unlit, normal)
+	
 	func blend_rect(name:String, rect:Rect2i, pos:Vector2i)->void:
+		_lit.blend_rect(_img_map[name], rect, pos)
+		_unlit.blend_rect(_img_map[name+"-unlit"], rect, pos)
+		_normal.blend_rect(_img_map[name+"-normal"], rect, pos)
+
+	func blend(name:String, pos:Vector2i)->void:
+		var size: Vector2i = _img_map[name].get_size()
+		var rect: Rect2i = Rect2i(Vector2i.ZERO, size)
 		_lit.blend_rect(_img_map[name], rect, pos)
 		_unlit.blend_rect(_img_map[name+"-unlit"], rect, pos)
 		_normal.blend_rect(_img_map[name+"-normal"], rect, pos)
@@ -172,6 +188,7 @@ var puzzle_1_rect: Rect2i = Rect2i(311, 369, 214, 137)
 var corner_size :Vector2i = Vector2i(8,9)
 
 var number_puzzle_funcs: Dictionary[int, Callable] = {
+	0: randomize_number_puzzle_0,
 	1: randomize_number_puzzle_1
 }
 
@@ -180,8 +197,57 @@ func init_seed()->void:
 	## NOTE: can't call numbers.shuffle() with rng instance so setting global seed instead
 	seed(rng.seed)
 
-func randomize_number_puzzle_1(puzzle_sprite: Sprite2D, shrine_riddle_numbers: ShrineRiddleNumbers) -> void:
+func randomize_number_puzzle_0(puzzle_sprite: Sprite2D, shrine_riddle_numbers: ShrineRiddleNumbers) -> void:
+	var imgs:ImageGroup = ImageGroup.new(puzzle_sprite)
+	imgs.extract("top",  Rect2i(385, 164, 43, 8))
+	imgs.extract("bottom",  Rect2i(385, 276, 43, 8))
+	imgs.extract("l",  Rect2i(385, 248, 8, 8))
+	imgs.extract("r",  Rect2i(420, 248, 8, 8))
+	imgs.extract("horiz", Rect2i(393,164,27,8))
+	imgs.extract("vert", Rect2i(442,172,8,104))
+	imgs.extract("zero", Rect2i(442,164,8,120))
+	
+	var zero_width:int = 8
+	var digit_sep:int = 14
+	var digit_width:int = 43
+	var digit_height:int = 120
+	var digit_position: Vector2i = Vector2i(385, 164)
+	var solution:Array[int] = [
+		rng.randi_range(2,9),
+		rng.randi_range(2,9),
+		rng.randi_range(2,9),
+	]
+	solution[rng.randi_range(0,2)] = 0
 
+	imgs.fill_rect(Rect2i(digit_position, Vector2i(digit_width * 2 + zero_width + digit_sep * 2, digit_height)), Color("00000000"))
+	
+	var cur_x: int = digit_position.x
+	var y:int = digit_position.y
+	for num:int in solution:
+		if num == 0:
+			imgs.blend("zero", Vector2i(cur_x, y))
+			cur_x += zero_width
+		else:
+			imgs.blend("top", Vector2i(cur_x, y))
+			imgs.blend("bottom", Vector2i(cur_x, y + digit_height - 8))
+			imgs.blend("vert", Vector2i(cur_x, y + 8))
+			imgs.blend("vert", Vector2i(cur_x + digit_width - 8, y + 8))
+			
+			var horiz_step: int = (digit_height - 8) / (num - 1)
+			for i:int in range(num-1):
+				if i > 0:
+					imgs.blend("l", Vector2i(cur_x, y + horiz_step * i))
+					imgs.blend("horiz", Vector2i(cur_x + 8, y + horiz_step * i))
+					imgs.blend("r", Vector2i(cur_x + digit_width - 8, y + horiz_step * i))
+			
+			cur_x += digit_width
+		cur_x += digit_sep
+		
+	imgs.apply()
+	shrine_riddle_numbers.correct_value = solution[0] * 100 + solution[1] * 10 + solution[2]
+	ModLoaderLog.debug("solution for number puzzle %d is %d" % [shrine_riddle_numbers.id, shrine_riddle_numbers.correct_value], ArchipelagoMod.LOG_NAME)
+
+func randomize_number_puzzle_1(puzzle_sprite: Sprite2D, shrine_riddle_numbers: ShrineRiddleNumbers) -> void:
 	var horiz: Image = PUZZLE_1_HORIZ.get_image()
 	var vert: Image =  PUZZLE_1_VERT.get_image()
 	var corn: Image = PUZZLE_1_CORNERS.get_image()
@@ -231,9 +297,6 @@ func randomize_number_puzzle_1(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 	
 	
 	# draw
-	ModLoaderLog.debug("begin drawing", ArchipelagoMod.LOG_NAME)
-	
-
 	cur.y = start_y
 	for y:int in divs:
 		# draw corner if Δy != 0, else draw line of same length
@@ -277,4 +340,4 @@ func randomize_number_puzzle_1(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 	
 	imgs.apply()
 	shrine_riddle_numbers.correct_value = solution
-	
+	ModLoaderLog.debug("solution for number puzzle %d is %d" % [shrine_riddle_numbers.id, shrine_riddle_numbers.correct_value], ArchipelagoMod.LOG_NAME)	

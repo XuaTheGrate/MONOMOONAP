@@ -1054,7 +1054,7 @@ func _process(_delta: float) -> void:
 	_is_processing_item = false
 
 func _physics_process(_delta: float) -> void:
-	if not _setup_complete:
+	if not _setup_complete or not is_instance_valid(GameGlobals.player):
 		return
 	if GameGlobals.player.is_rolling and not has_unlocked_roll():
 		GameGlobals.player.stop_sliding()

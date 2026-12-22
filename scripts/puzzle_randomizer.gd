@@ -198,7 +198,7 @@ var number_puzzle_funcs: Dictionary[int, Callable] = {
 }
 
 func init_seed()->void:
-	rng.seed = hash("%s%s" % [ArchipelagoManager.instance.get_seed(), ArchipelagoMod.instance.player_id])
+	rng.seed = hash("debug_%s%s" % [ArchipelagoManager.instance.get_seed(), ArchipelagoMod.instance.player_id])
 	## NOTE: can't call numbers.shuffle() with rng instance so setting global seed instead
 	seed(rng.seed)
 
@@ -352,6 +352,11 @@ func randomize_number_puzzle_4(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 	var puzzle_pos: Vector2i = Vector2i(11, 103)
 	var puzzle_size: Vector2i = Vector2i(204, 116)
 	var digit_size:int = 48
+	var digit_x_offset:Array[int] = [
+		0,
+		79,
+		79+77
+	]
 	imgs.add("xor", PUZZLE_4_XORS.get_image(), PUZZLE_4_XORS_UNLIT.get_image(), PUZZLE_4_XORS_NORMAL.get_image())
 	imgs.fill_rect(Rect2i(puzzle_pos, puzzle_size), Color.TRANSPARENT)
 	var solution:Array[int] = []
@@ -361,7 +366,8 @@ func randomize_number_puzzle_4(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 		while n_1 == n_2:
 			n_1 = rng.randi_range(0,9)
 		solution.append(n_2)
-		imgs.blend_rect("xor", Rect2i(digit_size * n_1, 0, digit_size, digit_size), Vector2i(puzzle_pos.x + (i * puzzle_size.x / 3), puzzle_pos.y))
+		var digit_x: int = puzzle_pos.x + digit_x_offset[i]
+		imgs.blend_rect("xor", Rect2i(digit_size * n_1, 0, digit_size, digit_size), Vector2i(digit_x, puzzle_pos.y))
 		if n_1 < n_2:
 			var t:int = n_2
 			n_2 = n_1
@@ -369,7 +375,7 @@ func randomize_number_puzzle_4(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 		
 		var x:int = n_1 * digit_size
 		var y:int = (n_2+1) * digit_size
-		imgs.blend_rect("xor", Rect2i(x, y, digit_size, digit_size), Vector2i(puzzle_pos.x + (i * puzzle_size.x / 3), puzzle_pos.y + puzzle_size.y - digit_size))
+		imgs.blend_rect("xor", Rect2i(x, y, digit_size, digit_size), Vector2i(digit_x, puzzle_pos.y + puzzle_size.y - digit_size))
 		
 	imgs.apply()
 	shrine_riddle_numbers.correct_value = solution[0] * 100 + solution[1] * 10 + solution[2]

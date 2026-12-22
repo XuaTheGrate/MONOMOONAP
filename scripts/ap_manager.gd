@@ -389,6 +389,7 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	if not get_tree().node_added.is_connected(_on_node_added):
 		get_tree().node_added.connect(_on_node_added)
 	_setup_complete = false
+	number_puzzles.clear()
 	
 	_save = ArchipelagoSave.load_from_disk(_seed, packet.slot)
 	slot_data = packet.slot_data
@@ -479,6 +480,7 @@ func disable_location_if_dragon(location_id:int)->void:
 		dragon.animation_player.play(&"after_moon")
 		dragon.interact_area.set_not_interactable()
 
+var number_puzzles: Dictionary[int, Node2D] = {}
 var _mesh_book: MeshBook
 var _castle_power_device: CastlePowerDevice
 var _checkpoint_engineer_tower: Checkpoint
@@ -496,6 +498,17 @@ func set_custom_spawn()->void:
 		spawn.global_position.y = slot_data.get("spawn_y")
 		ModLoaderLog.info("Setting spawn to %s" % spawn.name, ArchipelagoMod.LOG_NAME)
 
+func _get_shrine_riddle_child(node:Node) -> ShrineRiddleNumbers:
+	var children:Array[Node] = node.get_children()
+	for child:Node in children:
+		if child is ShrineRiddleNumbers:
+			return child
+	return null
+	
+func _has_shrine_riddle_as_child(node:Node) -> bool:
+	if not node.has_node("RiddleSprite"):
+		return false
+	return is_instance_valid(_get_shrine_riddle_child(node))
 
 func _on_node_added(node: Node) -> void:
 	if node.name == "OutsideLevel":
@@ -504,7 +517,8 @@ func _on_node_added(node: Node) -> void:
 		set_custom_spawn()
 
 		node.ready.connect(_on_outside_level_ready, CONNECT_ONE_SHOT)
-	
+	if node.get_parent().name == "PuzzleMurals" and _has_shrine_riddle_as_child(node):
+		number_puzzles[_get_shrine_riddle_child(node).id] = node
 	if node is MeshBook:
 		_mesh_book = node
 	if node is CastlePowerDevice:
@@ -598,8 +612,15 @@ func has_unlocked_eye_infusion() -> bool:
 
 func _apply_randomize_puzzles() -> void:
 	if slot_data.get("randomize_puzzles", false):
+		puzzle_randomizer.init_seed()
 		puzzle_randomizer.randomize_power_switch(_mesh_book, _castle_power_device)
 		puzzle_randomizer.randomize_diamond_wall(_mesh_book)
+		for puzzle_id:int in puzzle_randomizer.number_puzzle_funcs:
+			var puzzle_node: Node2D = number_puzzles[puzzle_id]
+			var puzzle_sprite: Sprite2D = puzzle_node.get_node("RiddleSprite")
+			var shrine_riddle_numbers: ShrineRiddleNumbers = _get_shrine_riddle_child(puzzle_node)
+			var randomize_number_puzzle:Callable = puzzle_randomizer.number_puzzle_funcs[puzzle_id]
+			randomize_number_puzzle.call(puzzle_sprite, shrine_riddle_numbers)
 
 func _apply_tower_fix() -> void:
 	# Fix tower checkpoint broken by overwrites

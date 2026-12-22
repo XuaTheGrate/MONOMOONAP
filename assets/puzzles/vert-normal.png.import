@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3g87ilgkpoby"
-path="res://.godot/imported/page_hint_12.png-0d282a3fb9b02b4fa916f6e1867058bb.ctex"
+uid="uid://cv7ul7mi22c4"
+path="res://.godot/imported/vert-normal.png-7efa15388c1098806114c5f6577d8550.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/page_hint_12.png"
-dest_files=["res://.godot/imported/page_hint_12.png-0d282a3fb9b02b4fa916f6e1867058bb.ctex"]
+source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/vert-normal.png"
+dest_files=["res://.godot/imported/vert-normal.png-7efa15388c1098806114c5f6577d8550.ctex"]
 
 [params]
 

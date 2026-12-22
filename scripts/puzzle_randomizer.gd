@@ -2,12 +2,22 @@ class_name PuzzleRandomizer
 extends Node
 
 var rng: RandomNumberGenerator
-const LED_ON: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/power_switch_led_on.png")
-const LED_OFF: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/power_switch_led_off.png")
-const LED_LIT: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/power_switch_led_lit.png")
+const LED_ON: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/power_switch_led_on.png")
+const LED_OFF: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/power_switch_led_off.png")
+const LED_LIT: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/power_switch_led_lit.png")
 
 const LED_POSITIONS_TOP: Array[Vector2] = [Vector2(26,155),Vector2(42,140),Vector2(64,136),Vector2(86,140),Vector2(102,155)]
 const LED_POSITIONS_BOT: Array[Vector2] = [Vector2(102,184),Vector2(86,199),Vector2(64,204),Vector2(42,199),Vector2(26,184)]
+
+const PUZZLE_1_CORNERS: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/corners.png")
+const PUZZLE_1_HORIZ: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/horiz.png")
+const PUZZLE_1_VERT: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/vert.png")
+const PUZZLE_1_CORNERS_UNLIT: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/corners-unlit.png")
+const PUZZLE_1_HORIZ_UNLIT: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/horiz-unlit.png")
+const PUZZLE_1_VERT_UNLIT: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/vert-unlit.png")
+const PUZZLE_1_CORNERS_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/corners-normal.png")
+const PUZZLE_1_HORIZ_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/horiz-normal.png")
+const PUZZLE_1_VERT_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/vert-normal.png")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -34,10 +44,6 @@ var PAGE_CLUES: Dictionary[int, PageClue] = {
 const CLUE_SIZE: Vector2i = Vector2i(21, 21)
 
 func randomize_diamond_wall(mesh_book: MeshBook) -> void:
-	rng.seed = hash("%s%s_wall" % [ArchipelagoManager.instance.get_seed(), ArchipelagoMod.instance.player_id])
-	## NOTE: can't call numbers.shuffle() with rng instance so setting global seed instead
-	seed(rng.seed)
-
 	var diamond_wall_page:ChestDiamondsWallPage = mesh_book.chest_diamonds_wall_page
 
 	# Generate password
@@ -59,7 +65,7 @@ func randomize_diamond_wall(mesh_book: MeshBook) -> void:
 		lit.fill_rect(Rect2i(clue.pos, CLUE_SIZE), clue.background)
 		unlit.fill_rect(Rect2i(clue.pos, CLUE_SIZE), clue.background)
 		var number:int = password.pop_front()
-		var pictogram_texture:Texture2D = load("res://mods-unpacked/MayaXTG-Archipelago/assets/page_hint_%d.png" % number)
+		var pictogram_texture:Texture2D = load("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/page_hint_%d.png" % number)
 		var pictogram: Image = pictogram_texture.get_image()
 		
 		var square:Image = Image.create_empty(CLUE_SIZE.x, CLUE_SIZE.y, false, Image.Format.FORMAT_RGBA8)
@@ -75,7 +81,6 @@ func randomize_diamond_wall(mesh_book: MeshBook) -> void:
 		#TODO: update red texture if it exists
 
 func randomize_power_switch(mesh_book: MeshBook, castle_power_device: CastlePowerDevice) -> void:
-	rng.seed = hash("%s%s_switch" % [ArchipelagoManager.instance.get_seed(), ArchipelagoMod.instance.player_id])
 	var top_count:int = castle_power_device.top_target
 	var bot_count:int = castle_power_device.bottom_target
 	while top_count == castle_power_device.top_target and bot_count == castle_power_device.bottom_target:
@@ -116,4 +121,160 @@ func randomize_power_switch(mesh_book: MeshBook, castle_power_device: CastlePowe
 	
 	castle_power_device.bottom_target = bot_count
 	castle_power_device.top_target = top_count
+
+func place_debug_point(img: Image, cur:Vector2i, col: Color = Color('00ff00'))->void:
+	var S:int = 4
+	for y:int in range(S):
+		for x:int in range(S):
+			img.set_pixel(cur.x + x - S / 2, cur.y + y - S / 2, col)
+	
+
+class ImageGroup:
+	var _lit:Image
+	var _unlit:Image
+	var _normal:Image
+	var _sprite: Sprite2D
+	var _mat: ShaderMaterial
+	
+	var _img_map:Dictionary[String, Image] = {}
+	
+	func _init(sprite: Sprite2D) -> void:
+		_lit = sprite.texture.get_image()
+		_mat = sprite.material
+		_unlit = _mat.get_shader_parameter("unlit_texture").get_image()
+		_normal = _mat.get_shader_parameter("normalmap").get_image()
+		_sprite = sprite
+		
+	func fill_rect(rect:Rect2i, col:Color) -> void:
+		_lit.fill_rect(rect, col)
+		_unlit.fill_rect(rect, col)
+
+	func add(name:String, lit:Image, unlit:Image, normal:Image)->void:
+		_img_map[name] = lit
+		_img_map[name+"-unlit"] = unlit
+		_img_map[name+"-normal"] = normal
+	
+	func blend_rect(name:String, rect:Rect2i, pos:Vector2i)->void:
+		_lit.blend_rect(_img_map[name], rect, pos)
+		_unlit.blend_rect(_img_map[name+"-unlit"], rect, pos)
+		_normal.blend_rect(_img_map[name+"-normal"], rect, pos)
+	
+	func apply() -> void:
+		var new_tex: Texture2D = ImageTexture.create_from_image(_lit)
+		var new_tex_unlit: Texture2D = ImageTexture.create_from_image(_unlit)
+		var new_tex_normal: Texture2D = ImageTexture.create_from_image(_normal)
+		_sprite.texture = new_tex
+		_mat.set_shader_parameter("unlit_texture", new_tex_unlit)
+		_mat.set_shader_parameter("normalmap", new_tex_normal)
+	
+
+var puzzle_1_rect: Rect2i = Rect2i(311, 369, 214, 137)
+var corner_size :Vector2i = Vector2i(8,9)
+
+var number_puzzle_funcs: Dictionary[int, Callable] = {
+	1: randomize_number_puzzle_1
+}
+
+func init_seed()->void:
+	rng.seed = hash("%s%s" % [ArchipelagoManager.instance.get_seed(), ArchipelagoMod.instance.player_id])
+	## NOTE: can't call numbers.shuffle() with rng instance so setting global seed instead
+	seed(rng.seed)
+
+func randomize_number_puzzle_1(puzzle_sprite: Sprite2D, shrine_riddle_numbers: ShrineRiddleNumbers) -> void:
+
+	var horiz: Image = PUZZLE_1_HORIZ.get_image()
+	var vert: Image =  PUZZLE_1_VERT.get_image()
+	var corn: Image = PUZZLE_1_CORNERS.get_image()
+	var horiz_unlit: Image = PUZZLE_1_HORIZ_UNLIT.get_image()
+	var vert_unlit: Image =  PUZZLE_1_VERT_UNLIT.get_image()
+	var corn_unlit: Image = PUZZLE_1_CORNERS_UNLIT.get_image()
+	var horiz_normal: Image = PUZZLE_1_HORIZ_NORMAL.get_image()
+	var vert_normal: Image =  PUZZLE_1_VERT_NORMAL.get_image()
+	var corn_normal: Image = PUZZLE_1_CORNERS_NORMAL.get_image()
+	var imgs:ImageGroup = ImageGroup.new(puzzle_sprite)
+	imgs.add("horiz", horiz, horiz_unlit, horiz_normal)
+	imgs.add("vert", vert, vert_unlit, vert_normal)
+	imgs.add("corn", corn, corn_unlit, corn_normal)
+	
+	
+	# clear
+	imgs.fill_rect(puzzle_1_rect, Color("#00000000"))
+
+	var min_divs:int = 3
+	var max_divs:int = puzzle_1_rect.size.x / (corner_size.x) # 25
+	
+	var n_divs:int = rng.randi_range(min_divs, max_divs)
+
+	var divs: Array[int] = []
+	var min_y:int = puzzle_1_rect.position.y
+	var max_y:int = puzzle_1_rect.position.y + puzzle_1_rect.size.y - corner_size.y
+	var start_y:int = 418
+	var end_y:int = 425
+	var cur:Vector2i = Vector2i(puzzle_1_rect.position.x, start_y)
+	
+	var solution:int = 0
+	while solution <= 2:
+		divs.clear()
+		solution = 2
+		# plan route
+		divs.append(start_y)
+		for _i:int in range(n_divs - 2):
+			var next_y:int = cur.y
+			next_y = rng.randi_range(min_y, max_y)
+			if abs(cur.y - next_y) <= corner_size.y*2 or abs(end_y - next_y) <= corner_size.y*2:
+				next_y = cur.y
+			else:
+				solution += 2
+			divs.append(next_y)
+			cur.y = next_y
+		divs.append(end_y)
+	
+	
+	# draw
+	ModLoaderLog.debug("begin drawing", ArchipelagoMod.LOG_NAME)
+	
+
+	cur.y = start_y
+	for y:int in divs:
+		# draw corner if Δy != 0, else draw line of same length
+		var dy:int = y - cur.y
+		if dy == 0:
+			for _i:int in range(corner_size.x):
+				imgs.blend_rect("horiz", Rect2i(0,0,1,corner_size.y), cur)
+				cur.x += 1
+		else:
+			if dy < 0:
+				imgs.blend_rect("corn", Rect2i(corner_size.x,corner_size.y,corner_size.x,corner_size.y), cur)
+				cur.y -= 1
+			elif dy > 0:
+				imgs.blend_rect("corn", Rect2i(corner_size.x,0,corner_size.x,corner_size.y), cur)
+				cur.y += corner_size.y
+			
+			var height:int = abs(dy) - corner_size.y
+			for _i:int in range(height):
+				imgs.blend_rect("vert", Rect2i(0,0,corner_size.x, 1), cur)
+				cur.y += sign(dy)
+
+			if dy < 0:
+				cur.y -= corner_size.y - 1
+				imgs.blend_rect("corn", Rect2i(0,0,corner_size.x,corner_size.y), cur)
+				cur.x += corner_size.x
+			elif dy > 0:
+				imgs.blend_rect("corn", Rect2i(0,corner_size.y,corner_size.x,corner_size.y), cur)
+				cur.x += corner_size.x
+		# draw division line
+		var width:int = puzzle_1_rect.size.x / n_divs - corner_size.x
+		
+		for i:int in range(width):
+			imgs.blend_rect("horiz", Rect2i(0,0,1,corner_size.y), cur)
+			cur.x += 1
+	
+	# Fix gap created by integer division
+	var end_x:int = puzzle_1_rect.position.x + puzzle_1_rect.size.x
+	while cur.x < end_x:
+		imgs.blend_rect("horiz", Rect2i(0,0,1,corner_size.y), cur)
+		cur.x += 1
+	
+	imgs.apply()
+	shrine_riddle_numbers.correct_value = solution
 	

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0j1k6ykowxfx"
-path="res://.godot/imported/page_hint_6.png-34989bc655f8eb2c3826db05fc2f181b.ctex"
+uid="uid://chgmi2d7rpsyw"
+path="res://.godot/imported/power_switch_led_lit.png-695be1422197dc2d8b5fe085522c2bb7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/page_hint_6.png"
-dest_files=["res://.godot/imported/page_hint_6.png-34989bc655f8eb2c3826db05fc2f181b.ctex"]
+source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/power_switch_led_lit.png"
+dest_files=["res://.godot/imported/power_switch_led_lit.png-695be1422197dc2d8b5fe085522c2bb7.ctex"]
 
 [params]
 

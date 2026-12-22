@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crmjimvsplkk7"
-path="res://.godot/imported/page_hint_7.png-a349f794d35a9d3fdf85cb0a5faa83ff.ctex"
+uid="uid://bsno54iub3ljw"
+path="res://.godot/imported/horiz-unlit.png-6ba200633f95ee5de79d46336904909e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/page_hint_7.png"
-dest_files=["res://.godot/imported/page_hint_7.png-a349f794d35a9d3fdf85cb0a5faa83ff.ctex"]
+source_file="res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/horiz-unlit.png"
+dest_files=["res://.godot/imported/horiz-unlit.png-6ba200633f95ee5de79d46336904909e.ctex"]
 
 [params]
 

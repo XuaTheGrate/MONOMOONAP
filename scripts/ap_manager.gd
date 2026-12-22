@@ -205,6 +205,7 @@ var _item_queue: Array[APWSClasses.NetworkItem] = []
 var _is_processing_item: bool = false
 
 signal abort_connection(reason: String)
+signal collectable_deleted(collectable: Collectable)
 
 ## Pass -1 to get the AP sprite without a warning
 func get_sprite_override(item_id: int) -> Texture2D:
@@ -465,6 +466,7 @@ func disable_location_if_ap_collectible(location_id:int)->void:
 		ap.collected.emit()
 		ap._collected = true
 		ap.queue_free()
+		collectable_deleted.emit(ap)
 
 func disable_location_if_statue(location_id:int)->void:
 	var statue: MiniOrbStatue = statue_by_location_id.get(location_id)

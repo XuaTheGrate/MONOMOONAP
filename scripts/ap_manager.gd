@@ -439,7 +439,7 @@ func _on_packet_bounced(packet: APWSClasses.Bounced) -> void:
 		var cause: String = packet.data.get("cause", "")
 		if cause.is_empty():
 			cause = packet.data['source'] + " died."
-		ModLoaderLog.info("Received DeathLink packet: %s" % packet.data['cause'], ArchipelagoMod.LOG_NAME)
+		ModLoaderLog.info("Received DeathLink packet: %s" % cause, ArchipelagoMod.LOG_NAME)
 		_skip_deathlink = true
 		ArchipelagoMod.instance.ws._last_deathlink = packet.data['time']
 		GameSignals.player_crushed.emit(GameGlobals.player)

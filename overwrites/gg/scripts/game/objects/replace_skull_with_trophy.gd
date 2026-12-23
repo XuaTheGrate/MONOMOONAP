@@ -19,6 +19,7 @@ func _replace_skull_with_trophy(body: Node2D) -> void :
 		GG.set_enabled_and_show(skull_trophy_replacement)
 		skull_trophy_replacement.can_be_collected = true
 		skull_trophy_replacement.reparent(get_parent())
-		GameSignals.skull_trophy_spawned.emit()
+		# removed in 1.0.40
+		#GameSignals.skull_trophy_spawned.emit()
 	GG.set_disabled_and_hide(body)
 	queue_free()

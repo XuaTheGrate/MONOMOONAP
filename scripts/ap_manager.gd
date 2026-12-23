@@ -138,6 +138,7 @@ const ITEM_ASSETS: Dictionary[String, String] = {
 
 var traps: TrapManager
 var puzzle_randomizer: PuzzleRandomizer
+var palette_randomizer: PaletteRandomizer
 var warnings: Warnings
 
 signal ap_goal_reached(goal: String)
@@ -320,6 +321,9 @@ func _ready() -> void:
 	# moving process priority so we can stop roll on the same frame as it starts
 	process_physics_priority = 100
 	
+	if not is_instance_valid(palette_randomizer):
+		palette_randomizer = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/palette_randomizer.gd").new()
+		add_child(palette_randomizer)
 	if not is_instance_valid(puzzle_randomizer):
 		puzzle_randomizer = preload("res://mods-unpacked/MayaXTG-Archipelago/scripts/puzzle_randomizer.gd").new()
 		add_child(puzzle_randomizer)
@@ -720,7 +724,9 @@ func _sync_with_save() -> void:
 	if _save.items.get(8000, 0) > GameState.idols.size():
 		ModLoaderLog.warning("Attempt to fix discrepency: missing Egg Crack", ArchipelagoMod.LOG_NAME)
 		_save.items[8000] = GameState.idols.size()
-	
+
+func _apply_randomize_palette() -> void:
+	palette_randomizer.apply()
 
 func _on_outside_level_ready() -> void:
 	if get_tree().node_added.is_connected(_on_node_added):
@@ -729,6 +735,7 @@ func _on_outside_level_ready() -> void:
 	_apply_dizzy_ability()
 	_apply_randomize_puzzles()
 	_apply_tower_fix()
+	_apply_randomize_palette()
 	
 	# If player switches save file, try and keep ap save in sync
 	_sync_with_save()

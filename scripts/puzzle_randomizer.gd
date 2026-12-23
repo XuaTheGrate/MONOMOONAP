@@ -201,7 +201,7 @@ var number_puzzle_funcs: Dictionary[int, Callable] = {
 
 
 func init_seed()->void:
-	rng.seed = hash("debug_%s%s" % [ArchipelagoManager.instance.get_seed(), ArchipelagoMod.instance.player_id])
+	rng.seed = hash("%s%s" % [ArchipelagoManager.instance.get_seed(), ArchipelagoMod.instance.player_id])
 	## NOTE: can't call numbers.shuffle() with rng instance so setting global seed instead
 	seed(rng.seed)
 

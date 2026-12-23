@@ -19,10 +19,10 @@ func _shift_hue(texture: Texture2D, shift:float) -> void:
 	for x:int in img.get_size().x:
 		for y:int in img.get_size().y:
 			var col: Color = img.get_pixel(x, y)
-			var next:float = col.h + shift
+			var next:float = col.ok_hsl_h + shift
 			while next > 1:
 				next -= 1
-			col.h = next
+			col.ok_hsl_h = next
 			img.set_pixel(x,y,col)
 	RenderingServer.texture_2d_update(texture.get_rid(), img, 0)
 	

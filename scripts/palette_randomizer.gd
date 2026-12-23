@@ -34,10 +34,13 @@ func _shift_hue_masked(texture: Texture2D, mask: Texture2D, shift:float) -> void
 	RenderingServer.texture_2d_update(texture.get_rid(), img, 0)
 
 func apply()->void:
-	#rng.seed = hash("%s%s_palette" % [ArchipelagoManager.instance.get_seed(), ArchipelagoMod.instance.player_id])
+	rng.seed = hash("%s%s_palette" % [ArchipelagoManager.instance.get_seed(), ArchipelagoMod.instance.player_id])
 	
 	var hair_shift:float = rng.randf_range(0,1)
 	var coat_shift:float = rng.randf_range(0,1)
+	
+	ModLoaderLog.debug("hair: %f coat: %f" % [hair_shift,coat_shift], ArchipelagoMod.LOG_NAME)
+	
 	_shift_hue_masked(PLAYER_ANIMS, PLAYER_ANIMS_MASK_COAT, coat_shift)
 	_shift_hue_masked(PLAYER_ANIMS, PLAYER_ANIMS_MASK_HAIR, hair_shift)
 	_shift_hue_masked(PLAYER_FACE, PLAYER_FACE_MASK, hair_shift)

@@ -726,7 +726,8 @@ func _sync_with_save() -> void:
 		_save.items[8000] = GameState.idols.size()
 
 func _apply_randomize_palette() -> void:
-	palette_randomizer.apply()
+	if slot_data.get("randomize_player_palette", false):
+		palette_randomizer.apply()
 
 func _on_outside_level_ready() -> void:
 	if get_tree().node_added.is_connected(_on_node_added):

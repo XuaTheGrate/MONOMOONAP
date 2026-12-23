@@ -191,11 +191,14 @@ class ImageGroup:
 var puzzle_1_rect: Rect2i = Rect2i(311, 369, 214, 137)
 var corner_size :Vector2i = Vector2i(8,9)
 
+## NOTE: Keep these disabled until v0.3
 var number_puzzle_funcs: Dictionary[int, Callable] = {
-	0: randomize_number_puzzle_0,
-	1: randomize_number_puzzle_1,
-	4: randomize_number_puzzle_4
+	#0: randomize_number_puzzle_0,
+	#1: randomize_number_puzzle_1,
+	#4: randomize_number_puzzle_4
 }
+
+
 
 func init_seed()->void:
 	rng.seed = hash("debug_%s%s" % [ArchipelagoManager.instance.get_seed(), ArchipelagoMod.instance.player_id])

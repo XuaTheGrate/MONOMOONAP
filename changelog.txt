@@ -26,9 +26,6 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 - Fixed occasional invisible trap sprites.
 - Fixed conch showing locations that have been removed by a server collect
 
-**Features**:
-- Include a few number puzzles in the randomized puzzle solutions
-
 # MONOMOON v0.2.1-hotfix2
 
 **Fixes**:

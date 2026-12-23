@@ -5,7 +5,7 @@ const MOD_DIR: String = "MayaXTG-Archipelago"
 const LOG_NAME: String = "MayaXTG-Archipelago:Main"
 const VERSION: String = "0.2.2"
 
-const GAME_VERSION: String = "1.0.33"
+const GAME_VERSION: String = "1.0.40"
 
 const AP_COLLECTABLE_TYPE: Collectable.Type = (1 << 16) as Collectable.Type
 

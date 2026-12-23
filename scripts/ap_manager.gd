@@ -886,6 +886,9 @@ func _process_item_queue() -> void:
 				var i: int = await GameSignals.player_using_item
 				if i == 0: break
 		else:
+			if not GameGlobals.inventory.visible and not GameGlobals.player.is_picking_up_item: 
+				return
+
 			while true:
 				await GameGlobals.inventory.visibility_changed
 				if not GameGlobals.inventory.visible: break

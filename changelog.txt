@@ -24,7 +24,8 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
   - Fix Moon Reward
 - Fixed Drunk and Inverted moon traps stacking causing the moon to go haywire.
 - Fixed occasional invisible trap sprites.
-- Fixed conch showing locations that have been removed by a server collect
+- Fixed conch showing locations that have been removed by a server collect.
+- Fixed DeathLink not receiving after first death.
 
 # MONOMOON v0.2.1-hotfix2
 

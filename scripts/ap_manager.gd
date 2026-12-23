@@ -427,9 +427,13 @@ func _on_packet_room_update(packet: APWSClasses.RoomUpdate) -> void:
 			disable_location_if_checkpoint(location_id)
 			disable_location_if_constellation(location_id)
 
+func _is_deathlink_valid(prev: float, next: float) -> bool:
+	return absf(prev - next) >= 0.01
+
 func _on_packet_bounced(packet: APWSClasses.Bounced) -> void:
+	ModLoaderLog.debug("packet.tags:%s _last_deathlink:%s unix_time:%s" % [packet.tags, ArchipelagoMod.instance.ws._last_deathlink, Time.get_unix_time_from_system()], ArchipelagoMod.LOG_NAME)
 	if packet.tags.has("DeathLink") and ArchipelagoMod.instance.ws.deathlink_enabled:
-		if is_equal_approx(ArchipelagoMod.instance.ws._last_deathlink, Time.get_unix_time_from_system()):
+		if not _is_deathlink_valid(ArchipelagoMod.instance.ws._last_deathlink, Time.get_unix_time_from_system()):
 			ModLoaderLog.debug("Skipping DeathLink as time was approximately the same as last sent", ArchipelagoMod.LOG_NAME)
 			return
 		var cause: String = packet.data.get("cause", "")
@@ -437,6 +441,7 @@ func _on_packet_bounced(packet: APWSClasses.Bounced) -> void:
 			cause = packet.data['source'] + " died."
 		ModLoaderLog.info("Received DeathLink packet: %s" % packet.data['cause'], ArchipelagoMod.LOG_NAME)
 		_skip_deathlink = true
+		ArchipelagoMod.instance.ws._last_deathlink = packet.data['time']
 		GameSignals.player_crushed.emit(GameGlobals.player)
 
 # this could probably be done directly in the websocket but I'd have to track

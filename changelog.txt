@@ -33,6 +33,9 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 - Fixed DeathLink killing the player in cutscenes or start limbo.
 - Fixed book cover emblems not playing their animation when received.
 
+**Features**:
+- randomize player palette as an option
+
 # MONOMOON v0.2.1-hotfix2
 
 **Fixes**:

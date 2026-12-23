@@ -27,6 +27,7 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 - Fixed conch showing locations that have been removed by a server collect.
 - Fixed DeathLink not receiving after first death.
 - Fixed thorns igniting on their own from a distance.
+- Fixed DeathLink killing the player in cutscenes or start limbo.
 
 # MONOMOON v0.2.1-hotfix2
 

@@ -27,7 +27,7 @@ func get_current_velocity() -> Vector2:
 	else GameSettings.moon_sensitivity
 	# </Vanilla>
 	if not moon_action_value_axis_2d_override:
-		moon_action_value_axis_2d_override = moon_action.value_axis_2d
+		return moon_action.value_axis_2d * scale_x * sensitivity * 25.0	
 	return moon_action_value_axis_2d_override * scale_x * sensitivity * 25.0
 
 # Returns the real movement input unless it already got overrided this frame

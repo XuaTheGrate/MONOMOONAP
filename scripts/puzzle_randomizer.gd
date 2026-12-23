@@ -19,6 +19,10 @@ const PUZZLE_1_CORNERS_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-
 const PUZZLE_1_HORIZ_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/horiz-normal.png")
 const PUZZLE_1_VERT_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/vert-normal.png")
 
+const PUZZLE_2_LEFT: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/intersect-puzzle.png")
+const PUZZLE_2_LEFT_UNLIT: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/intersect-puzzle-unlit.png")
+const PUZZLE_2_LEFT_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/intersect-puzzle-normal.png")
+
 const PUZZLE_4_XORS: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/xor.png")
 const PUZZLE_4_XORS_UNLIT: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/xor-unlit.png")
 const PUZZLE_4_XORS_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/xor-normal.png")
@@ -193,9 +197,11 @@ var corner_size :Vector2i = Vector2i(8,9)
 
 ## NOTE: Keep these disabled until v0.3
 var number_puzzle_funcs: Dictionary[int, Callable] = {
-	#0: randomize_number_puzzle_0,
-	#1: randomize_number_puzzle_1,
-	#4: randomize_number_puzzle_4
+	0: randomize_number_puzzle_0,
+	1: randomize_number_puzzle_1,
+	2: randomize_number_puzzle_2,
+	4: randomize_number_puzzle_4,
+	
 }
 
 
@@ -350,6 +356,20 @@ func randomize_number_puzzle_1(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 	shrine_riddle_numbers.correct_value = solution
 	ModLoaderLog.debug("solution for number puzzle %d is %d" % [shrine_riddle_numbers.id, shrine_riddle_numbers.correct_value], ArchipelagoMod.LOG_NAME)	
 	
+func randomize_number_puzzle_2(puzzle_sprite: Sprite2D, shrine_riddle_numbers: ShrineRiddleNumbers) -> void:
+	var imgs:ImageGroup = ImageGroup.new(puzzle_sprite)
+	var left_rect:Rect2i = Rect2i(263, 12, 150, 141)
+	var left_solution:int = rng.randi_range(0,9)
+	imgs.add("left", PUZZLE_2_LEFT.get_image(), PUZZLE_2_LEFT_UNLIT.get_image(), PUZZLE_2_LEFT_NORMAL.get_image())
+
+	var x:int = 150 * (left_solution / 5)
+	var y:int = 142 * (left_solution % 5)
+	imgs.blend_rect("left", Rect2i(x,y,150,142), left_rect.position)
+	imgs.apply()
+	shrine_riddle_numbers.correct_value = left_solution * 100
+	ModLoaderLog.debug("solution for number puzzle %d is %d" % [shrine_riddle_numbers.id, shrine_riddle_numbers.correct_value], ArchipelagoMod.LOG_NAME)
+	
+
 func randomize_number_puzzle_4(puzzle_sprite: Sprite2D, shrine_riddle_numbers: ShrineRiddleNumbers) -> void:
 	var imgs:ImageGroup = ImageGroup.new(puzzle_sprite)
 	var puzzle_pos: Vector2i = Vector2i(11, 103)

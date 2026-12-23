@@ -340,7 +340,7 @@ class Bounce extends RefCounted:
 		var b: Bounce = Bounce.new()
 		b.tags.append("DeathLink")
 		b.data.assign({
-			"time": Time.get_unix_time_from_system(),
+			"time": time,
 			"source": source,
 			"cause": cause
 		})

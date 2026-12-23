@@ -430,11 +430,25 @@ func _on_packet_room_update(packet: APWSClasses.RoomUpdate) -> void:
 func _is_deathlink_valid(prev: float, next: float) -> bool:
 	return absf(prev - next) >= 0.01
 
+func _is_deathlink_safe() -> bool:
+	if GameGlobals.loading_state < GameSignals.LoadingState.LOADING_COMPLETE:
+		return false
+	if _is_in_start_limbo():
+		return false
+	if not GameGlobals.player.enable_input:
+		return false
+	if not GameGlobals.inventory.allow_to_open:
+		return false
+	return true
+
 func _on_packet_bounced(packet: APWSClasses.Bounced) -> void:
 	ModLoaderLog.debug("packet.tags:%s _last_deathlink:%s unix_time:%s" % [packet.tags, ArchipelagoMod.instance.ws._last_deathlink, Time.get_unix_time_from_system()], ArchipelagoMod.LOG_NAME)
 	if packet.tags.has("DeathLink") and ArchipelagoMod.instance.ws.deathlink_enabled:
-		if not _is_deathlink_valid(ArchipelagoMod.instance.ws._last_deathlink, Time.get_unix_time_from_system()):
+		if not _is_deathlink_valid(ArchipelagoMod.instance.ws._last_deathlink, packet.data['time']):
 			ModLoaderLog.debug("Skipping DeathLink as time was approximately the same as last sent", ArchipelagoMod.LOG_NAME)
+			return
+		if not _is_deathlink_safe():
+			ModLoaderLog.debug("Skipping DeathLink as the game state makes it unsafe to kill player", ArchipelagoMod.LOG_NAME)
 			return
 		var cause: String = packet.data.get("cause", "")
 		if cause.is_empty():

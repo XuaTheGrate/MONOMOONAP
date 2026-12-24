@@ -4,6 +4,9 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 
 **This update is backwards compatible with versions 0.2.x, but it is recommended to update if possible.**
 
+**Additions**:
+- Added an option to include or exclude the vanilla spawn location when randomizing spawn points.
+
 **Fixes**:
 - Stall loading to saves menu until all game data packages have been loaded.
   - Loading to the saves menu will take a lot longer if you are connecting to a multiworld with a lot of different, unique games.

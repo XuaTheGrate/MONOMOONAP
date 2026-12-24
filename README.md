@@ -4,7 +4,7 @@
 
 Developed by [@XuaTheGrate (Maya)](https://github.com/XuaTheGrate) and [@chickentuna](https://github.com/chickentuna).
 Custom assets drawn by @DragonSlayr15001 on Discord.
-Thanks for [@f-raZ0R (Athebyne)](https://github.com/f-raZ0R) and [@EmeraldNM](https://github.com/EmeraldNM) for helping with logic.
+Thanks for [@f-raZ0R (Athebyne)](https://github.com/f-raZ0R), [@EmeraldNM](https://github.com/EmeraldNM) and [@1e1001](https://github.com/1e1001) for helping with logic.
 
 - [AI Disclosure](#ai-disclosure)
 - [Randomized items](#what-is-randomized)

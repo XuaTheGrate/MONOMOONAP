@@ -28,6 +28,7 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 - Fixed DeathLink not receiving after first death.
 - Fixed thorns igniting on their own from a distance.
 - Fixed DeathLink killing the player in cutscenes or start limbo.
+- Fixed book cover emblems not playing their animation when received.
 
 # MONOMOON v0.2.1-hotfix2
 

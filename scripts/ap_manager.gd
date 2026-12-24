@@ -843,11 +843,16 @@ func _process_item_queue() -> void:
 					c.update_progressive_type()
 					# vanilla signal will create a moon fragment popup that leads into inventory opening
 				7: 
+					GameGlobals.inventory.book.mesh_book.book_front_cover._on_ap_item_received(network_item)
 					# Handled in [BookFrontCoverOverwrite]
-					# Which might not be loaded yet if this check got received offline,
-					# which is fine animation will play when book is next opened
-					
-					# NOTE: We could show popup here instead of returning, but this way is kinda cool
+					# Which might not be collected yet if the book is uncollected,
+					# which is why this check is necessary (maybe):
+					if not GameGlobals.inventory.visible and not GameGlobals.player.is_picking_up_item: 
+						return
+					# Wait for book to close
+					while true:
+						await GameGlobals.inventory.visibility_changed
+						if not GameGlobals.inventory.visible: break
 					return
 				8:
 					if item == 8003:

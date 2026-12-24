@@ -2,8 +2,6 @@ class_name BookFrontCoverOverwrite
 extends "res://gg/scripts/game/ui/book_front_cover.gd"
 
 func _ready() -> void:
-	ArchipelagoMod.instance.ap_item_received.connect(_on_ap_item_received)
-	
 	await super()
 	
 	_reset_marker(water_book_marker, "Sea Emblem")

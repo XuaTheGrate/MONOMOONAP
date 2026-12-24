@@ -44,7 +44,7 @@ var trap_sprite_path: String = "res://mods-unpacked/MayaXTG-Archipelago/assets/t
 
 var progression_sprites: Array[String] = [
 	"braziersoul%s.png",
-	"collectible-ap%s.png",
+	"collectible-ap%s.png", # only one not in items/
 	"dragonegg1%s.png",
 	#"gearsoul%s.png",
 	"mapsoul%s.png",
@@ -59,9 +59,11 @@ var progression_sprites: Array[String] = [
 	"star-emblem%s.tres",
 	"water-emblem%s.tres",
 	"earth-emblem%s.tres",
-	"crown-emblem%s.tres"
+	"crown-emblem%s.tres",
+	"framesoul%s.png",
+	"dizzyclock%s.png"
 ]
-var progression_sprite_path: String = "res://mods-unpacked/MayaXTG-Archipelago/assets/%s"
+var progression_sprite_path: String = "res://mods-unpacked/MayaXTG-Archipelago/assets/items/%s"
 
 @onready var progresion_item_particles: GPUParticles2D = get_node_or_null("%ProgressionItemParticles")
 
@@ -120,9 +122,16 @@ func trap_randomize_sprite() -> void:
 
 func set_trap_sprite() -> void:
 	var item: String = progression_sprites.pick_random()
-	$Squasher/Sprite.texture = load(progression_sprite_path % (item % ""))
-	$Squasher/Sprite.material.set_shader_parameter("unlit_texture", load(progression_sprite_path % (item % "-unlit")))
-	$Squasher/Sprite.material.set_shader_parameter("normalmap", load(progression_sprite_path % (item % "-normal")))
+	var path: String = ""
+	# Handle special case
+	if item == "collectible-ap%s.png":
+		path = "res://mods-unpacked/MayaXTG-Archipelago/assets/%s"
+	else:
+		path = progression_sprite_path
+	
+	$Squasher/Sprite.texture = load(path % (item % ""))
+	$Squasher/Sprite.material.set_shader_parameter("unlit_texture", load(path % (item % "-unlit")))
+	$Squasher/Sprite.material.set_shader_parameter("normalmap", load(path % (item % "-normal")))
 	$Squasher/Sprite/SelectedOutline.texture = $Squasher/Sprite.texture
 	icon = $Squasher/Sprite.texture
 	ModLoaderLog.debug("Hidden trap as %s" % item, ArchipelagoMod.LOG_NAME)
@@ -237,7 +246,7 @@ func setup_emblem(item_id: int) -> void:
 
 
 func setup_generic(item_name: String) -> void:
-	var base: String = ArchipelagoManager.ASSET_DIR + ArchipelagoManager.ITEM_ASSETS[item_name]
+	var base: String = ArchipelagoManager.ITEM_ASSET_DIR + ArchipelagoManager.ITEM_ASSETS[item_name]
 	if ResourceLoader.exists(base + ".png"):
 		icon = load(base + ".png")
 		$Squasher/Sprite.texture = icon

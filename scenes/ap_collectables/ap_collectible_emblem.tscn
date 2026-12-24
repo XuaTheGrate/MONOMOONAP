@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://c5rfl6qqrj2ch"]
 
 [ext_resource type="PackedScene" uid="uid://bhifbuxer58ds" path="res://gg/scenes/game/collectables/orb/collectable_item.tscn" id="1_opu3w"]
-[ext_resource type="Script" path="res://mods-unpacked/MayaXTG-Archipelago/scripts/collectable_ap.gd" id="2_cltd7"]
+[ext_resource type="Script" uid="uid://bsrqh3fkpaatd" path="res://mods-unpacked/MayaXTG-Archipelago/scripts/collectable_ap.gd" id="2_cltd7"]
 [ext_resource type="Shader" uid="uid://yhlqd262cvkd" path="res://gg/shaders/dither.gdshader" id="4_a3j0v"]
-[ext_resource type="Texture2D" path="res://mods-unpacked/MayaXTG-Archipelago/assets/star-emblem-normal.tres" id="4_kejqi"]
-[ext_resource type="Texture2D" path="res://mods-unpacked/MayaXTG-Archipelago/assets/star-emblem-unlit.tres" id="5_dudml"]
-[ext_resource type="Texture2D" path="res://mods-unpacked/MayaXTG-Archipelago/assets/star-emblem.tres" id="6_a3j0v"]
+[ext_resource type="Texture2D" uid="uid://culgov2wrrdrv" path="res://mods-unpacked/MayaXTG-Archipelago/assets/items/star-emblem-normal.tres" id="4_kejqi"]
+[ext_resource type="Texture2D" uid="uid://bucsqb5axq0l7" path="res://mods-unpacked/MayaXTG-Archipelago/assets/items/star-emblem-unlit.tres" id="5_dudml"]
+[ext_resource type="Texture2D" uid="uid://do2bgco26p7bw" path="res://mods-unpacked/MayaXTG-Archipelago/assets/items/star-emblem.tres" id="6_a3j0v"]
 
 [sub_resource type="Resource" id="Resource_t4dpj"]
 metadata/__load_path__ = "res://mods-unpacked/MayaXTG-Archipelago/assets/star_emblem.tres"

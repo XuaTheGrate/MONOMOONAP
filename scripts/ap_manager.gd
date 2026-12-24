@@ -21,21 +21,21 @@ const MIRROR_SPRITE: Texture2D = preload("res://gg/textures/game/collectables/se
 const SCALES_SPRITE: Texture2D = preload("res://gg/textures/game/collectables/secret-collectables/relic_scales.tres")
 const SKULL_SPRITE: Texture2D = preload("res://gg/textures/game/collectables/secret-collectables/relic_skull.tres")
 const WAND_SPRITE: Texture2D = preload("res://gg/textures/game/collectables/secret-collectables/relic_wand.tres")
-const BLUE_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/blue_orb.tres")
-const GREEN_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/green_orb.tres")
-const RED_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/red_orb.tres")
-const YELLOW_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/yellow_orb.tres")
-const EARTH_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/earth-emblem.tres")
-const STAR_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/star-emblem.tres")
-const WATER_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/water-emblem.tres")
-const CROWN_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/crown-emblem.tres")
-const BRAZIERS_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/braziersoul.png")
-const EGG_CRACK_SPRITES: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg1.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg2.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg3.png")]
+const BLUE_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/blue_orb.tres")
+const GREEN_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/green_orb.tres")
+const RED_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/red_orb.tres")
+const YELLOW_ORB_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/yellow_orb.tres")
+const EARTH_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/earth-emblem.tres")
+const STAR_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/star-emblem.tres")
+const WATER_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/water-emblem.tres")
+const CROWN_EMBLEM_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/crown-emblem.tres")
+const BRAZIERS_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/braziersoul.png")
+const EGG_CRACK_SPRITES: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/dragonegg1.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/dragonegg2.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/dragonegg3.png")]
 const AP_SPRITE: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/collectible-ap.png")
 #endregion
 
-const EGG_CRACK_UNLIT: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg1-unlit.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg2-unlit.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg3-unlit.png")]
-const EGG_CRACK_NORMAL: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg1-normal.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg2-normal.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/dragonegg3-normal.png")]
+const EGG_CRACK_UNLIT: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/dragonegg1-unlit.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/dragonegg2-unlit.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/dragonegg3-unlit.png")]
+const EGG_CRACK_NORMAL: Array[Texture2D] = [preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/dragonegg1-normal.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/dragonegg2-normal.png"), preload("res://mods-unpacked/MayaXTG-Archipelago/assets/items/dragonegg3-normal.png")]
 
 const FONT_MONOGRAM: Font = preload("res://gg/fonts/monogram-extended.ttf")
 const FONT_MOONSCRIPT: Font = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/fonts/moonscript_with_digits_and_extra_height.ttf")
@@ -120,7 +120,7 @@ const DRAGON_ELEMENTS: Dictionary[int, GameGlobals.Element] = {
 }
 
 const EGG_CRACK_ITEM_ID:int = 8000
-const ASSET_DIR: String = "res://mods-unpacked/MayaXTG-Archipelago/assets/"
+const ITEM_ASSET_DIR: String = "res://mods-unpacked/MayaXTG-Archipelago/assets/items/"
 const ITEM_ASSETS: Dictionary[String, String] = {
 	"Braziers": "braziersoul",
 	"Rail Platforms": "gearsoul",
@@ -133,7 +133,10 @@ const ITEM_ASSETS: Dictionary[String, String] = {
 	"Ability: Self Infusion": "playersoul",
 	"Ability: Sleep": "sleepability",
 	"Ability: Roll": "rollball",
-	"Ability: Progressive Roll": "rollball"
+	"Ability: Progressive Roll": "rollball",
+	"Ability: Extended Bounds": "framesoul",
+	"Ability: Dizzy": "dizzyclock"
+	
 }
 
 var traps: TrapManager
@@ -252,7 +255,7 @@ func get_sprite_override(item_id: int) -> Texture2D:
 	# Fallbacks
 	var item_name: String = item_id_to_name_by_game["MONOMOON"][item_id]
 	if item_name in ITEM_ASSETS:
-		var base: String = ASSET_DIR + ITEM_ASSETS[item_name]
+		var base: String = ITEM_ASSET_DIR + ITEM_ASSETS[item_name]
 		if ResourceLoader.exists(base + ".png"):
 			return load(base + ".png")
 	ModLoaderLog.warning("Item ID '%d' wasn't found, falling back to AP sprite" % item_id, ArchipelagoMod.LOG_NAME)

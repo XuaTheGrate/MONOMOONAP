@@ -200,11 +200,62 @@ var number_puzzle_funcs: Dictionary[int, Callable] = {
 	0: randomize_number_puzzle_0,
 	1: randomize_number_puzzle_1,
 	2: randomize_number_puzzle_2,
+	
 	4: randomize_number_puzzle_4,
 	
 }
 
-
+func finalize_number_puzzles(node: Node2D, shrine_riddle_numbers_3: ShrineRiddleNumbers, shrine_riddle_numbers_4: ShrineRiddleNumbers, shrine_riddle_numbers_5: ShrineRiddleNumbers) -> void:
+	# Fixes the last puzzle
+	var shrine_riddle_numbers: ShrineRiddleNumbers = node.get_node("ShrineRiddleNumbersX4")
+	var moon_hints: Array[Node] = node.find_children("MoonHints*")
+	var moon_hint_slot_xs: Array[int] = [
+		-90,
+		-81,
+		-72,
+		-63,
+		
+		-18,
+		-9,
+		0,
+		
+		55,
+		64
+	]
+	var selected_digit_1: int = -1
+	var selected_digits_2: Array[int] = []
+	var selected_digit_3: int = -1
+	# First block has 1 hint for 4 slots
+	var moon_hint: Sprite2D = moon_hints[0]
+	var idx:int = rng.randi_range(0,3)
+	moon_hint.position.x =  moon_hint_slot_xs[idx]
+	selected_digit_1 = idx
+	
+	# Second block has 2 hints for 3 slots
+	var nidx:int = rng.randi_range(0,2)
+	var moon_hint_idx:int = 1
+	for i:int in range(3):
+		if i == nidx:
+			continue
+		moon_hint = moon_hints[moon_hint_idx]
+		moon_hint_idx += 1
+		moon_hint.position.x =  moon_hint_slot_xs[4 + i]
+		selected_digits_2.append(i)
+	
+	# Third block has 1 hints for 2 slots
+	moon_hint = moon_hints[3]
+	idx = rng.randi_range(0,1)
+	moon_hint.position.x =  moon_hint_slot_xs[7 + idx]
+	selected_digit_3 = idx
+	
+	var solution:Array[int] = []
+	solution.append(int(str(shrine_riddle_numbers_3.correct_value)[selected_digit_1]))
+	solution.append(int(str(shrine_riddle_numbers_4.correct_value)[selected_digits_2[0]]))
+	solution.append(int(str(shrine_riddle_numbers_4.correct_value)[selected_digits_2[1]]))
+	solution.append(int(str(shrine_riddle_numbers_5.correct_value)[selected_digit_3]))
+	
+	shrine_riddle_numbers.correct_value = solution[0] * 1000 + solution[1] * 100 + solution[2] * 10 + solution[3]
+	ModLoaderLog.debug("solution for number puzzle %d is %d" % [shrine_riddle_numbers.id, shrine_riddle_numbers.correct_value], ArchipelagoMod.LOG_NAME)
 
 func init_seed()->void:
 	rng.seed = hash("%s%s" % [ArchipelagoManager.instance.get_seed(), ArchipelagoMod.instance.player_id])

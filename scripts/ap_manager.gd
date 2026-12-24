@@ -649,6 +649,12 @@ func _apply_randomize_puzzles() -> void:
 			var shrine_riddle_numbers: ShrineRiddleNumbers = _get_shrine_riddle_child(puzzle_node)
 			var randomize_number_puzzle:Callable = puzzle_randomizer.number_puzzle_funcs[puzzle_id]
 			randomize_number_puzzle.call(puzzle_sprite, shrine_riddle_numbers)
+		puzzle_randomizer.finalize_number_puzzles(
+			number_puzzles[8], 
+			_get_shrine_riddle_child(number_puzzles[3]),
+			_get_shrine_riddle_child(number_puzzles[4]),
+			_get_shrine_riddle_child(number_puzzles[5])
+		)
 
 func _apply_tower_fix() -> void:
 	# Fix tower checkpoint broken by overwrites

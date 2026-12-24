@@ -417,7 +417,7 @@ func randomize_number_puzzle_2(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 	var y:int = 142 * (left_solution % 5)
 	imgs.blend_rect("left", Rect2i(x,y,150,142), left_rect.position)
 	imgs.apply()
-	shrine_riddle_numbers.correct_value = left_solution * 100
+	shrine_riddle_numbers.correct_value = left_solution * 100 + (shrine_riddle_numbers.correct_value % 100)
 	ModLoaderLog.debug("solution for number puzzle %d is %d" % [shrine_riddle_numbers.id, shrine_riddle_numbers.correct_value], ArchipelagoMod.LOG_NAME)
 	
 

@@ -7,7 +7,6 @@ const PLAYER_FACE: Texture2D = preload("res://gg/textures/game/player/face.png")
 const PLAYER_SHTIL: Texture2D = preload("res://gg/textures/game/player/shtil.png")
 const PLAYER_FOOT: Texture2D = preload("res://gg/textures/game/player/foot.png")
 
-
 const BLUES: Array[Color] = [
 	Color('1953bf'),
 	Color('3c83f3'),
@@ -30,6 +29,7 @@ func _ready() -> void:
 	rng = RandomNumberGenerator.new()
 
 func _shift_hsl(texture: Texture2D)->void:
+	## TODO: somehow get ORIGINAL image in case player is switching between two seeds
 	var img: Image = texture.get_image()
 	var blue_hue: float = BLUES[1].ok_hsl_h
 	var red_hue: float = REDS[1].ok_hsl_h

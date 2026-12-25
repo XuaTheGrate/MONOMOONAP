@@ -237,6 +237,7 @@ func randomize_number_puzzle_7(puzzle: Dictionary[String, Node2D]) -> void:
 	mid_dots.texture = ImageTexture.create_from_image(hint_texture.get_image())
 	mid_dots.region_enabled = false
 	mid_dots.position = mid_dots_frame.position
+	mid_dots.position.x -= 1
 	solution.append(number_2)
 	
 	var number_3:int = 7
@@ -249,6 +250,7 @@ func randomize_number_puzzle_7(puzzle: Dictionary[String, Node2D]) -> void:
 	right_dots.texture = ImageTexture.create_from_image(img)
 	right_dots.region_enabled = false
 	right_dots.position = right_dots_frame.position
+	right_dots.position.x -= 2
 	solution.append(number_3)
 		
 	shrine_riddle_numbers.correct_value = solution[0] * 100 + solution[1] * 10 + solution[2]

@@ -136,7 +136,11 @@ const ITEM_ASSETS: Dictionary[String, String] = {
 	"Ability: Progressive Roll": "rollball",
 	"Ability: Extended Bounds": "framesoul",
 	"Ability: Dizzy": "dizzyclock",
-	"Crystal Tiles": "crystalblocks"
+	"Crystal Tiles": "crystalblocks",
+	"Green Crystal Tiles": "greenblock",
+	"Blue Crystal Tiles": "blueblock",
+	"Yellow Crystal Tiles": "yellowblock"
+	
 }
 
 const CRYSTAL_LOCATION_ID: Dictionary[GameGlobals.AlternatingTilesColor, int] = {
@@ -920,6 +924,7 @@ func _process_item_queue() -> void:
 							GameSignals.magic_grid_solved.emit(GameGlobals.AlternatingTilesColor.GREEN)
 							GameSignals.magic_grid_solved.emit(GameGlobals.AlternatingTilesColor.BLUE)
 							GameSignals.magic_grid_solved.emit(GameGlobals.AlternatingTilesColor.YELLOW)
+					show_popup = true
 					
 				12:
 					_apply_dizzy_ability()

@@ -11,6 +11,7 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 
 **Fixes**:
 - Updated to match MONOMOON v1.0.43
+- Fixed logic in waterworks
 
 
 # MONOMOON v0.2.2

@@ -135,8 +135,14 @@ const ITEM_ASSETS: Dictionary[String, String] = {
 	"Ability: Roll": "rollball",
 	"Ability: Progressive Roll": "rollball",
 	"Ability: Extended Bounds": "framesoul",
-	"Ability: Dizzy": "dizzyclock"
-	
+	"Ability: Dizzy": "dizzyclock",
+	"Crystal Tiles": "crystalblocks"
+}
+
+const CRYSTAL_LOCATION_ID: Dictionary[GameGlobals.AlternatingTilesColor, int] = {
+	 GameGlobals.AlternatingTilesColor.GREEN: 8005,
+	 GameGlobals.AlternatingTilesColor.BLUE: 8006,
+	 GameGlobals.AlternatingTilesColor.YELLOW: 8007
 }
 
 var traps: TrapManager
@@ -766,6 +772,9 @@ func _on_outside_level_ready() -> void:
 	_setup_complete = true
 	ModLoaderLog.info("Modding world complete", ArchipelagoMod.LOG_NAME)
 
+func is_shuffle_mechanisms() -> bool:
+	return slot_data["shuffle_mechanisms"]
+	
 func is_checkpoint_sanity() -> bool:
 	return slot_data["checkpoint_sanity"]
 
@@ -899,6 +908,19 @@ func _process_item_queue() -> void:
 							return
 					else:
 						show_popup = true
+				10:
+					match item:
+						10007:
+							GameSignals.magic_grid_solved.emit(GameGlobals.AlternatingTilesColor.GREEN)
+						10008:
+							GameSignals.magic_grid_solved.emit(GameGlobals.AlternatingTilesColor.BLUE)
+						10009:
+							GameSignals.magic_grid_solved.emit(GameGlobals.AlternatingTilesColor.YELLOW)
+						10010:
+							GameSignals.magic_grid_solved.emit(GameGlobals.AlternatingTilesColor.GREEN)
+							GameSignals.magic_grid_solved.emit(GameGlobals.AlternatingTilesColor.BLUE)
+							GameSignals.magic_grid_solved.emit(GameGlobals.AlternatingTilesColor.YELLOW)
+					
 				12:
 					_apply_dizzy_ability()
 					show_popup = true

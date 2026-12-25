@@ -92,3 +92,9 @@ func _init() -> void:
 	
 	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/objects/thorn_tile.gd")
 	r.take_over_path("res://gg/scripts/game/objects/thorn_tile.gd")
+
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/objects/magic_grid.gd")
+	r.take_over_path("res://gg/scripts/game/objects/magic_grid.gd")
+
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/globals/game_signals.gd")
+	r.take_over_path("res://gg/scripts/game/globals/game_signals.gd")

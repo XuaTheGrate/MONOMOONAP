@@ -28,6 +28,7 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 
 **Additions**:
 - Added an option to include or exclude the vanilla spawn location when randomizing spawn points.
+- start_inventory_from_pool as an option
 
 **Fixes**:
 - Stall loading to saves menu until all game data packages have been loaded.

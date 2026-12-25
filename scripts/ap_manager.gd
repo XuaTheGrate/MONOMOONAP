@@ -143,6 +143,32 @@ const ITEM_ASSETS: Dictionary[String, String] = {
 	
 }
 
+const MECHANISMS:Dictionary = {
+	10000: "Pulleys",
+	10001: "Directional Blocks",
+	10002: "Bouncy Flowers",
+	10003: "Moon Crate",
+	10004: "Sliding Tiles",
+	10005: "Pull Down Platforms",
+	10006: "Progressive Acorns+Squirrels",
+	10007: "Green Crystal Tiles",
+	10008: "Blue Crystal Tiles",
+	10009: "Yellow Crystal Tiles",
+	10010: "Crystal Tiles",
+	10011: "Submarine",
+	10012: "Bubble Pumps",
+	10013: "Low Gravity Wands",
+	10014: "Repel Stones",
+	10015: "Spring Platforms",
+	10016: "Moonlight Platforms",
+	10017: "Rail Platforms",
+	10018: "Pipe Levers",
+	10019: "Swinging Hammers",
+	10020: "Mech",
+	
+		
+}
+
 const CRYSTAL_LOCATION_ID: Dictionary[GameGlobals.AlternatingTilesColor, int] = {
 	 GameGlobals.AlternatingTilesColor.GREEN: 8005,
 	 GameGlobals.AlternatingTilesColor.BLUE: 8006,
@@ -220,6 +246,7 @@ var _is_processing_item: bool = false
 
 signal abort_connection(reason: String)
 signal collectable_deleted(collectable: Collectable)
+signal mechanism_unlocked(item_name: String)
 
 ## Pass -1 to get the AP sprite without a warning
 func get_sprite_override(item_id: int) -> Texture2D:
@@ -524,6 +551,7 @@ var _mesh_book: MeshBook
 var _castle_power_device: CastlePowerDevice
 var _checkpoint_engineer_tower: Checkpoint
 var _engineer_tower: EngineerTower
+var _interactables: Array[Interactable] = []
 
 func disable_collected_npc_locations()-> void:
 	for location_id:int in _save.locations:
@@ -549,13 +577,61 @@ func _has_shrine_riddle_as_child(node:Node) -> bool:
 		return false
 	return is_instance_valid(_get_shrine_riddle_child(node))
 
+
+const NECESSARY_ITEM_FOR: Dictionary[String, String] = {
+	"MovablePlatformButton": "Rail Platforms",
+	"Lift": "Pulleys",
+	"LiftAP": "Pulleys",
+	"PullDownPlatform": "Pull Down Platforms",
+	"Acorn": "Progressive Acorns+Squirrels",
+	"Bubble": "Bubble Pumps",
+	"BubblePump": "Bubble Pumps",
+	"RecallDevice": "Submarine",
+	"DirectedPlatform": "Directional Blocks",
+	"SpringPlatform": "Spring Platforms",
+	"GravityZone": "Low Gravity Wands",
+	"MoonCrate": "Moon Crate",
+	"Valve": "Pipe Levers"
+}
+
+func _is_swamp_bubble(node: Node2D) -> bool:
+	if node is not Bubble:
+		return false
+	var sprite: Sprite2D = node.get_node('SpriteParent/Sprite')
+	return sprite.texture.resource_path == "res://gg/textures/game/npcs/swamp_doctor/bubble.png"
+
+func _hook_into_interactables() -> void:
+	#await get_tree().process_frame
+	for i:Interactable in _interactables:
+		if not is_instance_valid(i):
+			continue
+		var connected:Array = i.interacted.get_connections()
+		for c:Dictionary in connected:
+			var callable:Callable = c.get("callable")
+			var flags:int = c.get("flags")
+			i.interacted.disconnect(callable)
+			i.interacted.connect(func (moon: Moon) -> void:
+				var mechanism_name: String = i.owner.get_script().get_global_name()
+				if mechanism_name == "WorldButton" and i.owner.owner:
+					mechanism_name = i.owner.owner.get_script().get_global_name()
+				ModLoaderLog.debug("Potentially locked mechanism clicked (%s)" % [mechanism_name], ArchipelagoMod.LOG_NAME)
+
+				if not _is_swamp_bubble(i.owner) and mechanism_name in NECESSARY_ITEM_FOR:
+					if have_item(NECESSARY_ITEM_FOR[mechanism_name]):
+						callable.call(moon)
+				else:
+					callable.call(moon)
+					
+			, flags)
+			
+
 func _on_node_added(node: Node) -> void:
 	if node.name == "OutsideLevel":
 		# stuff that needs editing before the instantiated nodes call _ready()
 		disable_collected_npc_locations()
 		set_custom_spawn()
-
 		node.ready.connect(_on_outside_level_ready, CONNECT_ONE_SHOT)
+
 	if node.get_parent().name == "PuzzleMurals":
 		if _has_shrine_riddle_as_child(node):
 			_number_puzzles[_get_shrine_riddle_child(node).id] = node
@@ -631,6 +707,9 @@ func _on_node_added(node: Node) -> void:
 		node.name = "BEINGDELETED"
 		node.add_sibling.call_deferred(ap)
 		node.queue_free()
+	
+	if node is Interactable:
+		_interactables.append(node)
 
 func _apply_dizzy_ability() -> void:
 	var dizzy_unlocked: bool = _save.items.get(12000, 0) > 0
@@ -773,6 +852,8 @@ func _on_outside_level_ready() -> void:
 	# If player switches save file, try and keep ap save in sync
 	_sync_with_save()
 	
+	_hook_into_interactables()
+	
 	_setup_complete = true
 	ModLoaderLog.info("Modding world complete", ArchipelagoMod.LOG_NAME)
 
@@ -913,6 +994,8 @@ func _process_item_queue() -> void:
 					else:
 						show_popup = true
 				10:
+					if item in MECHANISMS:
+						mechanism_unlocked.emit(MECHANISMS[item])
 					match item:
 						10007:
 							GameSignals.magic_grid_solved.emit(GameGlobals.AlternatingTilesColor.GREEN)
@@ -1155,6 +1238,7 @@ func reset() -> void:
 	_cached_golden_quill_count = 0
 	_cached_items.clear()
 	_item_queue.clear()
+	_interactables.clear()
 
 func _process(_delta: float) -> void:
 	if GameGlobals.loading_state < GameSignals.LoadingState.LOADING_COMPLETE: return

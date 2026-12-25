@@ -397,7 +397,7 @@ func _on_packet_connected(packet: APWSClasses.Connected) -> void:
 	if not get_tree().node_added.is_connected(_on_node_added):
 		get_tree().node_added.connect(_on_node_added)
 	_setup_complete = false
-	number_puzzles.clear()
+	_number_puzzles.clear()
 	
 	_save = ArchipelagoSave.load_from_disk(_seed, packet.slot)
 	slot_data = packet.slot_data
@@ -508,7 +508,8 @@ func disable_location_if_dragon(location_id:int)->void:
 		dragon.animation_player.play(&"after_moon")
 		dragon.interact_area.set_not_interactable()
 
-var number_puzzles: Dictionary[int, Node2D] = {}
+var _number_puzzles: Dictionary[int, Node2D] = {}
+var _number_puzzle_7: Dictionary[String, Node2D] = {}
 var _mesh_book: MeshBook
 var _castle_power_device: CastlePowerDevice
 var _checkpoint_engineer_tower: Checkpoint
@@ -545,8 +546,18 @@ func _on_node_added(node: Node) -> void:
 		set_custom_spawn()
 
 		node.ready.connect(_on_outside_level_ready, CONNECT_ONE_SHOT)
-	if node.get_parent().name == "PuzzleMurals" and _has_shrine_riddle_as_child(node):
-		number_puzzles[_get_shrine_riddle_child(node).id] = node
+	if node.get_parent().name == "PuzzleMurals":
+		if _has_shrine_riddle_as_child(node):
+			_number_puzzles[_get_shrine_riddle_child(node).id] = node
+		elif node.name == "PuzzleMuralDotsLeft":
+			_number_puzzle_7["left"] = node
+		elif node.name == "PuzzleMuralDotsMid":
+			_number_puzzle_7["mid"] = node
+		elif node.name == "PuzzleMuralDotsRight":
+			_number_puzzle_7["right"] = node
+		elif node.name == "ShrineRiddleNumbersX2":
+			_number_puzzle_7["numbers"] = node
+		
 	if node is MeshBook:
 		_mesh_book = node
 	if node is CastlePowerDevice:
@@ -644,16 +655,17 @@ func _apply_randomize_puzzles() -> void:
 		puzzle_randomizer.randomize_power_switch(_mesh_book, _castle_power_device)
 		puzzle_randomizer.randomize_diamond_wall(_mesh_book)
 		for puzzle_id:int in puzzle_randomizer.number_puzzle_funcs:
-			var puzzle_node: Node2D = number_puzzles[puzzle_id]
+			var puzzle_node: Node2D = _number_puzzles[puzzle_id]
 			var puzzle_sprite: Sprite2D = puzzle_node.get_node("RiddleSprite")
 			var shrine_riddle_numbers: ShrineRiddleNumbers = _get_shrine_riddle_child(puzzle_node)
 			var randomize_number_puzzle:Callable = puzzle_randomizer.number_puzzle_funcs[puzzle_id]
 			randomize_number_puzzle.call(puzzle_sprite, shrine_riddle_numbers)
+		puzzle_randomizer.randomize_number_puzzle_7(_number_puzzle_7)
 		puzzle_randomizer.finalize_number_puzzles(
-			number_puzzles[8], 
-			_get_shrine_riddle_child(number_puzzles[3]),
-			_get_shrine_riddle_child(number_puzzles[4]),
-			_get_shrine_riddle_child(number_puzzles[5])
+			_number_puzzles[8], 
+			_get_shrine_riddle_child(_number_puzzles[3]),
+			_get_shrine_riddle_child(_number_puzzles[4]),
+			_get_shrine_riddle_child(_number_puzzles[5])
 		)
 
 func _apply_tower_fix() -> void:
@@ -1018,7 +1030,7 @@ func try_show_popup_for_location(location_id: int) -> void:
 		# If it's a local item, a popup will be created when receiving that item from the server
 		return
 	
-	var info: ArchipelagoManager.ItemDisplayInfo = ArchipelagoMod.instance.manager.get_item_info_at(location_id)
+	var info: ArchipelagoManager.ItemDisplayInfo = get_item_info_at(location_id)
 	show_popup_for_item(info)
 
 ## NOTE: to handle moonscript_only option

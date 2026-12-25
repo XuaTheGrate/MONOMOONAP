@@ -27,6 +27,7 @@ const PUZZLE_4_XORS: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelag
 const PUZZLE_4_XORS_UNLIT: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/xor-unlit.png")
 const PUZZLE_4_XORS_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/xor-normal.png")
 
+const PUZZLE_7_HINT: Texture2D = preload("res://gg/textures/ui/items/book/illustrations/riddles-hint-completed-lit.png")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	rng = RandomNumberGenerator.new()
@@ -204,6 +205,54 @@ var number_puzzle_funcs: Dictionary[int, Callable] = {
 	4: randomize_number_puzzle_4,
 	
 }
+
+var puzzle_7_hints:Array[Array] = [
+	[3,4,11,12,14,15],
+	[1,4,5]
+]
+
+func randomize_number_puzzle_7(puzzle: Dictionary[String, Node2D]) -> void:
+	var shrine_riddle_numbers: ShrineRiddleNumbers = puzzle["numbers"]
+	var left_dots: Sprite2D = puzzle["left"].get_node("RiddleSprite/RiddleDotsHint")
+	var mid_dots: Sprite2D = puzzle["mid"].get_node("RiddleDotsHint2")
+	var mid_dots_frame: Sprite2D = puzzle["mid"].get_node("RiddleSprite")
+	var right_dots: Sprite2D = puzzle["right"].get_node("RiddleDotsHint3")
+	var right_dots_frame: Sprite2D = puzzle["mid"].get_node("RiddleSprite")
+	
+	var solution:Array[int] = []
+	
+	var number_1:int = 0
+	while number_1 == 0:
+		number_1 = rng.randi_range(0,9)
+	var hint_texture:Texture2D = load("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/adj_hint_%d.png" % number_1)
+	left_dots.texture = ImageTexture.create_from_image(hint_texture.get_image())
+	left_dots.region_enabled = false
+	left_dots.position = Vector2.ZERO
+	solution.append(number_1)
+	
+	var number_2:int = 9
+	while number_2 == 9 or number_2 == number_1:
+		number_2 = rng.randi_range(0,9)
+	hint_texture = load("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/adj_hint_%d.png" % number_2)
+	mid_dots.texture = ImageTexture.create_from_image(hint_texture.get_image())
+	mid_dots.region_enabled = false
+	mid_dots.position = mid_dots_frame.position
+	solution.append(number_2)
+	
+	var number_3:int = 7
+	while number_3 == 7 or number_3 == number_1 or number_3 == number_2:
+		number_3 = rng.randi_range(0,9)
+	hint_texture = load("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/adj_hint_%d.png" % number_3)
+	var img:Image = hint_texture.get_image()
+	img.fill_rect(Rect2i(60, 0, 60, 120), Color.TRANSPARENT)
+	img.fill_rect(Rect2i(0, 60, 120, 60), Color.TRANSPARENT)
+	right_dots.texture = ImageTexture.create_from_image(img)
+	right_dots.region_enabled = false
+	right_dots.position = right_dots_frame.position
+	solution.append(number_3)
+		
+	shrine_riddle_numbers.correct_value = solution[0] * 100 + solution[1] * 10 + solution[2]
+	ModLoaderLog.debug("solution for number puzzle %d is %d" % [shrine_riddle_numbers.id, shrine_riddle_numbers.correct_value], ArchipelagoMod.LOG_NAME)
 
 func finalize_number_puzzles(node: Node2D, shrine_riddle_numbers_3: ShrineRiddleNumbers, shrine_riddle_numbers_4: ShrineRiddleNumbers, shrine_riddle_numbers_5: ShrineRiddleNumbers) -> void:
 	# Fixes the last puzzle

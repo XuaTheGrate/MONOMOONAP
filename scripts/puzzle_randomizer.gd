@@ -485,11 +485,13 @@ func randomize_number_puzzle_4(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 	imgs.add("xor", PUZZLE_4_XORS.get_image(), PUZZLE_4_XORS_UNLIT.get_image(), PUZZLE_4_XORS_NORMAL.get_image())
 	imgs.fill_rect(Rect2i(puzzle_pos, puzzle_size), Color.TRANSPARENT)
 	var solution:Array[int] = []
+	var digits:Array[int] = [0,1,2,3,4,5,6,7,8,9]
+	digits.shuffle()
+	
 	for i:int in range(3):
-		var n_1:int = rng.randi_range(0,9)
-		var n_2:int = n_1
-		while n_1 == n_2:
-			n_1 = rng.randi_range(0,9)
+		var n_1:int = digits.pop_back()
+		var n_2:int = digits.pop_back()
+
 		solution.append(n_2)
 		var digit_x: int = puzzle_pos.x + digit_x_offset[i]
 		imgs.blend_rect("xor", Rect2i(digit_size * n_1, 0, digit_size, digit_size), Vector2i(digit_x, puzzle_pos.y))
@@ -497,7 +499,6 @@ func randomize_number_puzzle_4(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 			var t:int = n_2
 			n_2 = n_1
 			n_1 = t
-		
 		var x:int = n_1 * digit_size
 		var y:int = (n_2+1) * digit_size
 		imgs.blend_rect("xor", Rect2i(x, y, digit_size, digit_size), Vector2i(digit_x, puzzle_pos.y + puzzle_size.y - digit_size))

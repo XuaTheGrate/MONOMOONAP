@@ -300,10 +300,10 @@ func finalize_number_puzzles(node: Node2D, shrine_riddle_numbers_3: ShrineRiddle
 	selected_digit_3 = idx
 	
 	var solution:Array[int] = []
-	solution.append(int(str(shrine_riddle_numbers_3.correct_value)[selected_digit_1]))
-	solution.append(int(str(shrine_riddle_numbers_4.correct_value)[selected_digits_2[0]]))
-	solution.append(int(str(shrine_riddle_numbers_4.correct_value)[selected_digits_2[1]]))
-	solution.append(int(str(shrine_riddle_numbers_5.correct_value)[selected_digit_3]))
+	solution.append(int(str(shrine_riddle_numbers_3.correct_value).pad_zeros(4)[selected_digit_1]))
+	solution.append(int(str(shrine_riddle_numbers_4.correct_value).pad_zeros(3)[selected_digits_2[0]]))
+	solution.append(int(str(shrine_riddle_numbers_4.correct_value).pad_zeros(3)[selected_digits_2[1]]))
+	solution.append(int(str(shrine_riddle_numbers_5.correct_value).pad_zeros(2)[selected_digit_3]))
 	
 	shrine_riddle_numbers.correct_value = solution[0] * 1000 + solution[1] * 100 + solution[2] * 10 + solution[3]
 	ModLoaderLog.debug("solution for number puzzle %d is %d" % [shrine_riddle_numbers.id, shrine_riddle_numbers.correct_value], ArchipelagoMod.LOG_NAME)

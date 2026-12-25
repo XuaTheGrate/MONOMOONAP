@@ -1021,6 +1021,16 @@ func check_location_with_popup(location_id: int) -> void:
 	var is_new: bool = not has_checked_location(location_id)
 	ArchipelagoMod.instance.ap_location_collected.emit(location_id)
 	if is_new:
+		## TODO: fuse this logic with the received item queue instead of separately
+		# defer item item send popup if busy
+		while not GameGlobals.player.enable_input \
+			or not GameGlobals.inventory.allow_to_open \
+			or GameGlobals.inventory.wants_to_show \
+			or GameGlobals.player.is_picking_up_item \
+			or GameGlobals.inventory.visible \
+			or GameGlobals.showing_pause_menu \
+			or GameGlobals.player.is_looking_up:
+				await get_tree().process_frame
 		try_show_popup_for_location(location_id)
 
 func try_show_popup_for_location(location_id: int) -> void:
@@ -1130,6 +1140,8 @@ func _process(_delta: float) -> void:
 	if not GameGlobals.player.is_on_floor(): return
 	if GameGlobals.moon.is_held_but_not_forced: return
 	if GameGlobals.inventory.visible: return
+	if GameGlobals.player.is_looking_up: return
+	if not GameGlobals.player.is_alive: return
 	await _process_item_queue()
 	_is_processing_item = false
 

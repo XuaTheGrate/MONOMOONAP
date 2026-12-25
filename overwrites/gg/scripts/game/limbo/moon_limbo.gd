@@ -6,9 +6,12 @@ func _entered_limbo() -> void :
 	ModLoaderLog.debug("Detected entering Moon Limbo", ArchipelagoMod.LOG_NAME)
 	if GameState.DoorType.KING_MARKER not in GameState.open_doors and _was_in_limbo:
 		ModLoaderLog.debug("Detected Moon Fixed", ArchipelagoMod.LOG_NAME)
-		ArchipelagoMod.instance.manager.ap_goal_reached.emit(ArchipelagoManager.Goal.FIX_MOON)
+		ArchipelagoManager.instance.ap_goal_reached.emit(ArchipelagoManager.Goal.FIX_MOON)
 
 func _on_reached_ghost() -> void:
+	GameGlobals.player.enable_input = false
+	GameGlobals.inventory.allow_to_open = false
+	
 	# This is the "Fix Moon Reward" location, don't send if the goal is Fix Moon
 	if not ArchipelagoManager.instance.is_goal_fix_moon():
 		ArchipelagoManager.instance.check_location_with_popup(7003)

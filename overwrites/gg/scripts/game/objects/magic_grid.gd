@@ -8,8 +8,8 @@ func _mark_solved() -> void :
 	is_solved = true
 	_start_active_loop_if_first()
 	GG.safe_disconnect(GameSignals.debug_skip, _on_debug_skip)
-	
-	ArchipelagoManager.instance.check_location_with_popup(ArchipelagoManager.CRYSTAL_LOCATION_ID[color])
+	if ArchipelagoManager.instance.is_shuffle_mechanisms():
+		ArchipelagoManager.instance.check_location_with_popup(ArchipelagoManager.CRYSTAL_LOCATION_ID[color])
 
 const COLOR_NAMES: Dictionary[GameGlobals.AlternatingTilesColor, String] = {
 	GameGlobals.AlternatingTilesColor.GREEN: 'Green',
@@ -43,8 +43,10 @@ func _ready() -> void :
 	_register_in_map()
 # </vanilla>
 	
-	#if color in GameState.active_colors:
-	if ArchipelagoManager.instance.has_checked_location(ArchipelagoManager.CRYSTAL_LOCATION_ID[color]):
+	
+	if (color in GameState.active_colors and not ArchipelagoManager.instance.is_shuffle_mechanisms()) \
+		or ArchipelagoManager.instance.has_checked_location(ArchipelagoManager.CRYSTAL_LOCATION_ID[color]):
+	
 		# <vanilla>
 		is_solved = true
 

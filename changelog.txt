@@ -5,6 +5,7 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 **Fixes**:
 - Updated to match MONOMOON v1.0.44
 - Logic fixes
+- Fixed item sent popup causing softlocks
 
 # MONOMOON v0.2.3
 

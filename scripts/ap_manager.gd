@@ -524,6 +524,7 @@ var _mesh_book: MeshBook
 var _castle_power_device: CastlePowerDevice
 var _checkpoint_engineer_tower: Checkpoint
 var _engineer_tower: EngineerTower
+var _interactables: Array[Interactable] = []
 
 func disable_collected_npc_locations()-> void:
 	for location_id:int in _save.locations:
@@ -549,13 +550,53 @@ func _has_shrine_riddle_as_child(node:Node) -> bool:
 		return false
 	return is_instance_valid(_get_shrine_riddle_child(node))
 
+
+const NECESSARY_ITEM_FOR: Dictionary[String, String] = {
+	"MovablePlatformButton": "Rail Platforms",
+	"Left": "Pulleys", # TODO: prevent them from deploying on button press
+	"PullDownPlatform": "Pull Down Platforms",
+	"Acorn": "Progressive Acorns+Squirrels",
+	"Bubble": "Bubble Pumps", # TODO: despawn bubble instead (& leave cauldron alone)
+	"BubblePump": "Bubble Pumps",
+	"RecallDevice": "Submarine",
+	"DirectedPlatform": "Directional Blocks",
+	"SpringPlatform": "Spring Platforms",
+	"GravityZone": "Low Gravity Wands",
+	"MoonCrate": "Moon Crate",
+	"Valve": "Pipe Levers"
+}
+
+func _hook_into_interactables() -> void:
+	await get_tree().process_frame
+	for i:Interactable in _interactables:
+		if not is_instance_valid(i):
+			continue
+		var connected:Array = i.interacted.get_connections()
+		for c:Dictionary in connected:
+			var callable:Callable = c.get("callable")
+			var flags:int = c.get("flags")
+			i.interacted.disconnect(callable)
+			i.interacted.connect(func (moon: Moon) -> void:
+				var mechanism_name: String = i.owner.get_script().get_global_name()
+				if mechanism_name == "WorldButton" and i.owner.owner:
+					mechanism_name = i.owner.owner.get_script().get_global_name()
+				print('MOON: %s' % i.owner.owner.get_script().get_global_name())
+				if mechanism_name in NECESSARY_ITEM_FOR:
+					if have_item(NECESSARY_ITEM_FOR[mechanism_name]):
+						callable.call(moon)
+				else:
+					callable.call(moon)
+					
+			, flags)
+			
+
 func _on_node_added(node: Node) -> void:
 	if node.name == "OutsideLevel":
 		# stuff that needs editing before the instantiated nodes call _ready()
 		disable_collected_npc_locations()
 		set_custom_spawn()
-
 		node.ready.connect(_on_outside_level_ready, CONNECT_ONE_SHOT)
+
 	if node.get_parent().name == "PuzzleMurals":
 		if _has_shrine_riddle_as_child(node):
 			_number_puzzles[_get_shrine_riddle_child(node).id] = node
@@ -631,6 +672,9 @@ func _on_node_added(node: Node) -> void:
 		node.name = "BEINGDELETED"
 		node.add_sibling.call_deferred(ap)
 		node.queue_free()
+	
+	if node is Interactable:
+		_interactables.append(node)
 
 func _apply_dizzy_ability() -> void:
 	var dizzy_unlocked: bool = _save.items.get(12000, 0) > 0
@@ -772,6 +816,8 @@ func _on_outside_level_ready() -> void:
 	
 	# If player switches save file, try and keep ap save in sync
 	_sync_with_save()
+	
+	_hook_into_interactables()
 	
 	_setup_complete = true
 	ModLoaderLog.info("Modding world complete", ArchipelagoMod.LOG_NAME)
@@ -1155,6 +1201,7 @@ func reset() -> void:
 	_cached_golden_quill_count = 0
 	_cached_items.clear()
 	_item_queue.clear()
+	_interactables.clear()
 
 func _process(_delta: float) -> void:
 	if GameGlobals.loading_state < GameSignals.LoadingState.LOADING_COMPLETE: return

@@ -5,6 +5,14 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 **Additions**:
 - New custom item sprites (by DragonSlayr15001)
 
+# MONOMOON v0.2.3
+
+**This update is backwards compatible with versions 0.2.x, but it is recommended to update if possible.**
+
+**Fixes**:
+- Updated to match MONOMOON v1.0.43
+
+
 # MONOMOON v0.2.2
 
 **This update is backwards compatible with versions 0.2.x, but it is recommended to update if possible.**

@@ -2,8 +2,16 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 
 # MONOMOON v?.?.?
 
+**Features**:
+- randomize player palette as an option
+
 **Additions**:
 - New custom item sprites (by DragonSlayr15001)
+- New randomized number puzzle
+
+**Fixes**:
+- Fixes to puzzle randomization
+- Fixed item sent popup causing softlocks
 
 # MONOMOON v0.2.3
 
@@ -46,9 +54,6 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 - Fixed thorns igniting on their own from a distance.
 - Fixed DeathLink killing the player in cutscenes or start limbo.
 - Fixed book cover emblems not playing their animation when received.
-
-**Features**:
-- randomize player palette as an option
 
 # MONOMOON v0.2.1-hotfix2
 

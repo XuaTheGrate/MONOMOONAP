@@ -139,7 +139,8 @@ const ITEM_ASSETS: Dictionary[String, String] = {
 	"Crystal Tiles": "crystalblocks",
 	"Green Crystal Tiles": "greenblock",
 	"Blue Crystal Tiles": "blueblock",
-	"Yellow Crystal Tiles": "yellowblock"
+	"Yellow Crystal Tiles": "yellowblock",
+	"Repel Stones": "sunstone-open"
 	
 }
 

@@ -6,6 +6,7 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 - Updated to match MONOMOON v1.0.44
 - Logic fixes
 - Fixed item sent popup causing softlocks
+- Fixed no abilities in game when shuffle_abilities is off
 
 # MONOMOON v0.2.3
 

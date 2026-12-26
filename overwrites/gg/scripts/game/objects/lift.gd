@@ -15,6 +15,7 @@ func _on_mechanism_unlocked(item_name: String) -> void:
 		moving_platform.visible = true
 		moving_platform.collision_layer = 1
 		modulate = Color.WHITE
+		ArchipelagoManager.instance.mechanism_unlocked.disconnect(_on_mechanism_unlocked)
 	
 func set_active() -> void :
 	super()

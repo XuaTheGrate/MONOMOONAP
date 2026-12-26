@@ -3,7 +3,9 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 # MONOMOON v?.?.?
 
 **Features**:
-- randomize player palette as an option
+- Randomize player palette as an option
+- Shuffle Mechanisms option. Gates various ingame systems behind items.
+- In-game item tracker
 
 **Additions**:
 - New custom item sprites (by DragonSlayr15001)

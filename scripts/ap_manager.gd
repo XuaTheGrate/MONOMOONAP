@@ -600,7 +600,8 @@ const NECESSARY_ITEM_FOR: Dictionary[String, String] = {
 	"GravityZone": "Low Gravity Wands",
 	"MoonCrate": "Moon Crate",
 	"Valve": "Pipe Levers",
-	"SlidingTile": "Sliding Tiles"
+	"SlidingTile": "Sliding Tiles",
+	"MechRespawnHandle": "Mech"
 }
 
 func _is_swamp_bubble(node: Node2D) -> bool:

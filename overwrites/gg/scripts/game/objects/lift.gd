@@ -4,10 +4,9 @@ extends "res://gg/scripts/game/objects/lift.gd"
 
 func _ready() -> void:
 	super()
-	ArchipelagoManager.instance.mechanism_unlocked.connect(_on_mechanism_unlocked)
 	if not ArchipelagoManager.instance.have_item("Pulleys"):
+		ArchipelagoManager.instance.mechanism_unlocked.connect(_on_mechanism_unlocked)
 		#TODO: give the pulley the chosen "locked" appearance
-		pass
 
 func _on_mechanism_unlocked(item_name: String) -> void:
 	if item_name == "Pulleys":

@@ -4,7 +4,7 @@ extends "res://gg/scripts/game/objects/lift.gd"
 
 func _ready() -> void:
 	super()
-	if not ArchipelagoManager.instance.have_item("Pulleys"):
+	if ArchipelagoManager.instance.is_shuffle_mechanisms() and not ArchipelagoManager.instance.have_item("Pulleys"):
 		ArchipelagoManager.instance.mechanism_unlocked.connect(_on_mechanism_unlocked)
 		#TODO: give the pulley the chosen "locked" appearance
 
@@ -18,7 +18,7 @@ func _on_mechanism_unlocked(item_name: String) -> void:
 	
 func set_active() -> void :
 	super()
-	if not ArchipelagoManager.instance.have_item("Pulleys"):
+	if ArchipelagoManager.instance.is_shuffle_mechanisms() and not ArchipelagoManager.instance.have_item("Pulleys"):
 		moving_platform.process_mode = PROCESS_MODE_DISABLED
 		moving_platform.visible = false
 		moving_platform.collision_layer = 0

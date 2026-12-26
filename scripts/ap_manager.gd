@@ -140,7 +140,11 @@ const ITEM_ASSETS: Dictionary[String, String] = {
 	"Green Crystal Tiles": "greenblock",
 	"Blue Crystal Tiles": "blueblock",
 	"Yellow Crystal Tiles": "yellowblock",
-	"Repel Stones": "sunstone-open"
+	"Repel Stones": "sunstone-open",
+	"Swinging Hammers": "hammersoul",
+	"Moon Crate": "cratesoul",
+	"Directional Blocks": "iceblocksoul",
+	"Spring Platforms": "springsoul"
 	
 }
 
@@ -554,6 +558,7 @@ var _checkpoint_engineer_tower: Checkpoint
 var _engineer_tower: EngineerTower
 var _interactables: Array[Interactable] = []
 var _sliding_platform_tiles: TileMapLayer
+var _swinging_hammers: Array[SwingingPlatform] = []
 
 func disable_collected_npc_locations()-> void:
 	for location_id:int in _save.locations:
@@ -605,6 +610,9 @@ func _is_swamp_bubble(node: Node2D) -> bool:
 	return sprite.texture.resource_path == "res://gg/textures/game/npcs/swamp_doctor/bubble.png"
 
 func _hook_into_interactables() -> void:
+	if not ArchipelagoManager.instance.is_shuffle_mechanisms():
+		return
+
 	while _sliding_platform_tiles.get_children().is_empty():
 		await get_tree().process_frame
 	for tile:SlidingTile in _sliding_platform_tiles.get_children():
@@ -732,8 +740,10 @@ func _on_node_added(node: Node) -> void:
 		_interactables.append(node)
 	if node is TileMapLayer and node.name == "SlidingPlatformTiles":
 		_sliding_platform_tiles = node
+	if node is SwingingPlatform:
+		_swinging_hammers.append(node)
 		
-
+# TODO: check shuffle_abilities 
 func _apply_dizzy_ability() -> void:
 	var dizzy_unlocked: bool = _save.items.get(12000, 0) > 0
 	GameGlobals.player.can_be_dizzy = dizzy_unlocked
@@ -858,6 +868,15 @@ func _sync_with_save() -> void:
 		ModLoaderLog.warning("Attempt to fix discrepency: missing Egg Crack", ArchipelagoMod.LOG_NAME)
 		_save.items[8000] = GameState.idols.size()
 
+func _disable_swinging_hammers() -> void:
+	if not is_shuffle_mechanisms():
+		return 
+	if have_item("Swinging Hammers"):
+		return
+	for s:SwingingPlatform in _swinging_hammers:
+		s.speed_factor = 0
+		
+
 func _apply_randomize_palette() -> void:
 	palette_randomizer.reset_all()
 	if slot_data.get("randomize_player_palette", false):
@@ -873,9 +892,9 @@ func _on_outside_level_ready() -> void:
 	_apply_randomize_palette()
 	
 	# If player switches save file, try and keep ap save in sync
-	_sync_with_save()
-	
+	_sync_with_save()	
 	_hook_into_interactables()
+	_disable_swinging_hammers()
 	
 	_setup_complete = true
 	ModLoaderLog.info("Modding world complete", ArchipelagoMod.LOG_NAME)
@@ -1030,6 +1049,9 @@ func _process_item_queue() -> void:
 							GameSignals.magic_grid_solved.emit(GameGlobals.AlternatingTilesColor.GREEN)
 							GameSignals.magic_grid_solved.emit(GameGlobals.AlternatingTilesColor.BLUE)
 							GameSignals.magic_grid_solved.emit(GameGlobals.AlternatingTilesColor.YELLOW)
+						10019:
+							for s:SwingingPlatform in _swinging_hammers:
+								s.speed_factor = 1.3
 					show_popup = true
 					
 				12:
@@ -1262,6 +1284,7 @@ func reset() -> void:
 	_cached_items.clear()
 	_item_queue.clear()
 	_interactables.clear()
+	_swinging_hammers.clear()
 
 func _process(_delta: float) -> void:
 	if GameGlobals.loading_state < GameSignals.LoadingState.LOADING_COMPLETE: return

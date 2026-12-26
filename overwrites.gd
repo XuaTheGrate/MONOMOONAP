@@ -119,3 +119,6 @@ func _init() -> void:
 
 	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/player/alternating_blocks_mech.gd")
 	r.take_over_path("res://gg/scripts/game/player/alternating_blocks_mech.gd")
+
+	r = preload("res://mods-unpacked/MayaXTG-Archipelago/overwrites/gg/scripts/game/ui/illustrations/chest_repel_stone_page.gd")
+	r.take_over_path("res://gg/scripts/game/ui/illustrations/chest_repel_stone_page.gd")

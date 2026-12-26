@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://klutjjygnh4j"]
+
+[ext_resource type="Shader" uid="uid://yhlqd262cvkd" path="res://gg/shaders/dither.gdshader" id="1_motdi"]
+[ext_resource type="Texture2D" uid="uid://x3wx4mdxv0mh" path="res://gg/textures/game/light/ditter/bayer8.png" id="2_wvcm7"]
+[ext_resource type="Texture2D" uid="uid://dfus2q2gfsnlx" path="res://gg/textures/ui/items/book/cover-inside-unlit.png" id="3_sobuk"]
+[ext_resource type="Texture2D" uid="uid://cgw8a6ygigb5d" path="res://gg/textures/ui/items/book/cover-inside.png" id="4_m8wjk"]
+[ext_resource type="Texture2D" uid="uid://dunajil4sxsml" path="res://mods-unpacked/MayaXTG-Archipelago/assets/ap_marker.png" id="5_a2ls5"]
+[ext_resource type="FontFile" uid="uid://ch0gr85ca4q23" path="res://gg/fonts/monogram-extended.ttf" id="6_88ujv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1lyym"]
+shader = ExtResource("1_motdi")
+shader_parameter/unlit_texture = ExtResource("3_sobuk")
+shader_parameter/u_dither_tex = ExtResource("2_wvcm7")
+shader_parameter/flip_normal_x = false
+shader_parameter/flip_normal_y = false
+shader_parameter/invert = false
+shader_parameter/u_bit_depth = 32
+shader_parameter/u_contrast = 1.0
+shader_parameter/u_offset = 0.0
+shader_parameter/light_color_amount = 0.2
+shader_parameter/light_value_amount = 1.0
+shader_parameter/ignore_modulate_color = false
+shader_parameter/override_modulate_color = Color(1, 1, 1, 1)
+shader_parameter/modulate_alpha_is_unlit_color = true
+shader_parameter/dither_with_texture_alpha = false
+shader_parameter/hide_around_moon = false
+shader_parameter/only_show_around_moon = false
+shader_parameter/hidden_alpha = 0.3
+shader_parameter/weak_hidden_alpha = 0.95
+shader_parameter/hide_around_player = false
+shader_parameter/hidden_player_alpha = 0.9
+shader_parameter/show_lit_when_eyes_lit = false
+
+[node name="CoverFrontInside" type="Node2D" unique_id=1588330870]
+rotation = 1.5707964
+metadata/_edit_lock_ = true
+
+[node name="CoverInside" type="Sprite2D" parent="." unique_id=71560966]
+light_mask = 32
+visibility_layer = 32
+material = SubResource("ShaderMaterial_1lyym")
+position = Vector2(0, 235)
+rotation = -1.5707964
+texture = ExtResource("4_m8wjk")
+centered = false
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Dizzy" type="Sprite2D" parent="CoverInside" unique_id=868058158]
+position = Vector2(26, 21.00001)
+texture = ExtResource("5_a2ls5")
+
+[node name="Label" type="Label" parent="CoverInside/Dizzy" unique_id=476568437]
+offset_left = 6.0
+offset_top = -7.0
+offset_right = 36.0
+offset_bottom = 6.0
+theme_override_fonts/font = ExtResource("6_88ujv")
+text = "Dizzy"
+
+[node name="Sleep" type="Sprite2D" parent="CoverInside" unique_id=1134720430]
+position = Vector2(26, 32.000008)
+texture = ExtResource("5_a2ls5")
+
+[node name="Label" type="Label" parent="CoverInside/Sleep" unique_id=2124555094]
+offset_left = 6.0
+offset_top = -7.0
+offset_right = 36.0
+offset_bottom = 6.0
+theme_override_fonts/font = ExtResource("6_88ujv")
+text = "Sleep"
+
+[node name="Roll" type="Sprite2D" parent="CoverInside" unique_id=1732015490]
+position = Vector2(26, 43.000008)
+texture = ExtResource("5_a2ls5")
+
+[node name="Label" type="Label" parent="CoverInside/Roll" unique_id=1239112609]
+offset_left = 6.0
+offset_top = -7.0
+offset_right = 36.0
+offset_bottom = 6.0
+theme_override_fonts/font = ExtResource("6_88ujv")
+text = "Roll"
+
+[node name="SelfInfusion" type="Sprite2D" parent="CoverInside" unique_id=823416303]
+position = Vector2(26, 54.00001)
+texture = ExtResource("5_a2ls5")
+
+[node name="Label" type="Label" parent="CoverInside/SelfInfusion" unique_id=888237159]
+offset_left = 6.0
+offset_top = -7.0
+offset_right = 36.0
+offset_bottom = 6.0
+theme_override_fonts/font = ExtResource("6_88ujv")
+text = "Self Infusion"
+
+[node name="ExtendedBounds" type="Sprite2D" parent="CoverInside" unique_id=139286592]
+position = Vector2(26, 65.000015)
+texture = ExtResource("5_a2ls5")
+
+[node name="Label" type="Label" parent="CoverInside/ExtendedBounds" unique_id=602358223]
+offset_left = 6.0
+offset_top = -7.0
+offset_right = 36.0
+offset_bottom = 6.0
+theme_override_fonts/font = ExtResource("6_88ujv")
+text = "Extended Bounds"

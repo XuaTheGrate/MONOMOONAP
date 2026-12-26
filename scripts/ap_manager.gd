@@ -659,6 +659,18 @@ func _on_node_added(node: Node) -> void:
 	if node is EngineerTower:
 		_engineer_tower = node
 	
+	if node.name == &"CoverFrontInside" and node.get_parent() is MeshBook:
+		var parent: MeshBook = node.get_parent()
+		var new: Node2D = load("res://mods-unpacked/MayaXTG-Archipelago/scenes/book_cover_item_tracker.tscn").instantiate()
+		node.name = "CoverFrontInside_"
+		new.name = "CoverFrontInside"
+		
+		node.queue_free()
+		parent.add_child.call_deferred(new)
+		new.ready.connect(func() -> void:
+			parent.move_child(new, 1)
+		)
+	
 	if node is Collectable and node is not CollectableAP:
 		var location: int
 		if node is CollectableTrophy:

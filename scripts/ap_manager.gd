@@ -746,30 +746,45 @@ func _on_node_added(node: Node) -> void:
 		
 # TODO: check shuffle_abilities 
 func _apply_dizzy_ability() -> void:
-	var dizzy_unlocked: bool = _save.items.get(12000, 0) > 0
+	if not is_shuffle_abilities():
+		return
+	var dizzy_unlocked: bool = have_item("Ability: Dizzy")
 	GameGlobals.player.can_be_dizzy = dizzy_unlocked
 	GameGlobals.player.dizzy_duration = 9999 if dizzy_unlocked else 0
 
 func has_unlocked_offscreen_moon() -> bool:
-	# Or is it Soul Bond?
+	if not is_shuffle_abilities():
+		return true
 	return have_item('Ability: Extended Bounds')
 
 func has_unlocked_frame_locking() -> bool:
+	if not is_shuffle_abilities():
+		return true
 	return have_item('Ability: Frame Locking')
 
 func has_unlocked_sleep() -> bool:
+	if not is_shuffle_abilities():
+		return true
 	return have_item('Ability: Sleep')
 
 func has_unlocked_roll() -> bool:
+	if not is_shuffle_abilities():
+		return true
 	return have_items('Ability: Progressive Roll', 1) or have_item('Ability: Roll')
 
 func has_unlocked_roll_bonk() -> bool:
+	if not is_shuffle_abilities():
+		return true
 	return have_items('Ability: Progressive Roll', 2) or have_item('Ability: Roll')
 
 func has_unlocked_roll_smash() -> bool:
+	if not is_shuffle_abilities():
+		return true
 	return have_items('Ability: Progressive Roll', 3) or have_item('Ability: Roll')
 
 func has_unlocked_eye_infusion() -> bool:
+	if not is_shuffle_abilities():
+		return true
 	return have_item('Ability: Self Infusion')
 
 func _apply_randomize_puzzles() -> void:
@@ -899,6 +914,9 @@ func _on_outside_level_ready() -> void:
 	
 	_setup_complete = true
 	ModLoaderLog.info("Modding world complete", ArchipelagoMod.LOG_NAME)
+
+func is_shuffle_abilities() -> bool:
+	return slot_data["shuffle_abilities"]
 
 func is_shuffle_mechanisms() -> bool:
 	return slot_data["shuffle_mechanisms"]
@@ -1165,6 +1183,7 @@ func have_moon_pieces(at_least: int) -> bool:
 func have_item(ap_item_name:String) -> bool:
 	var item_id: int = item_name_to_id_by_game["MONOMOON"][ap_item_name]
 	return item_id in _save.items
+
 ## Works for items stored in _save.items
 func have_items(ap_item_name:String, at_least: int) -> bool:
 	var item_id: int = item_name_to_id_by_game["MONOMOON"][ap_item_name]

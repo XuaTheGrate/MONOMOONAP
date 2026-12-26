@@ -552,6 +552,7 @@ var _castle_power_device: CastlePowerDevice
 var _checkpoint_engineer_tower: Checkpoint
 var _engineer_tower: EngineerTower
 var _interactables: Array[Interactable] = []
+var _sliding_platform_tiles: TileMapLayer
 
 func disable_collected_npc_locations()-> void:
 	for location_id:int in _save.locations:
@@ -591,7 +592,8 @@ const NECESSARY_ITEM_FOR: Dictionary[String, String] = {
 	"SpringPlatform": "Spring Platforms",
 	"GravityZone": "Low Gravity Wands",
 	"MoonCrate": "Moon Crate",
-	"Valve": "Pipe Levers"
+	"Valve": "Pipe Levers",
+	"SlidingTile": "Sliding Tiles"
 }
 
 func _is_swamp_bubble(node: Node2D) -> bool:
@@ -601,7 +603,11 @@ func _is_swamp_bubble(node: Node2D) -> bool:
 	return sprite.texture.resource_path == "res://gg/textures/game/npcs/swamp_doctor/bubble.png"
 
 func _hook_into_interactables() -> void:
-	#await get_tree().process_frame
+	while _sliding_platform_tiles.get_children().is_empty():
+		await get_tree().process_frame
+	for tile:SlidingTile in _sliding_platform_tiles.get_children():
+		_interactables.append(tile.get_node("InteractArea"))
+	
 	for i:Interactable in _interactables:
 		if not is_instance_valid(i):
 			continue
@@ -710,6 +716,9 @@ func _on_node_added(node: Node) -> void:
 	
 	if node is Interactable:
 		_interactables.append(node)
+	if node is TileMapLayer and node.name == "SlidingPlatformTiles":
+		_sliding_platform_tiles = node
+		
 
 func _apply_dizzy_ability() -> void:
 	var dizzy_unlocked: bool = _save.items.get(12000, 0) > 0

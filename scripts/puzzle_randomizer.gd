@@ -23,6 +23,11 @@ const PUZZLE_2_LEFT: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelag
 const PUZZLE_2_LEFT_UNLIT: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/intersect-puzzle-unlit.png")
 const PUZZLE_2_LEFT_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/intersect-puzzle-normal.png")
 
+const PUZZLE_3_BOX: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/shrine-box-hint.png")
+const PUZZLE_3_BOX_UNLIT: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/shrine-box-hint-unlit.png")
+const PUZZLE_3_BOX_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/shrine-box-hint-normal.png")
+
+
 const PUZZLE_4_XORS: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/xor.png")
 const PUZZLE_4_XORS_UNLIT: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/xor-unlit.png")
 const PUZZLE_4_XORS_NORMAL: Texture2D = preload("res://mods-unpacked/MayaXTG-Archipelago/assets/puzzles/xor-normal.png")
@@ -201,7 +206,7 @@ var number_puzzle_funcs: Dictionary[int, Callable] = {
 	0: randomize_number_puzzle_0,
 	1: randomize_number_puzzle_1,
 	2: randomize_number_puzzle_2,
-	
+	3: randomize_number_puzzle_3,
 	4: randomize_number_puzzle_4,
 	
 }
@@ -470,6 +475,41 @@ func randomize_number_puzzle_2(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 	imgs.apply()
 	shrine_riddle_numbers.correct_value = left_solution * 100 + (shrine_riddle_numbers.correct_value % 100)
 	ModLoaderLog.debug("solution for number puzzle %d is %d" % [shrine_riddle_numbers.id, shrine_riddle_numbers.correct_value], ArchipelagoMod.LOG_NAME)
+	
+
+func randomize_number_puzzle_3(puzzle_sprite: Sprite2D, shrine_riddle_numbers: ShrineRiddleNumbers) -> void:
+	var imgs:ImageGroup = ImageGroup.new(puzzle_sprite)
+	imgs.add("box", PUZZLE_3_BOX.get_image(), PUZZLE_3_BOX_UNLIT.get_image(), PUZZLE_3_BOX_NORMAL.get_image())
+	var digits:Array[int] = [1,2,3,4,5,6,7,9]
+	digits.shuffle()
+	imgs.fill_rect(puzzle_sprite.region_rect, Color.TRANSPARENT)
+	var solution:Array[int] = []
+	for i:int in range(4):
+		var num:int = digits.pop_back()
+		solution.append(num)
+		
+		var to_x:int = int(puzzle_sprite.region_rect.position.x)
+		var to_y:int = int(puzzle_sprite.region_rect.position.y)
+		var from_x:int = 0
+		var from_y:int = 0
+		if num == 9:
+			from_x = 64 * 3
+			from_y = 64
+		elif num <= 4:
+			from_x = (num-1) * 64
+			from_y = 0
+		else:
+			from_x = (num-5) * 64
+			from_y = 64
+		var to_xs:Array[int] = [0,68,134,200]
+		to_x += to_xs[i]
+
+		imgs.blend_rect("box", Rect2i(from_x, from_y, 64, 64), Vector2i(to_x, to_y))
+
+	imgs.apply()
+	shrine_riddle_numbers.correct_value = solution[0] * 1000 + solution[1] * 100 + solution[2] * 10  + solution[3]
+	ModLoaderLog.debug("solution for number puzzle %d is %d" % [shrine_riddle_numbers.id, shrine_riddle_numbers.correct_value], ArchipelagoMod.LOG_NAME)
+	
 	
 
 func randomize_number_puzzle_4(puzzle_sprite: Sprite2D, shrine_riddle_numbers: ShrineRiddleNumbers) -> void:

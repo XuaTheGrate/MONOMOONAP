@@ -9,12 +9,13 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 
 **Additions**:
 - New custom item sprites (by DragonSlayr15001)
-- New randomized number puzzle
+- New randomized number puzzles
 
 **Fixes**:
 - Fixes to puzzle randomization
 - Fixed item sent popup causing softlocks
 - Fixed no abilities in game when shuffle_abilities is off
+- Logic tweaks
 
 # MONOMOON v0.2.3
 

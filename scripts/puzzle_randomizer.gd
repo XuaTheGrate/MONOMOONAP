@@ -209,6 +209,10 @@ var number_puzzle_funcs: Dictionary[int, Callable] = {
 	3: randomize_number_puzzle_3,
 	4: randomize_number_puzzle_4,
 	
+	6: randomize_number_puzzle_6,
+	# 7 handled uniquely
+	
+	# 9 handled uniquely
 }
 
 var puzzle_7_hints:Array[Array] = [
@@ -546,4 +550,186 @@ func randomize_number_puzzle_4(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 	imgs.apply()
 	shrine_riddle_numbers.correct_value = solution[0] * 100 + solution[1] * 10 + solution[2]
 	ModLoaderLog.debug("solution for number puzzle %d is %d" % [shrine_riddle_numbers.id, shrine_riddle_numbers.correct_value], ArchipelagoMod.LOG_NAME)
+	
+func randomize_number_puzzle_6(puzzle_sprite: Sprite2D, shrine_riddle_numbers: ShrineRiddleNumbers) -> void:
+	var imgs:ImageGroup = ImageGroup.new(puzzle_sprite)
+	var puzzle_pos:Vector2i = puzzle_sprite.region_rect.position
+	imgs.extract("\\", Rect2i(puzzle_pos.x + 103, puzzle_pos.y + 15, 50, 50))
+	imgs.extract("/", Rect2i(puzzle_pos.x + 103, puzzle_pos.y + 65, 50, 50))
+	
+	imgs.extract("-", Rect2i(puzzle_pos.x + 103, puzzle_pos.y + 10, 54, 10))
+	imgs.extract("|", Rect2i(puzzle_pos.x + 49, puzzle_pos.y + 10, 9, 55))
+	
+	var digit_data: Array[int] = [
+		0b00000100000000100011,
+		0b00000010000010001000,
+		0b11000100000000101000,
+		0b00000100010000100001,
+		0b00010001000001010011,
+		0b00100110000100100010,
+		0b11010001011001010000,
+		0b00001101100001100100,
+		0b11100100100100100110,
+		0b00100000011001000011
+	]
+	
+	var digits_with_a_horiz_at_top:Array[int] = []
+	var digits_with_a_horiz_at_mid:Array[int] = []
+	var digits_with_a_horiz_at_bot:Array[int] = []
+	for i:int in range(10):
+		if (0b11000000000000000000 & digit_data[i]) > 0:
+			digits_with_a_horiz_at_top.append(i)
+		if (0b00000000011000000000 & digit_data[i]) > 0:
+			digits_with_a_horiz_at_mid.append(i)
+		if (0b00000000000000000011 & digit_data[i]) > 0:
+			digits_with_a_horiz_at_bot.append(i)
+	
+	var solution_ok:bool = false
+	var top:int
+	var bot:int
+	var mid:int
+	var grid:int
+	while not solution_ok:
+		solution_ok = true
+		var tops:Array[int] = digits_with_a_horiz_at_top.slice(0)
+		var mids:Array[int] = digits_with_a_horiz_at_mid.slice(0)
+		var bots:Array[int] = digits_with_a_horiz_at_bot.slice(0)
+		
+		top = tops.pick_random()
+		mids.erase(top)
+		bots.erase(top)
+		mid = mids.pick_random()
+		bots.erase(mid)
+		bot = bots.pick_random()
+		
+		grid = digit_data[top] | digit_data[mid] | digit_data[bot]
+		# validate grid
+		for i:int in digits_with_a_horiz_at_top:
+			if i == top:
+				continue
+			var same_hint: bool = (digit_data[i] & 0b11000000000000000000) == (digit_data[top] & 0b11000000000000000000)
+			if digit_data[i] & grid == digit_data[i] and same_hint:
+				solution_ok = false
+				break
+		for i:int in digits_with_a_horiz_at_mid:
+			if i == mid:
+				continue
+			var same_hint: bool = (digit_data[i] & 0b00000000011000000000) == (digit_data[mid] & 0b00000000011000000000)
+			if digit_data[i] & grid == digit_data[i] and same_hint:
+				solution_ok = false
+				break
+		for i:int in digits_with_a_horiz_at_bot:
+			if i == bot:
+				continue
+			var same_hint: bool = (digit_data[i] & 0b00000000000000000011) == (digit_data[bot] & 0b00000000000000000011)
+			if digit_data[i] & grid == digit_data[i] and same_hint:
+				solution_ok = false
+				break
+	
+	# Generate the moon hints
+	var parent: Node2D = puzzle_sprite.get_parent()
+	var vanilla_moon_hints: Array[Node] = parent.find_children("MoonHints*")
+	var example: Sprite2D = vanilla_moon_hints[0]
+	var x_pos: Array[int] = [
+		vanilla_moon_hints[1].position.x,
+		vanilla_moon_hints[2].position.x,
+		vanilla_moon_hints[0].position.x
+	]
+	
+	var matrix: Array[Array] = []
+	matrix.append([0,0,0])
+	matrix.append([0,0,0])
+	matrix.append([0,0,0])
+	
+	if (digit_data[top] & 0b10000000000000000000) == 0b10000000000000000000:
+		#top left
+		matrix[0][0] = 1
+	if (digit_data[top] & 0b11000000000000000000) == 0b11000000000000000000:
+		#top mid
+		matrix[1][0] = 1
+	if (digit_data[top] & 0b01000000000000000000) == 0b01000000000000000000:
+		#top right
+		matrix[2][0] = 1
+
+	if (digit_data[mid] & 0b00000000010000000000) == 0b00000000010000000000:
+		#centre left
+		matrix[0][1] = 1
+	if (digit_data[mid] & 0b00000000011000000000) == 0b00000000011000000000:
+		#centre mid
+		matrix[1][1] = 1
+	if (digit_data[mid] & 0b00000000001000000000) == 0b00000000001000000000:
+		#centre right
+		matrix[2][1] = 1
+
+	if (digit_data[bot] & 0b00000000000000000010) == 0b00000000000000000010:
+		#bot left
+		matrix[0][2] = 1
+	if (digit_data[bot] & 0b00000000000000000011) == 0b00000000000000000011:
+		#bot mid
+		matrix[1][2] = 1
+	if (digit_data[bot] & 0b00000000000000000001) == 0b00000000000000000001:
+		#bot right
+		matrix[2][2] = 1
+		
+	for i:int in range(3):
+		for j:int in range(3):
+			if matrix[j][i] == 0:
+				continue
+			var copy:Sprite2D = example.duplicate()
+			copy.position.x = x_pos[j]
+			copy.position.y = vanilla_moon_hints[0].position.y + 50 * i
+			parent.add_child(copy)
+
+	for node:Node in vanilla_moon_hints.slice(0, 5):
+		node.queue_free()
+
+	## NOTE: wtf am I doing?
+	imgs.fill_rect(Rect2i(puzzle_pos.x + 49, puzzle_pos.y + 10, 108, 110), Color.TRANSPARENT)
+	if (grid & 0b10000000000000000000) > 0:
+		imgs.blend("-", Vector2i(puzzle_pos.x + 49, puzzle_pos.y + 10))
+	if (grid & 0b01000000000000000000) > 0:
+		imgs.blend("-", Vector2i(puzzle_pos.x + 103, puzzle_pos.y + 10))
+	if (grid & 0b00100000000000000000) > 0:
+		imgs.blend("|", Vector2i(puzzle_pos.x + 49, puzzle_pos.y + 10))
+	if (grid & 0b00010000000000000000) > 0:
+		imgs.blend("\\", Vector2i(puzzle_pos.x + 53, puzzle_pos.y + 15))
+	if (grid & 0b00001000000000000000) > 0:
+		imgs.blend("/", Vector2i(puzzle_pos.x + 53, puzzle_pos.y + 15))
+	if (grid & 0b00000100000000000000) > 0:
+		imgs.blend("|", Vector2i(puzzle_pos.x + 99, puzzle_pos.y + 10))
+	if (grid & 0b00000010000000000000) > 0:
+		imgs.blend("\\", Vector2i(puzzle_pos.x + 103, puzzle_pos.y + 15))
+	if (grid & 0b00000001000000000000) > 0:
+		imgs.blend("/", Vector2i(puzzle_pos.x + 103, puzzle_pos.y + 15))
+	if (grid & 0b00000000100000000000) > 0:
+		imgs.blend("|", Vector2i(puzzle_pos.x + 149, puzzle_pos.y + 10))
+	if (grid & 0b00000000010000000000) > 0:
+		imgs.blend("-", Vector2i(puzzle_pos.x + 49, puzzle_pos.y + 60))
+	if (grid & 0b00000000001000000000) > 0:
+		imgs.blend("-", Vector2i(puzzle_pos.x + 103, puzzle_pos.y + 60))
+	if (grid & 0b00000000000100000000) > 0:
+		imgs.blend("|", Vector2i(puzzle_pos.x + 49, puzzle_pos.y + 65))
+	if (grid & 0b00000000000010000000) > 0:
+		imgs.blend("\\", Vector2i(puzzle_pos.x + 53, puzzle_pos.y + 65))
+	if (grid & 0b00000000000001000000) > 0:
+		imgs.blend("/", Vector2i(puzzle_pos.x + 53, puzzle_pos.y + 65))
+	if (grid & 0b00000000000000100000) > 0:
+		imgs.blend("|", Vector2i(puzzle_pos.x + 99, puzzle_pos.y + 65))
+	if (grid & 0b00000000000000010000) > 0:
+		imgs.blend("\\", Vector2i(puzzle_pos.x + 103, puzzle_pos.y + 65))
+	if (grid & 0b00000000000000001000) > 0:
+		imgs.blend("/", Vector2i(puzzle_pos.x + 103, puzzle_pos.y + 65))
+	if (grid & 0b00000000000000000100) > 0:
+		imgs.blend("|", Vector2i(puzzle_pos.x + 149, puzzle_pos.y + 65))
+	if (grid & 0b00000000000000000010) > 0:
+		imgs.blend("-", Vector2i(puzzle_pos.x + 49, puzzle_pos.y + 110))
+	if (grid & 0b00000000000000000001) > 0:
+		imgs.blend("-", Vector2i(puzzle_pos.x + 103, puzzle_pos.y + 110))
+	
+		
+	imgs.apply()
+	shrine_riddle_numbers.correct_value = bot * 100 + top * 10 + mid
+	ModLoaderLog.debug("solution for number puzzle %d is %d" % [shrine_riddle_numbers.id, shrine_riddle_numbers.correct_value], ArchipelagoMod.LOG_NAME)
+	
+	
 	

@@ -9,7 +9,7 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 
 **Additions**:
 - New custom item sprites (by DragonSlayr15001)
-- New randomized number puzzles
+- New randomized number puzzles (special thanks to Zygan)
 
 **Fixes**:
 - Fixes to puzzle randomization

@@ -743,8 +743,7 @@ func _on_node_added(node: Node) -> void:
 		_sliding_platform_tiles = node
 	if node is SwingingPlatform:
 		_swinging_hammers.append(node)
-		
-# TODO: check shuffle_abilities 
+
 func _apply_dizzy_ability() -> void:
 	if not is_shuffle_abilities():
 		return

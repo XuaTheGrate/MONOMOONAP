@@ -184,6 +184,8 @@ var traps: TrapManager
 var puzzle_randomizer: PuzzleRandomizer
 var palette_randomizer: PaletteRandomizer
 var warnings: Warnings
+var room_update_timer: Timer
+var player_coords_timer: Timer
 
 signal ap_goal_reached(goal: String)
 
@@ -362,6 +364,7 @@ func _ready() -> void:
 	GameSignals.player_drowned.connect(_on_player_died)
 	GameSignals.player_killed_by_curse.connect(_on_player_died)
 	GameSignals.player_entered_dead_zone.connect(func(p:MovementController,_a:Area2D)->void:_on_player_died(p))
+	GameSignals.entered_new_room.connect(_on_entered_new_room)
 	ap_goal_reached.connect(_on_ap_goal_reached)
 	# moving process priority so we can stop roll on the same frame as it starts
 	process_physics_priority = 100
@@ -380,6 +383,20 @@ func _ready() -> void:
 	# set up warp to start
 	GameSignals.add_user_signal("warp_to_start")
 	GameSignals.connect("warp_to_start", _on_warp_to_start)
+	
+	# Datastorage timers
+	if not is_instance_valid(room_update_timer):
+		room_update_timer = Timer.new()
+		room_update_timer.autostart = false
+		room_update_timer.one_shot = true
+		add_child(room_update_timer)
+		room_update_timer.timeout.connect(_on_room_update_timer)
+	if not is_instance_valid(player_coords_timer):
+		player_coords_timer = Timer.new()
+		player_coords_timer.wait_time = 5.0
+		add_child(player_coords_timer)
+		player_coords_timer.timeout.connect(_on_player_coords_timer)
+		
 
 func _is_in_start_limbo() -> bool:
 	return GameGlobals.room_index.y == 20\
@@ -506,6 +523,35 @@ func _on_packet_bounced(packet: APWSClasses.Bounced) -> void:
 		_skip_deathlink = true
 		ArchipelagoMod.instance.ws._last_deathlink = packet.data['time']
 		GameSignals.player_crushed.emit(GameGlobals.player)
+
+func _on_entered_new_room(_room_index: Vector2i) -> void:
+	room_update_timer.start(2)
+
+func _on_room_update_timer() -> void:
+	if not GameGlobals.room_index:
+		return
+	
+	var room_index: Vector2i = GameGlobals.room_index
+	var key: String = "monomoon_%d_%s" % [ArchipelagoMod.instance.player_id, ArchipelagoMod.instance.ws.slot]
+	var values: Dictionary[String, int] = {
+		"room_x": room_index.x,
+		"room_y": room_index.y
+	}
+
+	ArchipelagoMod.instance.ws.datastorage_set(key, values)
+
+func _on_player_coords_timer() -> void:
+	if not GameGlobals.player:
+		return
+	
+	var pos: Vector2i = GameGlobals.player.global_position
+	var key: String = "monomoon_%d_%s" % [ArchipelagoMod.instance.player_id, ArchipelagoMod.instance.ws.slot]
+	var values: Dictionary[String, int] = {
+		"player_x": pos.x,
+		"player_y": pos.y
+	}
+
+	ArchipelagoMod.instance.ws.datastorage_set(key, values)
 
 # this could probably be done directly in the websocket but I'd have to track
 # skipping death link there instead, can't be bothered lamo

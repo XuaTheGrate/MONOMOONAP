@@ -45,7 +45,6 @@ var password: String
 var deathlink_enabled: bool = false
 var deathlink_time: float = 0.0
 var _last_deathlink: float = 0.0
-
 var seed_name: String = ""
 
 var _socket: WebSocketPeer = WebSocketPeer.new()
@@ -255,6 +254,8 @@ func _process(_delta: float) -> void:
 			if err != OK:
 				ModLoaderLog.error("Failed to send death link (errno %d)" % err, ArchipelagoMod.LOG_NAME)
 		
+		
+		
 	elif state == WebSocketPeer.STATE_CLOSING:
 		#ModLoaderLog.debug("Socket state closing", ArchipelagoMod.LOG_NAME)
 		pass
@@ -359,6 +360,19 @@ func _store_cache_datapackage(game: String, data: Dictionary) -> void:
 	f.store_string(JSON.stringify(data))
 	f.close()
 	ModLoaderLog.debug("Saved datapackage for game '%s'" % game, ArchipelagoMod.LOG_NAME)
+
+func datastorage_set(key: String, values: Dictionary) -> void:
+	var packet: APWSClasses.Set = APWSClasses.Set.new()
+	packet.default = {}
+	packet.want_reply = false
+	packet.key = key
+	packet.operations.append({
+		"operation": "update",
+		"value": values
+	})
+	var err: Error = _socket.send_text(JSON.stringify([packet.to_json()]))
+	if err != OK:
+		ModLoaderLog.error("Failed to send datastorage update request (errno %d)" % err, ArchipelagoMod.LOG_NAME)
 
 func _send_get_datapackage(slot_info: Dictionary[int, APWSClasses.NetworkSlot]) -> void:
 	var package: APWSClasses.DataPackage = APWSClasses.DataPackage.new({"data":{"games":{}}})

@@ -307,6 +307,16 @@ class GetDataPackage extends RefCounted:
 	func to_json() -> Dictionary:
 		return {"cmd":"GetDataPackage","games":games}
 
+## Used to write data to the server's data storage, that data can then be shared across worlds or just saved for later.
+class Set extends RefCounted:
+	var key: String # The key to manipulate. Can never start with "_read".
+	var default: Variant # The default value to use in case the key has no value on the server.
+	var want_reply:bool # If true, the server will send a SetReply response back to the client.
+	var operations:Array[Dictionary] # Operations to apply to the value, multiple operations can be present and they will be executed in order of appearance.
+
+	func to_json() -> Dictionary:
+		return {"cmd":"Set","key":key,"default":default,"want_reply":want_reply,"operations":operations}
+	
 ## Sent to clients to provide what is known as a 'data package' which contains information to enable a client to most easily communicate with the Archipelago server.
 ## Contents include things like location id to name mappings, among others
 class DataPackage extends RefCounted:

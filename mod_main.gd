@@ -3,7 +3,7 @@ extends Node
 
 const MOD_DIR: String = "MayaXTG-Archipelago"
 const LOG_NAME: String = "MayaXTG-Archipelago:Main"
-const VERSION: String = "0.2.2"
+const VERSION: String = "0.2.4"
 
 const GAME_VERSION: String = "1.0.44"
 
@@ -28,13 +28,6 @@ static var instance: ArchipelagoMod
 
 var ws: ArchipelagoWS
 var manager: ArchipelagoManager
-var ancient_to_id: Dictionary[GameGlobals.AncientType, int] = {
-	GameGlobals.AncientType.OWL: 6000,
-	GameGlobals.AncientType.RABBIT: 6001,
-	GameGlobals.AncientType.FISH: 6002,
-	GameGlobals.AncientType.WOLF: 6003
-}
-var ancient_sprite_overrides: Dictionary[GameGlobals.AncientType, Texture2D] = {}
 
 var player_id: int:
 	get: return ws._player_id

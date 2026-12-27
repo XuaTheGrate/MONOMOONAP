@@ -144,8 +144,10 @@ const ITEM_ASSETS: Dictionary[String, String] = {
 	"Swinging Hammers": "hammersoul",
 	"Moon Crate": "cratesoul",
 	"Directional Blocks": "iceblocksoul",
-	"Spring Platforms": "springsoul"
+	"Spring Platforms": "springsoul",
 	
+	"Porcupines": "porcupinesoul",
+	"Worms": "wormsoul"
 }
 
 const MECHANISMS:Dictionary = {

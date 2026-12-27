@@ -28,6 +28,7 @@ func _on_ap_item_received(item: APWSClasses.NetworkItem) -> void:
 func update_count() -> void:
 	if _count >= 1:
 		self_modulate = MODULATE_OBTAINED
+		material.set_shader_parameter("enabled", false)
 	match _count:
 		1: texture = roll_sprite_default
 		2: texture = roll_sprite_bonk

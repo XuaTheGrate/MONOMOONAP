@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cgw8a6ygigb5d" path="res://gg/textures/ui/items/book/cover-inside.png" id="4_0nlnd"]
 [ext_resource type="Texture2D" uid="uid://iby1ds7dja2w" path="res://mods-unpacked/MayaXTG-Archipelago/assets/items/dizzyclock.png" id="5_2xpfs"]
 [ext_resource type="Script" uid="uid://c4kbeickx5hg2" path="res://mods-unpacked/MayaXTG-Archipelago/scripts/tracker/cover_inside.gd" id="5_dmuqe"]
+[ext_resource type="Shader" uid="uid://g1sy7daiye82" path="res://mods-unpacked/MayaXTG-Archipelago/assets/shaders/grayscale.gdshader" id="6_8w474"]
 [ext_resource type="Script" uid="uid://cjet8odkopq0b" path="res://mods-unpacked/MayaXTG-Archipelago/scripts/tracker/item_tracker_tooltip_area.gd" id="6_mr653"]
 [ext_resource type="Texture2D" uid="uid://bo7ku5g11jpnx" path="res://mods-unpacked/MayaXTG-Archipelago/assets/items/sleepability.png" id="6_oqvx0"]
 [ext_resource type="Texture2D" uid="uid://cc60n6tf4gq7b" path="res://mods-unpacked/MayaXTG-Archipelago/assets/items/rollball.png" id="7_x20bk"]
@@ -42,6 +43,8 @@
 [ext_resource type="FontFile" uid="uid://d3pfxf00xvoct" path="res://gg/fonts/moonscript.ttf" id="31_2x4so"]
 [ext_resource type="Texture2D" uid="uid://jurygptcj18b" path="res://mods-unpacked/MayaXTG-Archipelago/assets/items/dragonegg2.png" id="31_o7i26"]
 [ext_resource type="Texture2D" uid="uid://blnammvd5nk5g" path="res://mods-unpacked/MayaXTG-Archipelago/assets/items/dragonegg3.png" id="32_e8mc4"]
+[ext_resource type="Texture2D" uid="uid://dx0uogvkbegw3" path="res://mods-unpacked/MayaXTG-Archipelago/assets/items/porcupinesoul.png" id="33_0qigi"]
+[ext_resource type="Texture2D" uid="uid://h8kxop4d6u1e" path="res://mods-unpacked/MayaXTG-Archipelago/assets/items/wormsoul.png" id="36_1vl00"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1lyym"]
 shader = ExtResource("1_xtpl5")
@@ -67,20 +70,225 @@ shader_parameter/hide_around_player = false
 shader_parameter/hidden_player_alpha = 0.9
 shader_parameter/show_lit_when_eyes_lit = false
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ae40p"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2x4so"]
 size = Vector2(32, 32)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8w474"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k2gev"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ghkrj"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vmb57"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7flj7"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wwobp"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1a6hp"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uqvu7"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_40dmn"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j4t65"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tuskt"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8u0nh"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cvmfr"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e8mc4"]
 size = Vector2(19, 13)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lr5ut"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wdmy6"]
 size = Vector2(14, 16)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dgl6y"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dmuqe"]
 size = Vector2(15, 16)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5n72x"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flcto"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kf2el"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7aumr"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ke1ku"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rt656"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_68r76"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_44lgh"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tn1k1"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4wfnd"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vf7vm"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nlmuo"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_po5ic"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_21aum"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rn87p"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oku3x"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ac67n"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3l1fc"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sh4fh"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b46ev"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hgmiq"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3n3u5"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3p4yb"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5an00"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mmiw1"]
 size = Vector2(30, 30)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wux0t"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mmiw1"]
 atlas = ExtResource("29_jh234")
@@ -89,29 +297,64 @@ region = Rect2(18, 0, 18, 18)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gaxn4"]
 size = Vector2(16, 17)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_arfvs"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_gaxn4"]
 atlas = ExtResource("29_jh234")
 region = Rect2(89, 0, 18, 18)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0hlp6"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3boa8"]
 atlas = ExtResource("29_jh234")
 region = Rect2(72, 0, 18, 18)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lqj51"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_b0kd6"]
 atlas = ExtResource("29_jh234")
 region = Rect2(54, 0, 18, 18)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sprs1"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nh118"]
 atlas = ExtResource("29_jh234")
 region = Rect2(108, 0, 18, 18)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eimoq"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_o7i26"]
 atlas = ExtResource("29_jh234")
 region = Rect2(126, 0, 18, 18)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w3662"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_e8mc4"]
 atlas = ExtResource("29_jh234")
 region = Rect2(36, 0, 18, 18)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ml865"]
+shader = ExtResource("6_8w474")
+shader_parameter/weighted = false
+shader_parameter/enabled = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wdmy6"]
 atlas = ExtResource("29_jh234")
@@ -135,40 +378,46 @@ metadata/_edit_lock_ = true
 
 [node name="Dizzy" type="Sprite2D" parent="CoverInside" unique_id=1732750862]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+z_index = 1
+material = SubResource("ShaderMaterial_ae40p")
 position = Vector2(38, 33.00001)
 texture = ExtResource("5_2xpfs")
 script = ExtResource("6_mr653")
 name_default = "Ability: Dizzy"
 name_moonscript = "ABILITYDIZZY"
 item_id = 12000
+option_visibility = "shuffle_abilities"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Dizzy" unique_id=692597253]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Dizzy/Area2D" unique_id=702946862]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="Sleep" type="Sprite2D" parent="CoverInside" unique_id=1439770537]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_8w474")
 position = Vector2(72, 33.000008)
 texture = ExtResource("6_oqvx0")
 script = ExtResource("6_mr653")
 name_default = "Ability: Sleep"
 name_moonscript = "ABILITYSLEEP"
 item_id = 12001
+option_visibility = "shuffle_abilities"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Sleep" unique_id=1467102777]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Sleep/Area2D" unique_id=1216898104]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="ProgressiveRoll" type="Sprite2D" parent="CoverInside" unique_id=1705162798]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_k2gev")
 position = Vector2(106, 33.00001)
 texture = ExtResource("7_x20bk")
 script = ExtResource("9_mmiw1")
@@ -178,170 +427,191 @@ roll_sprite_smash = ExtResource("15_wg1mk")
 name_default = "ERROR"
 name_moonscript = "ERROR"
 item_id = 12002
+option_visibility = "shuffle_abilities"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/ProgressiveRoll" unique_id=1192105242]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/ProgressiveRoll/Area2D" unique_id=1200661397]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="SelfInfusion" type="Sprite2D" parent="CoverInside" unique_id=1944562014]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
-position = Vector2(140, 33.00001)
+material = SubResource("ShaderMaterial_ghkrj")
+position = Vector2(136, 33.00001)
 texture = ExtResource("9_kggsl")
 script = ExtResource("6_mr653")
 name_default = "Ability: Self Infusion"
 name_moonscript = "ABILTIYSELFINFUSION"
 item_id = 12005
+option_visibility = "shuffle_abilities"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/SelfInfusion" unique_id=219453554]
+visible = false
+position = Vector2(4, 0)
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/SelfInfusion/Area2D" unique_id=983417642]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="FrameLocking" type="Sprite2D" parent="CoverInside" unique_id=1754886489]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_vmb57")
 position = Vector2(174, 33.00001)
 texture = ExtResource("10_yy3mk")
 script = ExtResource("6_mr653")
 name_default = "Ability: Frame Locking"
 name_moonscript = "ABILITYFRAMELOCKING"
 item_id = 12006
+option_visibility = "shuffle_abilities"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/FrameLocking" unique_id=1409653246]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/FrameLocking/Area2D" unique_id=2066565349]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="ExtendedBounds" type="Sprite2D" parent="CoverInside" unique_id=120195148]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_7flj7")
 position = Vector2(208, 33.00001)
 texture = ExtResource("11_2oxiy")
 script = ExtResource("6_mr653")
 name_default = "Ability: Extended Bounds"
 name_moonscript = "ABILITYEXTENDEDBOUNDS"
 item_id = 12007
+option_visibility = "shuffle_abilities"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/ExtendedBounds" unique_id=1469046792]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/ExtendedBounds/Area2D" unique_id=2017230945]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="Pulleys" type="Sprite2D" parent="CoverInside" unique_id=619613127]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_wwobp")
 position = Vector2(38, 67.000015)
 texture = ExtResource("12_fh8da")
 script = ExtResource("6_mr653")
 name_default = "Pulleys"
 name_moonscript = "PULLEYS"
 item_id = 10000
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Pulleys" unique_id=1393911649]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Pulleys/Area2D" unique_id=1749258918]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="DirectionalBlocks" type="Sprite2D" parent="CoverInside" unique_id=2102289363]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_1a6hp")
 position = Vector2(72, 67.00001)
 texture = ExtResource("13_rouwg")
 script = ExtResource("6_mr653")
 name_default = "Directional Blocks"
 name_moonscript = "DIRECTIONALBLOCKS"
 item_id = 10001
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/DirectionalBlocks" unique_id=1375023754]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/DirectionalBlocks/Area2D" unique_id=708288311]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="BouncyFlowers" type="Sprite2D" parent="CoverInside" unique_id=961913386]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_uqvu7")
 position = Vector2(106, 67.00001)
 texture = ExtResource("15_wg1mk")
 script = ExtResource("6_mr653")
 name_default = "Bouncy Flowers"
 name_moonscript = "BOUNCYFLOWERS"
 item_id = 10002
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/BouncyFlowers" unique_id=1040306637]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/BouncyFlowers/Area2D" unique_id=238563704]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="MoonCrate" type="Sprite2D" parent="CoverInside" unique_id=1033479733]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_40dmn")
 position = Vector2(140, 67.00001)
 texture = ExtResource("14_d2vff")
 script = ExtResource("6_mr653")
 name_default = "Moon Crate"
 name_moonscript = "MOONCRATE"
 item_id = 10003
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/MoonCrate" unique_id=727799002]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/MoonCrate/Area2D" unique_id=1422491021]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="SlidingTiles" type="Sprite2D" parent="CoverInside" unique_id=204926244]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_j4t65")
 position = Vector2(174, 67.00001)
 texture = ExtResource("15_wg1mk")
 script = ExtResource("6_mr653")
 name_default = "Sliding Tiles"
 name_moonscript = "SLIDINGTILES"
 item_id = 10004
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/SlidingTiles" unique_id=303202782]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/SlidingTiles/Area2D" unique_id=2061611674]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="PullDownPlatforms" type="Sprite2D" parent="CoverInside" unique_id=1493934141]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_tuskt")
 position = Vector2(208, 67.00001)
 texture = ExtResource("15_wg1mk")
 script = ExtResource("6_mr653")
 name_default = "Pull Down Platforms"
 name_moonscript = "PULLDOWNPLATFORMS"
 item_id = 10005
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/PullDownPlatforms" unique_id=1941164552]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/PullDownPlatforms/Area2D" unique_id=1675533426]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="AcornsSquirrels" type="Sprite2D" parent="CoverInside" unique_id=1721105097]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_8u0nh")
 position = Vector2(38, 101.00001)
 texture = ExtResource("16_jh234")
 script = ExtResource("20_qbbx7")
@@ -350,13 +620,14 @@ squirrel = ExtResource("21_idxvc")
 name_default = "Progressive Acorns+Squirrels"
 name_moonscript = "PROGRESSIVEACORNSSQUIRRELS"
 item_id = 10006
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/AcornsSquirrels" unique_id=1376147197]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/AcornsSquirrels/Area2D" unique_id=1333210847]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="CrystalTiles" type="Node2D" parent="CoverInside" unique_id=1749237908]
@@ -366,436 +637,486 @@ script = ExtResource("19_wdmy6")
 
 [node name="Yellow" type="Sprite2D" parent="CoverInside/CrystalTiles" unique_id=965207826]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_cvmfr")
 texture = ExtResource("19_e8mc4")
 
 [node name="Area2D" type="Area2D" parent="CoverInside/CrystalTiles/Yellow" unique_id=819844095]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/CrystalTiles/Yellow/Area2D" unique_id=1771801977]
-visible = false
 position = Vector2(-0.5, -8.5)
 shape = SubResource("RectangleShape2D_e8mc4")
 
 [node name="Blue" type="Sprite2D" parent="CoverInside/CrystalTiles" unique_id=510089762]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_lr5ut")
 texture = ExtResource("20_wdmy6")
 
 [node name="Area2D" type="Area2D" parent="CoverInside/CrystalTiles/Blue" unique_id=2112873987]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/CrystalTiles/Blue/Area2D" unique_id=883625634]
-visible = false
 position = Vector2(-8, 7)
 shape = SubResource("RectangleShape2D_wdmy6")
 
 [node name="Green" type="Sprite2D" parent="CoverInside/CrystalTiles" unique_id=997634130]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_dgl6y")
 texture = ExtResource("21_dmuqe")
 
 [node name="Area2D" type="Area2D" parent="CoverInside/CrystalTiles/Green" unique_id=1972610249]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/CrystalTiles/Green/Area2D" unique_id=1994095476]
-visible = false
 position = Vector2(7.5, 7)
 shape = SubResource("RectangleShape2D_dmuqe")
 
 [node name="Submarine" type="Sprite2D" parent="CoverInside" unique_id=1565719580]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_5n72x")
 position = Vector2(106, 101.00001)
 texture = ExtResource("15_wg1mk")
 script = ExtResource("6_mr653")
 name_default = "Submarine"
 name_moonscript = "SUBMARINE"
 item_id = 10011
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Submarine" unique_id=1453431878]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Submarine/Area2D" unique_id=2138372024]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="BubblePumps" type="Sprite2D" parent="CoverInside" unique_id=1972390208]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_flcto")
 position = Vector2(140, 101.00001)
 texture = ExtResource("15_wg1mk")
 script = ExtResource("6_mr653")
 name_default = "Bubble Pumps"
 name_moonscript = "BUBBLEPUMPS"
 item_id = 10012
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/BubblePumps" unique_id=649099866]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/BubblePumps/Area2D" unique_id=179629527]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="LowGravityWands" type="Sprite2D" parent="CoverInside" unique_id=903481607]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_kf2el")
 position = Vector2(174, 101.00001)
 texture = ExtResource("15_wg1mk")
 script = ExtResource("6_mr653")
 name_default = "Low Gravity Wands"
 name_moonscript = "LOWGRAVITYWANDS"
 item_id = 10013
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/LowGravityWands" unique_id=1355537004]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/LowGravityWands/Area2D" unique_id=207525744]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="RepelStones" type="Sprite2D" parent="CoverInside" unique_id=1594429068]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_7aumr")
 position = Vector2(208, 101.00001)
 texture = ExtResource("18_2x4so")
 script = ExtResource("6_mr653")
 name_default = "Repel Stones"
 name_moonscript = "REPELSTONES"
 item_id = 10014
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/RepelStones" unique_id=328074471]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/RepelStones/Area2D" unique_id=780285999]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="SpringPlatforms" type="Sprite2D" parent="CoverInside" unique_id=1743209497]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_ke1ku")
 position = Vector2(38, 135.00002)
 texture = ExtResource("19_mmiw1")
 script = ExtResource("6_mr653")
 name_default = "Spring Platforms"
 name_moonscript = "SPRINGPLATFORMS"
 item_id = 10015
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/SpringPlatforms" unique_id=1739508517]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/SpringPlatforms/Area2D" unique_id=215142240]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="MoonlightPlatforms" type="Sprite2D" parent="CoverInside" unique_id=457493914]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_rt656")
 position = Vector2(72, 135.00002)
 texture = ExtResource("20_gaxn4")
 script = ExtResource("6_mr653")
 name_default = "Moonlight Platforms"
 name_moonscript = "MOONLIGHTPLATFORMS"
 item_id = 10016
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/MoonlightPlatforms" unique_id=2016414063]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/MoonlightPlatforms/Area2D" unique_id=864917168]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="RailPlatforms" type="Sprite2D" parent="CoverInside" unique_id=1567589040]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_68r76")
 position = Vector2(106, 135.00002)
 texture = ExtResource("21_3boa8")
 script = ExtResource("6_mr653")
 name_default = "Rail Platforms"
 name_moonscript = "RAILPLATFORMS"
 item_id = 10017
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/RailPlatforms" unique_id=2006133231]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/RailPlatforms/Area2D" unique_id=1380058515]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="PipeLevers" type="Sprite2D" parent="CoverInside" unique_id=1911746127]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_44lgh")
 position = Vector2(140, 135.00002)
 texture = ExtResource("15_wg1mk")
 script = ExtResource("6_mr653")
 name_default = "Pipe Levers"
 name_moonscript = "PIPELEVERS"
 item_id = 10018
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/PipeLevers" unique_id=964404186]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/PipeLevers/Area2D" unique_id=360930755]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="SwingingHammers" type="Sprite2D" parent="CoverInside" unique_id=1949375452]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_tn1k1")
 position = Vector2(174, 135.00002)
 texture = ExtResource("22_b0kd6")
 script = ExtResource("6_mr653")
 name_default = "Swinging Hammers"
 name_moonscript = "SWINGINGHAMMERS"
 item_id = 10019
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/SwingingHammers" unique_id=698052129]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/SwingingHammers/Area2D" unique_id=1803243868]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="Mech" type="Sprite2D" parent="CoverInside" unique_id=2111113863]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_4wfnd")
 position = Vector2(208, 135.00002)
 texture = ExtResource("23_nh118")
 script = ExtResource("6_mr653")
 name_default = "Mech"
 name_moonscript = "MECH"
 item_id = 10020
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Mech" unique_id=1651194579]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Mech/Area2D" unique_id=174536055]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="Braziers" type="Sprite2D" parent="CoverInside" unique_id=493671303]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_vf7vm")
 position = Vector2(38, 169.00002)
 texture = ExtResource("24_rouwg")
 script = ExtResource("6_mr653")
 name_default = "Braziers"
 name_moonscript = "BRAZIERS"
 item_id = 8003
+option_visibility = "shuffle_mechanisms"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Braziers" unique_id=601381187]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Braziers/Area2D" unique_id=625816160]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="WindBlowers" type="Sprite2D" parent="CoverInside" unique_id=1240686061]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_nlmuo")
 position = Vector2(72, 169.00002)
 texture = ExtResource("15_wg1mk")
 script = ExtResource("6_mr653")
 name_default = "Wind Blowers"
 name_moonscript = "WINDBLOWERS"
 item_id = 11000
+option_visibility = "shuffle_creatures"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/WindBlowers" unique_id=2142589623]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/WindBlowers/Area2D" unique_id=1400982737]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="BoxCrabs" type="Sprite2D" parent="CoverInside" unique_id=429613076]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_po5ic")
 position = Vector2(106, 169.00002)
 texture = ExtResource("15_wg1mk")
 script = ExtResource("6_mr653")
 name_default = "Box Crabs"
 name_moonscript = "BOXCRABS"
 item_id = 11001
+option_visibility = "shuffle_creatures"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/BoxCrabs" unique_id=109943479]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/BoxCrabs/Area2D" unique_id=614682676]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="Grabbers" type="Sprite2D" parent="CoverInside" unique_id=1034825308]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_21aum")
 position = Vector2(140, 169.00002)
 texture = ExtResource("15_wg1mk")
 script = ExtResource("6_mr653")
 name_default = "Grabbers"
 name_moonscript = "GRABBERS"
 item_id = 11002
+option_visibility = "shuffle_creatures"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Grabbers" unique_id=91609453]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Grabbers/Area2D" unique_id=387148150]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="Moles" type="Sprite2D" parent="CoverInside" unique_id=855289017]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_rn87p")
 position = Vector2(174, 169.00002)
 texture = ExtResource("15_wg1mk")
 script = ExtResource("6_mr653")
 name_default = "Moles"
 name_moonscript = "MOLES"
 item_id = 11003
+option_visibility = "shuffle_creatures"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Moles" unique_id=1806604449]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Moles/Area2D" unique_id=429838056]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="Porcupines" type="Sprite2D" parent="CoverInside" unique_id=1049025572]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_oku3x")
 position = Vector2(208, 169.00002)
-texture = ExtResource("15_wg1mk")
+texture = ExtResource("33_0qigi")
 script = ExtResource("6_mr653")
 name_default = "Porcupines"
 name_moonscript = "PORCUPINES"
 item_id = 11004
+option_visibility = "shuffle_creatures"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Porcupines" unique_id=1985439151]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Porcupines/Area2D" unique_id=1786480423]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="Frogs" type="Sprite2D" parent="CoverInside" unique_id=52223431]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_ac67n")
 position = Vector2(38, 203.00002)
 texture = ExtResource("15_wg1mk")
 script = ExtResource("6_mr653")
 name_default = "Frogs"
 name_moonscript = "FROGS"
 item_id = 11005
+option_visibility = "shuffle_creatures"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Frogs" unique_id=1354029962]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Frogs/Area2D" unique_id=1410564613]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="Bumpers" type="Sprite2D" parent="CoverInside" unique_id=1200970188]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_3l1fc")
 position = Vector2(72, 203.00002)
 texture = ExtResource("15_wg1mk")
 script = ExtResource("6_mr653")
 name_default = "Bumpers"
 name_moonscript = "BUMPERS"
 item_id = 11006
+option_visibility = "shuffle_creatures"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Bumpers" unique_id=442009363]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Bumpers/Area2D" unique_id=24086628]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="Squids" type="Sprite2D" parent="CoverInside" unique_id=619305393]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_sh4fh")
 position = Vector2(106, 203.00002)
 texture = ExtResource("24_o7i26")
 script = ExtResource("6_mr653")
 name_default = "Squids"
 name_moonscript = "SQUIDS"
 item_id = 11007
+option_visibility = "shuffle_creatures"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Squids" unique_id=1645593598]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Squids/Area2D" unique_id=2125531007]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="Armadillos" type="Sprite2D" parent="CoverInside" unique_id=767304372]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_b46ev")
 position = Vector2(140, 203.00002)
 texture = ExtResource("15_wg1mk")
 script = ExtResource("6_mr653")
 name_default = "Armadillos"
 name_moonscript = "ARMADILLOS"
 item_id = 11008
+option_visibility = "shuffle_creatures"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Armadillos" unique_id=574442145]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Armadillos/Area2D" unique_id=789152815]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="Goats" type="Sprite2D" parent="CoverInside" unique_id=708858704]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_hgmiq")
 position = Vector2(174, 203.00002)
 texture = ExtResource("15_wg1mk")
 script = ExtResource("6_mr653")
 name_default = "Goats"
 name_moonscript = "GOATS"
 item_id = 11009
+option_visibility = "shuffle_creatures"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Goats" unique_id=1011544019]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Goats/Area2D" unique_id=2039078449]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="LilyBads" type="Sprite2D" parent="CoverInside" unique_id=2116428674]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_3n3u5")
 position = Vector2(208, 203.00002)
 texture = ExtResource("25_e8mc4")
 script = ExtResource("6_mr653")
 name_default = "LilyBads"
 name_moonscript = "LILYBADS"
 item_id = 11010
+option_visibility = "shuffle_creatures"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/LilyBads" unique_id=1160072067]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/LilyBads/Area2D" unique_id=657526880]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="Worms" type="Sprite2D" parent="CoverInside" unique_id=1878133527]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_3p4yb")
 position = Vector2(38, 237.00002)
-texture = ExtResource("15_wg1mk")
+texture = ExtResource("36_1vl00")
 script = ExtResource("6_mr653")
 name_default = "Worms"
 name_moonscript = "WORMS"
 item_id = 11011
+option_visibility = "shuffle_creatures"
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Worms" unique_id=258849213]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Worms/Area2D" unique_id=879976587]
-visible = false
 shape = SubResource("RectangleShape2D_2x4so")
 
 [node name="EggCracks" type="Sprite2D" parent="CoverInside" unique_id=2108787985]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_5an00")
 position = Vector2(208, 235.00002)
 texture = ExtResource("28_jh234")
 script = ExtResource("30_nh118")
@@ -829,11 +1150,11 @@ text = "0"
 metadata/_edit_use_anchors_ = true
 
 [node name="Area2D" type="Area2D" parent="CoverInside/EggCracks" unique_id=957767963]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/EggCracks/Area2D" unique_id=72025298]
-visible = false
 shape = SubResource("RectangleShape2D_mmiw1")
 
 [node name="Relics" type="Node2D" parent="CoverInside" unique_id=1177607180]
@@ -841,6 +1162,7 @@ position = Vector2(2, 3)
 
 [node name="SkullRelic" type="Sprite2D" parent="CoverInside/Relics" unique_id=1582786154]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_wux0t")
 position = Vector2(62, 233.00002)
 texture = SubResource("AtlasTexture_mmiw1")
 script = ExtResource("6_mr653")
@@ -849,15 +1171,16 @@ name_moonscript = "SKULLRELIC"
 item_id = 5000
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Relics/SkullRelic" unique_id=1132001546]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Relics/SkullRelic/Area2D" unique_id=713557129]
-visible = false
 shape = SubResource("RectangleShape2D_gaxn4")
 
 [node name="AmuletRelic" type="Sprite2D" parent="CoverInside/Relics" unique_id=1981643786]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_arfvs")
 position = Vector2(79, 233.00002)
 texture = SubResource("AtlasTexture_gaxn4")
 script = ExtResource("6_mr653")
@@ -866,15 +1189,16 @@ name_moonscript = "AMULETRELIC"
 item_id = 5001
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Relics/AmuletRelic" unique_id=358071421]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Relics/AmuletRelic/Area2D" unique_id=1227209036]
-visible = false
 shape = SubResource("RectangleShape2D_gaxn4")
 
 [node name="FruitRelic" type="Sprite2D" parent="CoverInside/Relics" unique_id=554878762]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_0hlp6")
 position = Vector2(96, 233.00002)
 texture = SubResource("AtlasTexture_3boa8")
 script = ExtResource("6_mr653")
@@ -883,15 +1207,16 @@ name_moonscript = "FRUITRELIC"
 item_id = 5002
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Relics/FruitRelic" unique_id=1901536036]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Relics/FruitRelic/Area2D" unique_id=210476249]
-visible = false
 shape = SubResource("RectangleShape2D_gaxn4")
 
 [node name="MirrorRelic" type="Sprite2D" parent="CoverInside/Relics" unique_id=534548123]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_lqj51")
 position = Vector2(113, 233.00002)
 texture = SubResource("AtlasTexture_b0kd6")
 script = ExtResource("6_mr653")
@@ -900,15 +1225,16 @@ name_moonscript = "MIRRORELIC"
 item_id = 5003
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Relics/MirrorRelic" unique_id=669665670]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Relics/MirrorRelic/Area2D" unique_id=569923093]
-visible = false
 shape = SubResource("RectangleShape2D_gaxn4")
 
 [node name="HourglassRelic" type="Sprite2D" parent="CoverInside/Relics" unique_id=1155663092]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_sprs1")
 position = Vector2(130, 233.00002)
 texture = SubResource("AtlasTexture_nh118")
 script = ExtResource("6_mr653")
@@ -917,15 +1243,16 @@ name_moonscript = "HOURGLASSRELIC"
 item_id = 5004
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Relics/HourglassRelic" unique_id=1054297229]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Relics/HourglassRelic/Area2D" unique_id=473374868]
-visible = false
 shape = SubResource("RectangleShape2D_gaxn4")
 
 [node name="WandRelic" type="Sprite2D" parent="CoverInside/Relics" unique_id=742302600]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_eimoq")
 position = Vector2(147, 233.00002)
 texture = SubResource("AtlasTexture_o7i26")
 script = ExtResource("6_mr653")
@@ -934,15 +1261,16 @@ name_moonscript = "WANDRELIC"
 item_id = 5005
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Relics/WandRelic" unique_id=972743260]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Relics/WandRelic/Area2D" unique_id=1747918558]
-visible = false
 shape = SubResource("RectangleShape2D_gaxn4")
 
 [node name="ScalesRelic" type="Sprite2D" parent="CoverInside/Relics" unique_id=1432371695]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_w3662")
 position = Vector2(164, 233.00002)
 texture = SubResource("AtlasTexture_e8mc4")
 script = ExtResource("6_mr653")
@@ -951,15 +1279,16 @@ name_moonscript = "SCALESRELIC"
 item_id = 5006
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Relics/ScalesRelic" unique_id=1791949685]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Relics/ScalesRelic/Area2D" unique_id=1947923288]
-visible = false
 shape = SubResource("RectangleShape2D_gaxn4")
 
 [node name="CrownRelic" type="Sprite2D" parent="CoverInside/Relics" unique_id=1597638903]
 self_modulate = Color(0.23, 0.23, 0.23, 1)
+material = SubResource("ShaderMaterial_ml865")
 position = Vector2(181, 233.00002)
 texture = SubResource("AtlasTexture_wdmy6")
 script = ExtResource("6_mr653")
@@ -968,11 +1297,11 @@ name_moonscript = "CROWNRELIC"
 item_id = 5007
 
 [node name="Area2D" type="Area2D" parent="CoverInside/Relics/CrownRelic" unique_id=1936613537]
+visible = false
 collision_layer = 536870912
 collision_mask = 2048
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoverInside/Relics/CrownRelic/Area2D" unique_id=14663453]
-visible = false
 shape = SubResource("RectangleShape2D_gaxn4")
 
 [node name="TooltipDefault" type="Label" parent="CoverInside" unique_id=1944994466]

@@ -35,23 +35,32 @@ func _ready() -> void:
 	var full: bool = ArchipelagoManager.instance._save.items.get(10010, 0) > 0
 	if full or ArchipelagoManager.instance._save.items.get(10007, 0) > 0:
 		$Green.self_modulate = MODULATE_OBTAINED
+		$Green.material.set_shader_parameter("enabled", false)
 	if full or ArchipelagoManager.instance._save.items.get(10008, 0) > 0:
 		$Blue.self_modulate = MODULATE_OBTAINED
+		$Blue.material.set_shader_parameter("enabled", false)
 	if full or ArchipelagoManager.instance._save.items.get(10009, 0) > 0:
 		$Yellow.self_modulate = MODULATE_OBTAINED
+		$Yellow.material.set_shader_parameter("enabled", false)
 
 func _on_ap_item_received(item: APWSClasses.NetworkItem) -> void:
 	match item.item:
 		ITEM_YELLOW:
 			$Yellow.self_modulate = MODULATE_OBTAINED
+			$Yellow.material.set_shader_parameter("enabled", false)
 		ITEM_BLUE:
 			$Blue.self_modulate = MODULATE_OBTAINED
+			$Blue.material.set_shader_parameter("enabled", false)
 		ITEM_GREEN:
 			$Green.self_modulate = MODULATE_OBTAINED
+			$Green.material.set_shader_parameter("enabled", false)
 		ITEM_FULL:
 			$Yellow.self_modulate = MODULATE_OBTAINED
+			$Yellow.material.set_shader_parameter("enabled", false)
 			$Blue.self_modulate = MODULATE_OBTAINED
+			$Blue.material.set_shader_parameter("enabled", false)
 			$Green.self_modulate = MODULATE_OBTAINED
+			$Green.material.set_shader_parameter("enabled", false)
 
 func _on_mouse_entered(which: String) -> void:
 	if not ArchipelagoManager.instance.slot_data.get("split_crystal_tiles", false):

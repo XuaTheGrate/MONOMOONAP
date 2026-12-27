@@ -394,6 +394,7 @@ func _ready() -> void:
 	if not is_instance_valid(player_coords_timer):
 		player_coords_timer = Timer.new()
 		player_coords_timer.wait_time = 5.0
+		player_coords_timer.autostart = true
 		add_child(player_coords_timer)
 		player_coords_timer.timeout.connect(_on_player_coords_timer)
 		
@@ -530,6 +531,8 @@ func _on_entered_new_room(_room_index: Vector2i) -> void:
 func _on_room_update_timer() -> void:
 	if not GameGlobals.room_index:
 		return
+	if not ArchipelagoMod.instance.ws.is_connected_to_ap():
+		return
 	
 	var room_index: Vector2i = GameGlobals.room_index
 	var key: String = "monomoon_%d_%s" % [ArchipelagoMod.instance.player_id, ArchipelagoMod.instance.ws.slot]
@@ -542,6 +545,8 @@ func _on_room_update_timer() -> void:
 
 func _on_player_coords_timer() -> void:
 	if not GameGlobals.player:
+		return
+	if not ArchipelagoMod.instance.ws.is_connected_to_ap():
 		return
 	
 	var pos: Vector2i = GameGlobals.player.global_position

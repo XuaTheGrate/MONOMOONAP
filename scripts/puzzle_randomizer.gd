@@ -162,6 +162,18 @@ class ImageGroup:
 	func fill_rect(rect:Rect2i, col:Color) -> void:
 		_lit.fill_rect(rect, col)
 		_unlit.fill_rect(rect, col)
+		_normal.fill_rect(rect, col)
+
+	func fill_rects(rect:Rect2i, cols:Array[Color]) -> void:
+		_lit.fill_rect(rect, cols[0])
+		_unlit.fill_rect(rect, cols[1])
+		_normal.fill_rect(rect, cols[2])
+	
+	func set_pixels(pos:Vector2i, cols: Array[Color]) -> void:
+		_lit.set_pixelv(pos, cols[0])
+		_unlit.set_pixelv(pos, cols[1])
+		_normal.set_pixelv(pos, cols[2])
+	
 
 	func add(name:String, lit:Image, unlit:Image, normal:Image)->void:
 		_img_map[name] = lit
@@ -625,6 +637,9 @@ func randomize_number_puzzle_6(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 			if digit_data[i] & grid == digit_data[i] and same_hint:
 				solution_ok = false
 				break
+		if top == 2 and mid == 3 and bot == 5:
+			# get this vanilla shit outta here
+			solution_ok = false
 	
 	# Generate the moon hints
 	var parent: Node2D = puzzle_sprite.get_parent()
@@ -641,35 +656,19 @@ func randomize_number_puzzle_6(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 	matrix.append([0,0,0])
 	matrix.append([0,0,0])
 	
-	if (digit_data[top] & 0b10000000000000000000) == 0b10000000000000000000:
-		#top left
-		matrix[0][0] = 1
-	if (digit_data[top] & 0b11000000000000000000) == 0b11000000000000000000:
-		#top mid
-		matrix[1][0] = 1
-	if (digit_data[top] & 0b01000000000000000000) == 0b01000000000000000000:
-		#top right
-		matrix[2][0] = 1
-
-	if (digit_data[mid] & 0b00000000010000000000) == 0b00000000010000000000:
-		#centre left
-		matrix[0][1] = 1
-	if (digit_data[mid] & 0b00000000011000000000) == 0b00000000011000000000:
-		#centre mid
-		matrix[1][1] = 1
-	if (digit_data[mid] & 0b00000000001000000000) == 0b00000000001000000000:
-		#centre right
-		matrix[2][1] = 1
-
-	if (digit_data[bot] & 0b00000000000000000010) == 0b00000000000000000010:
-		#bot left
-		matrix[0][2] = 1
-	if (digit_data[bot] & 0b00000000000000000011) == 0b00000000000000000011:
-		#bot mid
-		matrix[1][2] = 1
-	if (digit_data[bot] & 0b00000000000000000001) == 0b00000000000000000001:
-		#bot right
-		matrix[2][2] = 1
+	var d_digits:Array[int] = [top, mid, bot]
+	var d_offsets:Array[int] = [19, 10, 1]
+	for i:int in range(len(d_digits)):
+		var d_digit:int = d_digits[i]
+		var mask:int = 0b1 << d_offsets[i]
+		if digit_data[d_digit] & mask == mask:
+			matrix[0][i] = 1
+		mask |= (mask >> 1)
+		if digit_data[d_digit] & mask == mask:
+			matrix[1][i] = 1
+		mask &= (mask >> 1)
+		if digit_data[d_digit] & mask == mask:
+			matrix[2][i] = 1
 		
 	for i:int in range(3):
 		for j:int in range(3):
@@ -683,53 +682,149 @@ func randomize_number_puzzle_6(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 	for node:Node in vanilla_moon_hints.slice(0, 5):
 		node.queue_free()
 
-	## NOTE: wtf am I doing?
-	imgs.fill_rect(Rect2i(puzzle_pos.x + 49, puzzle_pos.y + 10, 108, 110), Color.TRANSPARENT)
-	if (grid & 0b10000000000000000000) > 0:
-		imgs.blend("-", Vector2i(puzzle_pos.x + 49, puzzle_pos.y + 10))
-	if (grid & 0b01000000000000000000) > 0:
-		imgs.blend("-", Vector2i(puzzle_pos.x + 103, puzzle_pos.y + 10))
-	if (grid & 0b00100000000000000000) > 0:
-		imgs.blend("|", Vector2i(puzzle_pos.x + 49, puzzle_pos.y + 10))
-	if (grid & 0b00010000000000000000) > 0:
-		imgs.blend("\\", Vector2i(puzzle_pos.x + 53, puzzle_pos.y + 15))
-	if (grid & 0b00001000000000000000) > 0:
-		imgs.blend("/", Vector2i(puzzle_pos.x + 53, puzzle_pos.y + 15))
-	if (grid & 0b00000100000000000000) > 0:
-		imgs.blend("|", Vector2i(puzzle_pos.x + 99, puzzle_pos.y + 10))
-	if (grid & 0b00000010000000000000) > 0:
-		imgs.blend("\\", Vector2i(puzzle_pos.x + 103, puzzle_pos.y + 15))
-	if (grid & 0b00000001000000000000) > 0:
-		imgs.blend("/", Vector2i(puzzle_pos.x + 103, puzzle_pos.y + 15))
-	if (grid & 0b00000000100000000000) > 0:
-		imgs.blend("|", Vector2i(puzzle_pos.x + 149, puzzle_pos.y + 10))
-	if (grid & 0b00000000010000000000) > 0:
-		imgs.blend("-", Vector2i(puzzle_pos.x + 49, puzzle_pos.y + 60))
-	if (grid & 0b00000000001000000000) > 0:
-		imgs.blend("-", Vector2i(puzzle_pos.x + 103, puzzle_pos.y + 60))
-	if (grid & 0b00000000000100000000) > 0:
-		imgs.blend("|", Vector2i(puzzle_pos.x + 49, puzzle_pos.y + 65))
-	if (grid & 0b00000000000010000000) > 0:
-		imgs.blend("\\", Vector2i(puzzle_pos.x + 53, puzzle_pos.y + 65))
-	if (grid & 0b00000000000001000000) > 0:
-		imgs.blend("/", Vector2i(puzzle_pos.x + 53, puzzle_pos.y + 65))
-	if (grid & 0b00000000000000100000) > 0:
-		imgs.blend("|", Vector2i(puzzle_pos.x + 99, puzzle_pos.y + 65))
-	if (grid & 0b00000000000000010000) > 0:
-		imgs.blend("\\", Vector2i(puzzle_pos.x + 103, puzzle_pos.y + 65))
-	if (grid & 0b00000000000000001000) > 0:
-		imgs.blend("/", Vector2i(puzzle_pos.x + 103, puzzle_pos.y + 65))
-	if (grid & 0b00000000000000000100) > 0:
-		imgs.blend("|", Vector2i(puzzle_pos.x + 149, puzzle_pos.y + 65))
-	if (grid & 0b00000000000000000010) > 0:
-		imgs.blend("-", Vector2i(puzzle_pos.x + 49, puzzle_pos.y + 110))
-	if (grid & 0b00000000000000000001) > 0:
-		imgs.blend("-", Vector2i(puzzle_pos.x + 103, puzzle_pos.y + 110))
+	var puzzle_start: Vector2i = Vector2i(puzzle_pos.x + 49, puzzle_pos.y + 10)
+	var puzzle_size: Vector2i = Vector2i(108, 110)
+	imgs.fill_rect(Rect2i(puzzle_start, puzzle_size), Color.TRANSPARENT)
+	
+	# Let's number each vertex now, from 0 to 8
+	# 0-1-2
+	# |X|X| 
+	# 3-4-5
+	# |X|X| 
+	# 6-7-8
+	
+	# all possible edges, in the same order as the bits used above
+	var edges:Array[Vector2i] = [
+		Vector2i(0,1),Vector2i(1,2),
+		Vector2i(0,3),
+		Vector2i(0,4),Vector2i(1,3),
+		Vector2i(1,4),
+		Vector2i(1,5),Vector2i(2,4),
+		Vector2i(2,5),
+		Vector2i(3,4), Vector2i(4,5),
+		Vector2i(3,6), 
+		Vector2i(3,7), Vector2i(4,6),
+		Vector2i(4,7),
+		Vector2i(4,8), Vector2i(5,7),
+		Vector2i(5,8),
+		Vector2i(6,7), Vector2i(7,8)
+	]
+
+	# I dunno about creating sprites, so let's generate it from scratch
+	var color_groove: Array[Color] = [Color('421e21'), Color('2c1416'), Color('8080f9')]
+	var color_rim: Array[Color] = [Color('57282b'), Color('3a1b1d'), Color('8080f9')]
+	var color_shadow: Array[Color] = [Color('000000'), Color('000000'), Color('808000')]
+	var color_light: Array[Color] = [Color('79373d'), Color('512529'), Color('80b3f9')]
+
+	for n:int in range(20):
+		var mask:int = 0b1 << 19
+		mask = mask >> n
+		if grid & mask > 0:
+			var edge: Vector2i = edges[n]
+			var from_point: Vector2i = Vector2i(
+				edge.x % 3,
+				edge.x / 3,
+			)
+			var to_point: Vector2i = Vector2i(
+				edge.y % 3,
+				edge.y / 3,
+			)
+			# now to trace a line (in all three images) between these two points
+			# 10 px high if horiz
+			# 8 px wide if vert
+			# 15 px high if diag
+			
+			var quarter_size:int = 50
+			# Convert to image points
+			from_point = puzzle_start + from_point * quarter_size
+			to_point = puzzle_start + to_point * quarter_size
+			
+			
+			if from_point.y != to_point.y and from_point.x != to_point.x:
+				# diag
+				var qx: int = min(from_point.x, to_point.x)
+				var quarter_pos: Vector2i = Vector2i(qx,from_point.y)
+				var going_up: bool = qx == to_point.x # because destination x was smaller
+				
+				var full_quarter: Rect2i = Rect2i(quarter_pos, Vector2i(quarter_size + 8 ,quarter_size + 10))
+				var quarter_with_missing_height: Rect2i = Rect2i(quarter_pos + Vector2i(0, 1), full_quarter.size - Vector2i(0, 2))
+				var quarter_with_missing_width: Rect2i = Rect2i(quarter_pos + Vector2i(1, 0), full_quarter.size - Vector2i(2, 0))
+
+				for x:int in range(quarter_size + 8):
+					var px: int = qx + x
+					var py: int = from_point.y + ((quarter_size + 10 - 15)  - x if going_up else x)
+					py += 6 if going_up else - 6 # centre it
+					var diag_line: Rect2i = Rect2i(Vector2i(px, py), Vector2i(1,15))
+
+					imgs.fill_rects(diag_line.intersection(quarter_with_missing_height), color_groove)
+					imgs.fill_rects(diag_line.intersection(quarter_with_missing_width), color_groove)
+				
+			elif from_point.y == to_point.y:
+				# horiz
+				var rect: Rect2i = Rect2i(from_point, Vector2i(quarter_size + 8, 10))
+				var rect_with_missing_height: Rect2i = Rect2i(from_point + Vector2i(0, 1), rect.size - Vector2i(0,2))
+				var rect_with_missing_width: Rect2i = Rect2i(from_point + Vector2i(1, 0), rect.size - Vector2i(2,0))
+				imgs.fill_rects(rect.intersection(rect_with_missing_height), color_groove)
+				imgs.fill_rects(rect.intersection(rect_with_missing_width), color_groove)
+			else:
+				#vert
+				var rect: Rect2i = Rect2i(from_point, Vector2i(8, quarter_size + 10))
+				var rect_with_missing_height: Rect2i = Rect2i(from_point + Vector2i(0, 1), rect.size - Vector2i(0,2))
+				var rect_with_missing_width: Rect2i = Rect2i(from_point + Vector2i(1, 0), rect.size - Vector2i(2,0))
+				imgs.fill_rects(rect.intersection(rect_with_missing_height), color_groove)
+				imgs.fill_rects(rect.intersection(rect_with_missing_width), color_groove)
+	
+	# Time for some shading omggg
+	var img_edges: Dictionary[Vector2i, Color] = {}
+	
+	for px:int in range(puzzle_size.x):
+		for py:int in range(puzzle_size.y):
+			var x:int = px + puzzle_start.x
+			var y:int = py + puzzle_start.y
+			var c: Color = imgs._lit.get_pixel(x, y)
+			if c.a > 0:
+				# is this nontransparent pixel an edge?
+				var neighs: Array[Vector2i] = get_neighbours(imgs._lit, x, y)
+				if neighs.reduce(func(accum:bool, pos:Vector2i) -> bool:
+					if accum:
+						return true
+					return imgs._lit.get_pixelv(pos).a == 0
+				, false):
+					img_edges[Vector2i(x,y)] = c
+	var img_rims: Dictionary[Vector2i, Color] = {}
+	for pixel:Vector2i in img_edges:
+		var neighs: Array[Vector2i] = get_neighbours(imgs._lit, pixel.x, pixel.y)
+		for n:Vector2i in neighs:
+			var col:Color = imgs._lit.get_pixelv(n)
+			if n not in img_edges and col.a > 0:
+				img_rims[n] = col
+				imgs.set_pixels(n, color_rim)
+	for pixel:Vector2i in img_rims:
+		var above:Vector2i = pixel + Vector2i(0, -1)
+		var below:Vector2i = pixel + Vector2i(0, 1)
+		
+		if above not in img_rims and above not in img_edges:
+			imgs.set_pixels(above, color_light)
+		if below not in img_rims and below not in img_edges:
+			imgs.set_pixels(below, color_shadow)
 	
 		
+
 	imgs.apply()
 	shrine_riddle_numbers.correct_value = bot * 100 + top * 10 + mid
 	ModLoaderLog.debug("solution for number puzzle %d is %d" % [shrine_riddle_numbers.id, shrine_riddle_numbers.correct_value], ArchipelagoMod.LOG_NAME)
-	
+
+
+
+var dirs: Array[Vector2i] = [Vector2i(0,1), Vector2i(0,-1), Vector2i(-1,0), Vector2i(1,0)]
+func get_neighbours(img:Image, x:int, y:int) -> Array[Vector2i]:
+	var cols: Array[Vector2i] = []
+	for dir:Vector2i in dirs:
+		var nx:int = x + dir.x
+		var ny:int = y + dir.y
+		if nx >= 0 and ny >= 0 and nx < img.get_width() and ny < img.get_height():
+			cols.append(Vector2i(nx, ny))
+		
+	return cols
 	
 	

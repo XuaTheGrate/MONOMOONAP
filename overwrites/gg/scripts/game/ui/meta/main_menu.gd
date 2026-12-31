@@ -315,8 +315,7 @@ func _on_connect_button_pressed() -> void:
 
 func _on_connect_menu_closed() -> void:
 	connect_menu.closed.disconnect(_on_connect_menu_closed)
-	# ArchipelagoMod.instance.disconnect()
-	ArchipelagoMod.instance.manager.reset()
+	
 	GG.set_enabled_and_show(main_menu_buttons)
 	GG.match_enabled_and_show(main_menu_additions, main_menu_buttons)
 	RootMenu.grab_focus_prefer_hovered(main_menu_buttons, connect_button)
@@ -348,6 +347,7 @@ func on_saves_menu_closed() -> void :
 	GG.set_enabled_and_show(connect_menu)
 	GG.match_enabled_and_show(%APLabel, connect_menu)
 	ArchipelagoMod.instance.disconnect_from_ap()
+	ArchipelagoManager.instance.reset()
 
 func _on_saves_menu_game_starting() -> void :
 

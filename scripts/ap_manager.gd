@@ -956,7 +956,7 @@ func _on_outside_level_ready() -> void:
 	
 	_apply_dizzy_ability()
 	_apply_randomize_puzzles()
-	_apply_tower_fix()
+	#_apply_tower_fix()
 	_apply_randomize_palette()
 	
 	# If player switches save file, try and keep ap save in sync

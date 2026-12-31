@@ -793,7 +793,7 @@ func randomize_number_puzzle_6(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 					img_edges[Vector2i(x,y)] = c
 	var img_rims: Dictionary[Vector2i, Color] = {}
 	for pixel:Vector2i in img_edges:
-		var neighs: Array[Vector2i] = get_neighbours(imgs._lit, pixel.x, pixel.y)
+		var neighs: Array[Vector2i] = get_neighbours(imgs._lit, pixel.x, pixel.y, dirs_8)
 		for n:Vector2i in neighs:
 			var col:Color = imgs._lit.get_pixelv(n)
 			if n not in img_edges and col.a > 0:
@@ -817,9 +817,10 @@ func randomize_number_puzzle_6(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 
 
 var dirs: Array[Vector2i] = [Vector2i(0,1), Vector2i(0,-1), Vector2i(-1,0), Vector2i(1,0)]
-func get_neighbours(img:Image, x:int, y:int) -> Array[Vector2i]:
+var dirs_8: Array[Vector2i] = [Vector2i(0,1), Vector2i(0,-1), Vector2i(-1,0), Vector2i(1,0),Vector2i(1,1), Vector2i(1,-1), Vector2i(-1,1), Vector2i(-1,-1)]
+func get_neighbours(img:Image, x:int, y:int, adjacency: Array[Vector2i] = dirs) -> Array[Vector2i]:
 	var cols: Array[Vector2i] = []
-	for dir:Vector2i in dirs:
+	for dir:Vector2i in adjacency:
 		var nx:int = x + dir.x
 		var ny:int = y + dir.y
 		if nx >= 0 and ny >= 0 and nx < img.get_width() and ny < img.get_height():

@@ -213,7 +213,6 @@ class ImageGroup:
 var puzzle_1_rect: Rect2i = Rect2i(311, 369, 214, 137)
 var corner_size :Vector2i = Vector2i(8,9)
 
-## NOTE: Keep these disabled until v0.3
 var number_puzzle_funcs: Dictionary[int, Callable] = {
 	0: randomize_number_puzzle_0,
 	1: randomize_number_puzzle_1,
@@ -223,8 +222,7 @@ var number_puzzle_funcs: Dictionary[int, Callable] = {
 	
 	6: randomize_number_puzzle_6,
 	# 7 handled uniquely
-	
-	# 9 handled uniquely
+	# 8 handled uniquely
 }
 
 var puzzle_7_hints:Array[Array] = [
@@ -482,7 +480,9 @@ func randomize_number_puzzle_1(puzzle_sprite: Sprite2D, shrine_riddle_numbers: S
 func randomize_number_puzzle_2(puzzle_sprite: Sprite2D, shrine_riddle_numbers: ShrineRiddleNumbers) -> void:
 	var imgs:ImageGroup = ImageGroup.new(puzzle_sprite)
 	var left_rect:Rect2i = Rect2i(263, 12, 150, 141)
-	var left_solution:int = rng.randi_range(0,9)
+	var left_solution:int = 6
+	while left_solution == 6:
+		left_solution = rng.randi_range(0,9)
 	imgs.add("left", PUZZLE_2_LEFT.get_image(), PUZZLE_2_LEFT_UNLIT.get_image(), PUZZLE_2_LEFT_NORMAL.get_image())
 
 	var x:int = 150 * (left_solution / 5)

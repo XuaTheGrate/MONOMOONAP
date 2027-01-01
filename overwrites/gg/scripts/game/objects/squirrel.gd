@@ -26,27 +26,13 @@ func _on_body_exited(body: Node2D) -> void :
 	_retracting_speed = retracting_speed
 
 func _can_reach_for_acorn() -> bool:
-	if ArchipelagoManager.instance.is_shuffle_mechanisms() and not ArchipelagoManager.instance.have_items("Progressive Acorns+Squirrels", 2):
+	if not ArchipelagoManager.instance.has_unlocked_squirrels():
 		return false
 	return super()
 
 func _process(delta:float) -> void :
 	
 	super(delta)
-	if ArchipelagoManager.instance.is_shuffle_mechanisms() and not ArchipelagoManager.instance.have_items("Progressive Acorns+Squirrels", 2):
+	if not ArchipelagoManager.instance.has_unlocked_squirrels():
 		if acorn and state == States.HOLDING:
 			_drop_held_acorn()
-		'''animation_player.clear_queue()
-		match state:
-			States.REACHING, States.PULLING:
-				if state == States.PULLING:
-					acorn.pull_released()
-				state = States.RETRACTING
-				_retracting_speed = retracting_speed
-			States.HOLDING:
-				_drop_held_acorn()
-			States.THROWING:
-				_drop_held_acorn()
-				state = States.RETRACTING
-				_retracting_speed = retracting_speed
-		'''

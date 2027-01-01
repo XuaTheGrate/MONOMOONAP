@@ -128,6 +128,8 @@ const ITEM_ASSETS: Dictionary[String, String] = {
 	"Moonlight Platforms": "moonblocksoul",
 	"Moon Dust": "moon_dust",
 	"Progressive Acorns+Squirrels": "progressive_acorn",
+	"Acorns": "progressive_acorn",
+	"Squirrels": "progressive_acorn",
 	"Pulleys": "pulleysoul",
 	"Ability: Frame Locking": "mapsoul",
 	"Ability: Self Infusion": "playersoul",
@@ -157,7 +159,7 @@ const MECHANISMS:Dictionary = {
 	10003: "Moon Crate",
 	10004: "Sliding Tiles",
 	10005: "Pull Down Platforms",
-	10006: "Progressive Acorns+Squirrels",
+	10006: "Acorns",
 	10007: "Green Crystal Tiles",
 	10008: "Blue Crystal Tiles",
 	10009: "Yellow Crystal Tiles",
@@ -643,8 +645,6 @@ const NECESSARY_ITEM_FOR: Dictionary[String, String] = {
 	"Lift": "Pulleys",
 	"LiftAP": "Pulleys",
 	"PullDownPlatform": "Pull Down Platforms",
-	"Squirrel": "Progressive Acorns+Squirrels",
-	"SquirrelAP": "Progressive Acorns+Squirrels",
 	"Bubble": "Bubble Pumps",
 	"BubblePump": "Bubble Pumps",
 	"RecallDevice": "Submarine",
@@ -839,6 +839,22 @@ func has_unlocked_eye_infusion() -> bool:
 		return true
 	return have_item('Ability: Self Infusion')
 
+func has_unlocked_acorns() -> bool:
+	if not is_shuffle_mechanisms():
+		return true
+	if is_shuffle_creatures():
+		return have_items('Progressive Acorns+Squirrels', 1)
+	return have_item('Acorns')
+
+func has_unlocked_squirrels() -> bool:
+	if not is_shuffle_creatures():
+		return true
+	if is_shuffle_mechanisms():
+		return have_items('Progressive Acorns+Squirrels', 2)
+	return have_item('Squirrels')
+	
+
+
 func _apply_randomize_puzzles() -> void:
 	if slot_data.get("randomize_puzzles", false):
 		puzzle_randomizer.init_seed()
@@ -972,7 +988,10 @@ func is_shuffle_abilities() -> bool:
 
 func is_shuffle_mechanisms() -> bool:
 	return slot_data["shuffle_mechanisms"]
-	
+
+func is_shuffle_creatures() -> bool:
+	return slot_data["shuffle_creatures"]
+
 func is_checkpoint_sanity() -> bool:
 	return slot_data["checkpoint_sanity"]
 

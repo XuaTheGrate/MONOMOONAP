@@ -17,6 +17,20 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 - Fixed no abilities in game when shuffle_abilities is off
 - Logic tweaks
 
+# MONOMOON v0.2.5
+
+**Fixes**:
+- Updated to match MONOMOON v1.0.45.
+- Fixed a major bug preventing completing ending 1 and 3 out of order.
+
+# MONOMOON v0.2.4
+
+**Fixes**:
+- Updated to match MONOMOON v1.0.44
+- Logic fixes
+- Fixed item sent popup causing softlocks
+- Fixed no abilities in game when shuffle_abilities is off
+
 # MONOMOON v0.2.3
 
 **This update is backwards compatible with versions 0.2.x, but it is recommended to update if possible.**
@@ -24,7 +38,6 @@ Download the mod [here](https://github.com/XuaTheGrate/MONOMOONAP/releases/lates
 **Fixes**:
 - Updated to match MONOMOON v1.0.43
 - Fixed logic in waterworks
-
 
 # MONOMOON v0.2.2
 

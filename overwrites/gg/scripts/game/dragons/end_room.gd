@@ -9,7 +9,7 @@ func _on_entered_new_room(index: Vector2i) -> void :
 			GameSignals.moon_fragment_locked.disconnect(_on_moon_fragment_locked)
 		GG.set_disabled_and_hide(self)
 		return
-	if full_moon_door in GameState.open_doors:
+	if did_slot_moon and full_moon_door in GameState.open_doors:
 		GG.set_enabled_and_show(self)
 		return
 	moon_slot_bg.visible = ArchipelagoMod.instance.manager.have_moon_pieces(1)
